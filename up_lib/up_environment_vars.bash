@@ -190,6 +190,9 @@ fi
 LOG_SIZE_DEFAULT=250
 LOG_SIZE=${_UP_HISTSIZE:-$LOG_SIZE_DEFAULT}
 
+# Preferred pager (command name or full path); empty means auto-detect
+PAGER_PATH="${_UP_PAGER_PATH:-}"
+
 # `fzf` (interactive fuzzy finder)
 _up::initialize_fzf_options
 

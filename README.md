@@ -234,6 +234,7 @@ _UP_FZF_PWDOPTS=(
 _UP_ENABLE_HIST=true
 _UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
 _UP_HISTSIZE=1000
+_UP_PAGER_PATH=less
 _UP_FZF_HISTOPTS=(
   --height=50%
   --layout=reverse
@@ -569,6 +570,16 @@ _UP_EXCLUDED_PATHS=(
 )
 export _UP_EXCLUDED_PATHS
 ```
+
+#### Choose a Pager
+
+History lists (`-l`, `-L`) use the first available of `bat`, `less`, `most`, or `more`. To pick your own, set `_UP_PAGER_PATH` to a command name or full path (without options):
+
+```bash
+export _UP_PAGER_PATH="/usr/bin/less"
+```
+
+If the pager isn't found, `up` prints a warning and uses the default order.
 
 #### List All History Entries
 

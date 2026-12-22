@@ -307,17 +307,26 @@ _up::print_paths_by_frequency() {
 }
 
 # Runs an arbitrary command with pagination: $1=<command>
+# Tries `_UP_PAGER_PATH` first, if set, then the built-in list of pagers
 _up::run_with_pagination() {
 	local -r base_command="$1"
 
 	# Array of paginators (commands w/o options)
-	local -r paginators=("bat" "less" "most" "more")
+	local paginators=("bat" "less" "most" "more")
+
+	if [[ -n "$PAGER_PATH" ]]; then
+		if _up::is_command_available "$PAGER_PATH"; then
+			paginators=("$PAGER_PATH" "${paginators[@]}")
+		else
+			_up::print_msg "pager not found: ${ERR_STYLE}'$PAGER_PATH'${RESET}, using default" >&2
+		fi
+	fi
 
 	for paginator in "${paginators[@]}"; do
 		if _up::is_command_available "$paginator"; then
-			case "$paginator" in
-				bat)
-					eval "$base_command" | bat --style="plain"
+			case "${paginator##*/}" in # match on name, so full paths work
+				bat|batcat)
+					eval "$base_command" | "$paginator" --style="plain"
 					;;
 				*) # paginators w/o options
 					eval "$base_command" | "$paginator"
