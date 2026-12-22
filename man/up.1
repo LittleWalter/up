@@ -290,6 +290,17 @@ To enable persistent verbose output, add the following to your shell configurati
  
 export _UP_ALWAYS_VERBOSE=true
 .TP
+.B _UP_NO_PAGER
+Always print help and history lists directly, without a pager (Default: \fIfalse\fR).
+
+To disable paging, use: export _UP_NO_PAGER=true
+.TP
+.B _UP_PAGER_PATH
+Command name or full path of the pager for help and history lists, without options.
+If unset or not found, the first available of \fBbat\fR, \fBless\fR, \fBmost\fR, or \fBmore\fR is used.
+
+For example: export _UP_PAGER_PATH=/usr/bin/less
+.TP
 .B _UP_CONFIG_FILE
 The path to the optional \fBup\fR configuration file, designed to reduce clutter in your shell configuration.
 
@@ -309,6 +320,7 @@ For example,
 
 # Genenal Settings
 _UP_ALWAYS_VERBOSE=false
+_UP_NO_PAGER=false
 
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
@@ -512,12 +524,6 @@ Path to the history file (Default: \fB$HOME/.cache/up_history.log\fR).
 .TP
 .B _UP_HISTSIZE
 Maximum number of history entries (Default: \fB250\fR)
-.TP
-.B _UP_PAGER_PATH
-Command name or full path of the pager used by \fB-l\fR and \fB-L\fR, without options.
-If unset or not found, the first available of \fBbat\fR, \fBless\fR, \fBmost\fR, or \fBmore\fR is used.
-
-For example: export _UP_PAGER_PATH=/usr/bin/less
 .TP
 .SS OUTPUT ENVIRONMENT VARIABLES
 .TP

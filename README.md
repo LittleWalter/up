@@ -207,6 +207,7 @@ The configuration file uses simple key-value pairs to define environment variabl
 
 # Genenal Settings
 _UP_ALWAYS_VERBOSE=false
+_UP_NO_PAGER=false
 
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
@@ -541,6 +542,17 @@ To turn off styling and display plaintext only, add the following line to `.bash
 export _UP_NO_STYLES=true
 ```
 
+### Paging
+
+Help text (`up`, `ph`, and `up_passthru`) and history lists (`-l`, `-L`) use the first available of `bat`, `less`, `most`, or `more`. To pick your own, set `_UP_PAGER_PATH` to a command name or full path (without options). To always print directly, set `_UP_NO_PAGER`:
+
+```bash
+export _UP_PAGER_PATH="/usr/bin/less"
+export _UP_NO_PAGER=true
+```
+
+Output that is piped or redirected is never paged.
+
 ### Path History Navigation (Optional)
 
 To track path history with `up`, add to `.bashrc`, `.zshrc`, or `.zshenv`:
@@ -570,16 +582,6 @@ _UP_EXCLUDED_PATHS=(
 )
 export _UP_EXCLUDED_PATHS
 ```
-
-#### Choose a Pager
-
-History lists (`-l`, `-L`) use the first available of `bat`, `less`, `most`, or `more`. To pick your own, set `_UP_PAGER_PATH` to a command name or full path (without options):
-
-```bash
-export _UP_PAGER_PATH="/usr/bin/less"
-```
-
-If the pager isn't found, `up` prints a warning and uses the default order.
 
 #### List All History Entries
 

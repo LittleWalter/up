@@ -46,7 +46,7 @@ EOF
 up_passthru() {
 	# Process flags or print help if no args passed
 	if [[ "$1" =~ ^(-h|--help)$ ]] || [[ "$#" -eq 0 ]]; then
-		_up::print_passthru_help
+		_up::print_passthru_help | _up::page
 		return 0
 	fi
 	if [[ "$1" =~ ^(-H|--hist-status)$ ]]; then
@@ -133,7 +133,7 @@ ph() {
 	while [[ "$1" =~ ^- ]]; do
 		case "$1" in
 			-h|--help)
-				_up::print_ph_help
+				_up::print_ph_help | _up::page
 				return 0 # Don't bother shifting args, just exit
 				;;
 			-l|--list)
@@ -189,7 +189,7 @@ ph() {
 					char=$(echo "$combined_flags" | cut -c $((i + 1)))
 					case "$char" in
 						h) # Help nested in the shortened flags
-							_up::print_ph_help
+							_up::print_ph_help | _up::page
 							return 0
 							;;
 						l)

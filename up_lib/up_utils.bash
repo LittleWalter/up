@@ -12,6 +12,39 @@ _up::is_command_available() {
 	fi
 }
 
+# Displays stdin in a pager, or prints it directly if `_UP_NO_PAGER=true` or
+# stdout isn't a terminal. Tries `_UP_PAGER_PATH` first, if set
+_up::page() {
+	if [[ "$NO_PAGER" == true ]] || [[ ! -t 1 ]]; then
+		cat
+		return
+	fi
+
+	# Array of paginators (commands w/o options)
+	local paginators=("bat" "less" "most" "more")
+
+	if [[ -n "$PAGER_PATH" ]]; then
+		if _up::is_command_available "$PAGER_PATH"; then
+			paginators=("$PAGER_PATH" "${paginators[@]}")
+		else
+			_up::print_msg "pager not found: ${ERR_STYLE}'$PAGER_PATH'${RESET}, using default" >&2
+		fi
+	fi
+
+	local paginator
+	for paginator in "${paginators[@]}"; do
+		if _up::is_command_available "$paginator"; then
+			case "${paginator##*/}" in # match on name, so full paths work
+				bat|batcat) "$paginator" --style="plain" ;;
+				less) "$paginator" -R ;; # -R renders ANSI colors
+				*) "$paginator" ;;
+			esac
+			return
+		fi
+	done
+	cat # Fallback: No paginator available
+}
+
 # Remove leading 0's, base-10 conversion: $1=<integer string>
 _up::remove_leading_zeros() {
 	local -r integer="$1"

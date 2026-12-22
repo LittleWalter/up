@@ -119,6 +119,8 @@ EOF
   _UP_ALWAYS_VERBOSE  Always print change directory information (Default: false)
   _UP_CONFIG_FILE     Path to the optional \`up\` configuration file
                       ($config_path)
+  _UP_NO_PAGER        Always print directly, without a pager (Default: false)
+  _UP_PAGER_PATH      Pager for help and history lists (Set as: ${PAGER_PATH:-auto-detect})
 
   PWD Navigation:
     _UP_ALWAYS_IGNORE_CASE  Enable case-insensitive regex by default (Default: false)
@@ -131,7 +133,6 @@ EOF
     _UP_FZF_HISTOPTS        Set \`fzf\` options for history as an array
     _UP_HISTFILE            Path to the history file (Set as: $LOG_FILE)
     _UP_HISTSIZE            Maximum number of history entries (Set as: $LOG_SIZE)
-    _UP_PAGER_PATH          Pager for history lists (Set as: ${PAGER_PATH:-auto-detect})
 
   Output Styling:
     _UP_DIR_CHANGE_STYLE    Set ANSI styling for the number of directories jumped
@@ -548,7 +549,7 @@ up() {
 		while [[ "$1" =~ ^- ]]; do
 			case "$1" in
 				-h|--help)
-					_up::print_help
+					_up::print_help | _up::page
 					return 0 # Don't bother shifting args, just exit
 					;;
 				-l|--list-hist)
@@ -649,7 +650,7 @@ up() {
 						char=$(echo "$combined_flags" | cut -c $((i + 1)))
 						case "$char" in
 							h) # Help nested in the shortened flags
-								_up::print_help
+								_up::print_help | _up::page
 								return 0
 								;;
 							l)

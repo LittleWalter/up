@@ -193,6 +193,9 @@ LOG_SIZE=${_UP_HISTSIZE:-$LOG_SIZE_DEFAULT}
 # Preferred pager (command name or full path); empty means auto-detect
 PAGER_PATH="${_UP_PAGER_PATH:-}"
 
+# Skip the pager for all output
+NO_PAGER=${_UP_NO_PAGER:-false}
+
 # `fzf` (interactive fuzzy finder)
 _up::initialize_fzf_options
 
