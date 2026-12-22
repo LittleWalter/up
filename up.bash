@@ -84,8 +84,13 @@ EOF
 EOF
 	_up::print_help_label "FLAGS"
 	cat <<EOF
+<<<<<<< HEAD
   -V, --version  Print version number, last-changed date, and exit
   -h, --help     Print help and exit
+=======
+  -h, --help     Print help
+  -n, --no-pager Print directly, without a pager
+>>>>>>> 878853dbcf85fc69eaee25ad81f526fa9336e13e
   -v, --verbose  Print additional information about directory changes, etc.
 
     PWD Navigation:
@@ -141,6 +146,8 @@ EOF
   _UP_ALWAYS_VERBOSE  Always print change directory information (Default: false)
   _UP_CONFIG_FILE     Path to the optional \`up\` configuration file
                       ($config_path)
+  _UP_NO_PAGER        Always print directly, without a pager (Default: false)
+  _UP_PAGER_PATH      Pager for help and history lists (Set as: ${PAGER_PATH:-auto-detect})
 
   PWD Navigation:
     _UP_ALWAYS_IGNORE_CASE  Enable case-insensitive regex by default (Default: false)
@@ -536,6 +543,11 @@ _up::filter_ancestors_with_fzf() {
 ### `up <int|dir name|regex>` ##########################################
 
 up() {
+	local NO_PAGER="$NO_PAGER" # Changes last for this invocation only
+	local UP_ARGS
+	_up::extract_no_pager_flag "$@"
+	set -- "${UP_ARGS[@]}"
+
 	# Check if `cd` is available
 	if ! _up::is_command_available "cd"; then
 		_up::print_msg "\`cd\` command not found"
@@ -569,7 +581,7 @@ up() {
 		while [[ "$1" =~ ^- ]]; do
 			case "$1" in
 				-h|--help)
-					_up::print_help
+					_up::print_help | _up::page
 					return 0 # Don't bother shifting args, just exit
 					;;
 				-V|--version)
@@ -674,7 +686,7 @@ up() {
 						char=$(echo "$combined_flags" | cut -c $((i + 1)))
 						case "$char" in
 							h) # Help nested in the shortened flags
-								_up::print_help
+								_up::print_help | _up::page
 								return 0
 								;;
 							l)

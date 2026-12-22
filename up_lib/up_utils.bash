@@ -12,6 +12,59 @@ _up::is_command_available() {
 	fi
 }
 
+# Displays stdin in a pager, or prints it directly if `_UP_NO_PAGER=true` or
+# stdout isn't a terminal. Tries `_UP_PAGER_PATH` first, if set
+_up::page() {
+	if [[ "$NO_PAGER" == true ]] || [[ ! -t 1 ]]; then
+		cat
+		return
+	fi
+
+	# Array of paginators (commands w/o options)
+	local paginators=("bat" "less" "most" "more")
+
+	if [[ -n "$PAGER_PATH" ]]; then
+		if _up::is_command_available "$PAGER_PATH"; then
+			paginators=("$PAGER_PATH" "${paginators[@]}")
+		else
+			_up::print_msg "pager not found: ${ERR_STYLE}'$PAGER_PATH'${RESET}, using default" >&2
+		fi
+	fi
+
+	local paginator
+	for paginator in "${paginators[@]}"; do
+		if _up::is_command_available "$paginator"; then
+			case "${paginator##*/}" in # match on name, so full paths work
+				bat|batcat) "$paginator" --style="plain" ;;
+				less) "$paginator" -R ;; # -R renders ANSI colors
+				*) "$paginator" ;;
+			esac
+			return
+		fi
+	done
+	cat # Fallback: No paginator available
+}
+
+# Removes `-n`/`--no-pager` from the args, wherever it appears, including in
+# combined flags like `-ln`. Sets NO_PAGER and UP_ARGS, so callers must declare
+# both as `local` to limit the effect to one invocation
+_up::extract_no_pager_flag() {
+	local arg
+	UP_ARGS=()
+	for arg in "$@"; do
+		case "$arg" in
+			--no-pager) NO_PAGER=true ;;
+			--*|*/) UP_ARGS+=("$arg") ;; # trailing slash means directory name
+			-*n*)
+				NO_PAGER=true
+				arg="${arg//n/}"
+				[[ "$arg" != "-" ]] && UP_ARGS+=("$arg")
+				;;
+			*) UP_ARGS+=("$arg") ;;
+		esac
+	done
+}
+
 # Remove leading 0's, base-10 conversion: $1=<integer string>
 _up::remove_leading_zeros() {
 	local -r integer="$1"

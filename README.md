@@ -293,6 +293,7 @@ The configuration file uses simple key-value pairs to define environment variabl
 
 # General Settings
 _UP_ALWAYS_VERBOSE=false
+_UP_NO_PAGER=false
 
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
@@ -320,6 +321,7 @@ _UP_FZF_PWDOPTS=(
 _UP_ENABLE_HIST=true
 _UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
 _UP_HISTSIZE=1000
+_UP_PAGER_PATH=less
 _UP_FZF_HISTOPTS=(
   --height=50%
   --layout=reverse
@@ -625,6 +627,19 @@ To turn off styling and display plaintext only, add the following line to `.bash
 ```bash
 export _UP_NO_STYLES=true
 ```
+
+### Paging
+
+Help text (`up`, `ph`, and `up_passthru`) and history lists (`-l`, `-L`) use the first available of `bat`, `less`, `most`, or `more`. To pick your own, set `_UP_PAGER_PATH` to a command name or full path (without options). To always print directly, set `_UP_NO_PAGER`:
+
+```bash
+export _UP_PAGER_PATH="/usr/bin/less"
+export _UP_NO_PAGER=true
+```
+
+To skip the pager just once, pass `-n` or `--no-pager` in any position, e.g., `up -l -n`, `up -ln`, or `ph --list --no-pager`. For `up_passthru`, it must be the first argument.
+
+Output that is piped or redirected is never paged.
 
 ### Path History Navigation (Optional)
 

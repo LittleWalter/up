@@ -28,7 +28,11 @@ EOF
 	cat <<EOF
   -H, --hist-status  Display the status of history logging
   -h, --help         Print help
+<<<<<<< HEAD
   -V, --version      Print \`up --version\` information
+=======
+  -n, --no-pager     Print help without a pager (must be the first flag)
+>>>>>>> 878853dbcf85fc69eaee25ad81f526fa9336e13e
 EOF
 	_up::print_help_label "EXAMPLES"
 	cat <<EOF
@@ -58,9 +62,16 @@ EOF
 #      `alias cd='up_passthru cd'` (cd support)
 #      `alias z='up_passthru z'` (zoxide support)
 up_passthru() {
+	# Only checked first, so the wrapped command keeps its own `-n` flags
+	local NO_PAGER="$NO_PAGER"
+	if [[ "$1" =~ ^(-n|--no-pager)$ ]]; then
+		NO_PAGER=true
+		shift
+	fi
+
 	# Process flags or print help if no args passed
 	if [[ "$1" =~ ^(-h|--help)$ ]] || [[ "$#" -eq 0 ]]; then
-		_up::print_passthru_help
+		_up::print_passthru_help | _up::page
 		return 0
 	fi
 	if [[ "$1" =~ ^(-V|--version)$ ]]; then
@@ -127,6 +138,7 @@ EOF
   -j, --jump         Jump to a path in history by its most recent index
   -l, --list         List the history of paths w/ pagination, ordered by recency
   -m, --fzf-freq     Open \`fzf\` for the most frequently visited historic paths
+  -n, --no-pager     Print directly, without a pager
   -p, --prune        Remove missing paths from history
   -r, --recent       Open \`fzf\` for recent valid paths by <integer>(min|h|d|m)
   -s, --size         Display the current history size
@@ -156,13 +168,18 @@ EOF
 # functionality of `up`; esp. useful for pairing w/ `up_passthru` for global
 # path history
 ph() {
+	local NO_PAGER="$NO_PAGER" # Changes last for this invocation only
+	local UP_ARGS
+	_up::extract_no_pager_flag "$@"
+	set -- "${UP_ARGS[@]}"
+
 	local verbose_mode=${_UP_ALWAYS_VERBOSE:-false}
 	# Process flags
 	local flag_type=FLAG_DEFAULT
 	while [[ "$1" =~ ^- ]]; do
 		case "$1" in
 			-h|--help)
-				_up::print_ph_help
+				_up::print_ph_help | _up::page
 				return 0 # Don't bother shifting args, just exit
 				;;
 			-V|--version)
@@ -223,7 +240,7 @@ ph() {
 					char=$(echo "$combined_flags" | cut -c $((i + 1)))
 					case "$char" in
 						h) # Help nested in the shortened flags
-							_up::print_ph_help
+							_up::print_ph_help | _up::page
 							return 0
 							;;
 						l)

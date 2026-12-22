@@ -22,6 +22,10 @@ Print version and the last-changed date.
 .B \-h, --help
 Print help.
 .TP
+.B \-n, --no-pager
+Print help and history lists directly, without a pager, for this invocation only.
+Also accepted by \fBph\fR, and by \fBup_passthru\fR as its first argument.
+.TP
 .B \-v, --verbose
 Print additional information about directory changes, etc.
 .P
@@ -443,6 +447,17 @@ To enable persistent verbose output, add the following to your shell configurati
 .sp
 export _UP_ALWAYS_VERBOSE=true
 .TP
+.B _UP_NO_PAGER
+Always print help and history lists directly, without a pager (Default: \fIfalse\fR).
+
+To disable paging, use: export _UP_NO_PAGER=true
+.TP
+.B _UP_PAGER_PATH
+Command name or full path of the pager for help and history lists, without options.
+If unset or not found, the first available of \fBbat\fR, \fBless\fR, \fBmost\fR, or \fBmore\fR is used.
+
+For example: export _UP_PAGER_PATH=/usr/bin/less
+.TP
 .B _UP_CONFIG_FILE
 The path to the optional \fBup\fR configuration file, designed to reduce clutter in your shell configuration.
 .sp
@@ -462,7 +477,12 @@ For example,
 .sp
 # Genenal Settings
 _UP_ALWAYS_VERBOSE=false
+<<<<<<< HEAD
 .sp
+=======
+_UP_NO_PAGER=false
+
+>>>>>>> 878853dbcf85fc69eaee25ad81f526fa9336e13e
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
 _UP_REGEX_DEFAULT=false
@@ -489,6 +509,7 @@ _UP_FZF_PWDOPTS=(
 _UP_ENABLE_HIST=true
 _UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
 _UP_HISTSIZE=1000
+_UP_PAGER_PATH=less
 _UP_FZF_HISTOPTS=(
 	--height=50%
 	--layout=reverse

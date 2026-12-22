@@ -310,25 +310,7 @@ _up::print_paths_by_frequency() {
 _up::run_with_pagination() {
 	local -r base_command="$1"
 
-	# Array of paginators (commands w/o options)
-	local -r paginators=("bat" "less" "most" "more")
-
-	for paginator in "${paginators[@]}"; do
-		if _up::is_command_available "$paginator"; then
-			case "$paginator" in
-				bat)
-					eval "$base_command" | bat --style="plain"
-					;;
-				*) # paginators w/o options
-					eval "$base_command" | "$paginator"
-					;;
-			esac
-			[[ "$HIST_ENABLED" == false ]] && { echo ""; _up::print_history_status; }
-			return 0
-		fi
-	done
-	# Fallback: No paginator available
-	eval "$base_command"
+	eval "$base_command" | _up::page
 	[[ "$HIST_ENABLED" == false ]] && { echo ""; _up::print_history_status; }
 }
 
