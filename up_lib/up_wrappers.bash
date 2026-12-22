@@ -3,10 +3,19 @@
 # ┗━┛╹  ╺━╸┗┻┛╹┗╸╹ ╹╹  ╹  ┗━╸╹┗╸┗━┛╹┗━┛╹ ╹┗━┛╹ ╹
 # `up` wrapper function definitions: `up_passthru`, `ph` (path history)
 
+_up::print_up_passthru_banner() {
+	cat <<EOF
+╻ ╻┏━┓   ┏━┓┏━┓┏━┓┏━┓╺┳╸╻ ╻┏━┓╻ ╻
+┃ ┃┣━┛   ┣━┛┣━┫┗━┓┗━┓ ┃ ┣━┫┣┳┛┃ ┃
+┗━┛╹  ╺━╸╹  ╹ ╹┗━┛┗━┛ ╹ ╹ ╹╹┗╸┗━┛ for $(_up::print_version)
+EOF
+}
+
 # Display help message for `up_passthru` function
 _up::print_passthru_help() {
-	_up::print_help_label "up_passthru for up $VERSION" true
+	_up::print_up_passthru_banner
 	cat <<EOF
+
 Tracks and captures path changes triggered by directory navigation commands
 (cd, etc.), enhancing history management. By default, path histories are
 only logged by invoking \`up\` directly.
@@ -19,16 +28,21 @@ EOF
 	cat <<EOF
   -H, --hist-status  Display the status of history logging
   -h, --help         Print help
+  -V, --version      Print \`up --version\` information
 EOF
 	_up::print_help_label "EXAMPLES"
 	cat <<EOF
   To track directory changes with \`cd\`, add to your Bash/Zsh configuration:
   alias cd='up_passthru cd'
 
-  Use \`builtin cd -- <path>\` to a skip logging with \`cd\`.
+  Use \`builtin cd -- <path>\` to skip logging with \`cd\`.
 
-  For zoxide support, add:
-  alias z='up_passthru z'
+  Other directory-changing commands work the same way:
+  alias pushd='up_passthru pushd'  # shell built-in command
+  alias popd='up_passthru popd'    # shell built-in command
+  alias z='up_passthru z'          # zoxide
+  alias zi='up_passthru zi'        # zoxide (interactive)
+  alias j='up_passthru j'          # autojump
 EOF
 	_up::print_help_label "RELATED ENVIRONMENT VARIABLES"
 	cat <<EOF
@@ -47,6 +61,11 @@ up_passthru() {
 	# Process flags or print help if no args passed
 	if [[ "$1" =~ ^(-h|--help)$ ]] || [[ "$#" -eq 0 ]]; then
 		_up::print_passthru_help
+		return 0
+	fi
+	if [[ "$1" =~ ^(-V|--version)$ ]]; then
+		printf 'up_passthru for '
+		_up::print_version
 		return 0
 	fi
 	if [[ "$1" =~ ^(-H|--hist-status)$ ]]; then
@@ -75,10 +94,19 @@ up_passthru() {
 	return "$?"
 }
 
+_up::print_ph_banner() {
+	cat <<EOF
+┏━┓╻ ╻
+┣━┛┣━┫
+╹  ╹ ╹ for $(_up::print_version)
+EOF
+}
+
 # Display help information for `ph` function
 _up::print_ph_help() {
-	_up::print_help_label "ph for up $VERSION" true
+	_up::print_ph_banner
 	cat <<EOF
+
 \`ph\` acts as a wrapper around \`up\`, focusing on path history navigation.
 Use this function for streamlined directory jumps based on previous paths.
 This function is particularly useful in conjunction with \`up_passthru\` to
@@ -92,6 +120,7 @@ EOF
 	cat <<EOF
   -H, --hist-status  Display the status of history logging
   -L, --list-freq    List historic paths by frequency w/ pagination, descending
+  -V, --version      Print \`up --version\` information
   -c, --clear        Clear all history entries or filtered by <integer>(min|h|d|m)
   -f, --fzf          Open \`fzf\` for all valid history entries, if available
   -h, --help         Print help
@@ -135,6 +164,11 @@ ph() {
 			-h|--help)
 				_up::print_ph_help
 				return 0 # Don't bother shifting args, just exit
+				;;
+			-V|--version)
+				printf 'ph for '
+				_up::print_version
+				return 0
 				;;
 			-l|--list)
 				up --list-hist # Print contents of LOG_FILE

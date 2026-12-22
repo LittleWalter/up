@@ -38,6 +38,16 @@ fi
 
 ### Function definitions: print and related helpers ####################
 
+# Display simple `up` version and last-changed date
+# $1=<print `up ` Boolean>
+_up::print_version() {
+	local -r print_up=${1:-false}
+	if $print_up; then
+		printf "up v"
+	fi
+	echo -e "$_UP_VERSION ($_UP_CHANGED_DATE)"
+}
+
 # Helper: Label styling for helper sections
 # $1=<label text>
 # $2=<title Boolean flag>
@@ -46,14 +56,25 @@ _up::print_help_label() {
 	if $is_title; then
 		echo -e "${LABEL_STYLE}$1${RESET}\n"
 	else
-		echo -e "\n${LABEL_STYLE}$1:${RESET}"
+		echo -e "\n${LABEL_STYLE}$1${RESET}"
 	fi
+}
+
+# Display a cute little banner for `up`
+# RUN: toilet -f future up
+_up::print_banner() {
+	cat <<EOF
+╻ ╻┏━┓
+┃ ┃┣━┛
+┗━┛╹  v$(_up::print_version)
+EOF
 }
 
 # Display a simple help message for USAGE information
 _up::print_help() {
-	_up::print_help_label "up $VERSION" true
+	_up::print_banner
 	cat <<EOF
+
 Quickly navigate ancestor directories and recall path history to streamline
 your workflow—ditch tedious \`cd ..\` commands! Compatible with Bash and Zsh.
 EOF
@@ -63,7 +84,8 @@ EOF
 EOF
 	_up::print_help_label "FLAGS"
 	cat <<EOF
-  -h, --help     Print help
+  -V, --version  Print version number, last-changed date, and exit
+  -h, --help     Print help and exit
   -v, --verbose  Print additional information about directory changes, etc.
 
     PWD Navigation:
@@ -114,7 +136,7 @@ EOF
 	elif [ -f "$HOME/.config/up/up_settings.conf" ]; then
 		config_path="Set as $HOME/.config/up/up_settings.conf"
 	fi
-	_up::print_help_label "ENVIRONMENT VARIABLES"
+	_up::print_help_label "ENVIRONMENT"
 	cat <<EOF
   _UP_ALWAYS_VERBOSE  Always print change directory information (Default: false)
   _UP_CONFIG_FILE     Path to the optional \`up\` configuration file
@@ -548,6 +570,10 @@ up() {
 			case "$1" in
 				-h|--help)
 					_up::print_help
+					return 0 # Don't bother shifting args, just exit
+					;;
+				-V|--version)
+					_up::print_version
 					return 0 # Don't bother shifting args, just exit
 					;;
 				-l|--list-hist)

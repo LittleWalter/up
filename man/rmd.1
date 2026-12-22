@@ -1,0 +1,231 @@
+.\" Man page for rmd(1): recursive path deletion with confirmation.
+.TH rmd 1 "December 20, 2026" "rmd v1.0.0" "rmd \(em safe & interactive `rm -rf` w/ confirmation"
+.SH NAME
+rmd \(em safely remove a directory recursively, with confirmation
+.SH SYNOPSIS
+.B rmd
+[\fIOPTIONS\fR]
+[\fB\-\-\fR]
+\fIpath\fR
+.SH DESCRIPTION
+.B rmd
+is a small POSIX shell script that recursively deletes a single path after
+asking for confirmation. It is meant as a safer alternative to typing
+\fBrm \-rf\fR by hand.
+.PP
+Before asking, \fBrmd\fR prints the absolute path and the number of files and
+directories inside it. The default answer to the confirmation prompt is
+\(lqno\(rq; only \fBy\fR, \fBY\fR, or \fByes\fR (in any letter case) deletes
+the path.
+.PP
+Options and the path may appear in any order. Use
+.B \-\-
+to treat everything after it as a path, such as a directory whose name begins
+with a dash.
+.SH OPTIONS
+.TP
+.BR \-c ", " \-\-no\-color
+Turn off all colors for this run, including the tree and listing previews.
+.TP
+.BR \-l ", " \-\-list ", " \-v ", " \-\-verbose
+List the path contents before deletion. The script shows a tree view and a
+detailed listing. Output longer than the terminal is paged with
+.BR less (1).
+The tree view uses
+.BR eza (1)
+if it is installed, otherwise
+.BR tree (1).
+The detailed listing uses
+.BR eza (1)
+if it is installed, otherwise
+.BR ls (1).
+.TP
+.BR \-h ", " \-\-help
+Show a help message and exit.
+.TP
+.BR \-V ", " \-\-version
+Show the version number and exit.
+.SH ARGUMENTS
+.TP
+.I path
+The absolute or relative path to delete recursively. Exactly one path is
+accepted. It may be a directory, a file, or a symbolic link.
+.SH EXAMPLES
+Delete a directory after confirming:
+.PP
+.RS 4
+.nf
+\fBrmd old_project\fR
+.fi
+.RE
+.PP
+Preview the contents first, then confirm:
+.PP
+.RS 4
+.nf
+\fBrmd \-l ~/Downloads/old_project\fR
+.fi
+.RE
+.PP
+Quote paths that contain spaces:
+.PP
+.RS 4
+.nf
+\fBrmd "My Old Project"\fR
+.fi
+.RE
+.PP
+Use \fB\-\-\fR for names that start with a dash:
+.PP
+.RS 4
+.nf
+\fBrmd \-\- \-weird\-dir\fR
+.fi
+.RE
+.PP
+Preview without colors:
+.PP
+.RS 4
+.nf
+\fBrmd \-c \-l build\fR
+.fi
+.RE
+.PP
+Remove a symbolic link without touching its target:
+.PP
+.RS 4
+.nf
+\fBrmd current_link\fR
+.fi
+.RE
+.PP
+Delete from an
+.BR fzf (1)
+list with a key binding (for example, Ctrl-D):
+.PP
+.RS 4
+.nf
+\fB\-\-bind="ctrl\-d:execute(rmd \-l {}; eval up \-F)"\fR
+.fi
+.RE
+.SH SAFETY
+.B rmd
+refuses to remove:
+.IP \(bu 2
+the root directory (\fB/\fR);
+.IP \(bu 2
+the directory named by \fBHOME\fR (also checked with symbolic links
+resolved) and any parent directory of it; and
+.IP \(bu 2
+common system directories: \fB/bin\fR, \fB/boot\fR, \fB/dev\fR, \fB/etc\fR,
+\fB/home\fR, \fB/lib\fR, \fB/lib32\fR, \fB/lib64\fR, \fB/opt\fR, \fB/proc\fR,
+\fB/root\fR, \fB/run\fR, \fB/sbin\fR, \fB/srv\fR, \fB/sys\fR, \fB/usr\fR,
+\fB/var\fR, \fB/Applications\fR, \fB/Library\fR, \fB/System\fR, \fB/Users\fR,
+\fB/Volumes\fR, and \fB/private\fR.
+.PP
+The list of system directories is defined in the \fBis_protected\fR function
+of the script and can be edited to suit your systems.
+.PP
+A symbolic link is removed by itself; the file or directory it points to is
+never touched. As with the shell, a trailing slash on a link (\fBlink/\fR)
+names the target directory instead, and the resolved path is shown at the
+confirmation prompt.
+.SH EXIT STATUS
+.TP
+.B 0
+The path was deleted, or the deletion was canceled at the prompt.
+.TP
+.B 1
+An error occurred: the path could not be resolved, does not exist, is
+protected, or could not be deleted.
+.TP
+.B 2
+Usage error: an unknown option, a missing or empty path, or more than one path.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+When set to any non-empty value, disables colors and other styling, like
+.BR \-\-no\-color .
+Colors are also disabled when standard output is not a terminal.
+.TP
+.B HOME
+Used to protect your home directory and its parents from deletion.
+.SH NOTES
+In \fB\-\-list\fR mode, \fBrmd\fR waits two seconds before exiting so that its
+final message stays readable when it is run from an
+.BR fzf (1)
+\fBexecute()\fR key binding.
+.SH INSTALLATION
+.B rmd
+is a single POSIX shell script, \fBbin/rmd\fR in the repository, that needs no
+build step. After cloning the repository, choose one of the following.
+.PP
+Run it in place:
+.PP
+.RS 4
+.nf
+\fB./bin/rmd\fR \fIpath\fR
+.fi
+.RE
+.PP
+Link it into a directory on your \fBPATH\fR (the link follows
+\fBgit pull\fR):
+.PP
+.RS 4
+.nf
+\fBmkdir \-p ~/.local/bin\fR
+\fBln \-s "$PWD/bin/rmd" ~/.local/bin/rmd\fR
+.fi
+.RE
+.PP
+Or copy it (a snapshot that does not update itself):
+.PP
+.RS 4
+.nf
+\fBinstall \-m 755 bin/rmd ~/.local/bin/rmd\fR
+.fi
+.RE
+.PP
+If \fB~/.local/bin\fR is not on your \fBPATH\fR, add it to your shell
+configuration:
+.PP
+.RS 4
+.nf
+\fBexport PATH="$HOME/.local/bin:$PATH"\fR
+.fi
+.RE
+.PP
+To install this manual page, run the installer from the \fBman\fR directory of
+the repository with the optional \fB\-\-with\-rmd\fR flag:
+.PP
+.RS 4
+.nf
+\fBcd man\fR
+\fB./install\-man\-page.sh \-\-user \-\-with\-rmd\fR
+.fi
+.RE
+.PP
+To uninstall, delete the link or copy (\fBrm ~/.local/bin/rmd\fR).
+.SH SEE ALSO
+.BR rm (1),
+.BR up (1),
+.BR fzf (1),
+.BR eza (1),
+.BR tree (1),
+.BR less (1)
+.SH LICENSE
+This script is licensed under the MIT License.
+.sp
+Detailed licensing information can be found in the LICENSE file included in the repository or by visiting:
+.UR https://opensource.org/licenses/MIT
+.UE
+.SH BUGS AND KNOWN ISSUES
+Report issues or suggestions for improvement at:
+.UR https://github.com/LittleWalter/up/issues
+.UE
+.SH AUTHOR
+LittleWalter
+.sp
+Source code:
+.UR https://github.com/LittleWalter/up
+.UE

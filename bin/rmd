@@ -1,0 +1,341 @@
+#!/bin/sh
+# ┏━┓┏┳┓╺┳┓ Simple recursive path deletion script with POSIX compliance
+# ┣┳┛┃┃┃ ┃┃ and a little bit of ANSI styling. Confirm terminal path
+# ╹┗╸╹ ╹╺┻┛ deletions and avoid unintended `rm -rf` commands!
+
+unset CDPATH # Otherwise `cd` may search CDPATH and print the directory
+
+SCRIPT_NAME="${0##*/}"
+RMD_VERSION="1.0.0"
+RMD_CHANGED_DATE="December 20, 2026"
+list_and_sleep=false
+
+# Pre-scan for -c/--no-color. Styles are defined below, before the main argument
+# loop runs, and --help prints styled text, so the flag must be known first.
+for arg in "$@"; do
+        case $arg in
+                --) break ;;
+                -c | --no-color) NO_COLOR=true ;;
+        esac
+done
+
+# ANSI styles. Disabled when stdout is not a terminal or NO_COLOR is set.
+# printf builds the real escape character, because `echo "\033"` is not portable.
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+        use_color=true
+        ESC=$(printf '\033')
+        LIGHTGREEN="${ESC}[1;32m"
+        RED="${ESC}[0;31m"
+        BOLD="${ESC}[1m"
+        UNDERLINE="${ESC}[4m"
+        RESET="${ESC}[0m"
+else
+        use_color=false
+        LIGHTGREEN="" RED="" BOLD="" UNDERLINE="" RESET=""
+fi
+
+# Display the version number and last-changed date
+# Usage: version        -> v1.0.0 (2026-12-18)
+#        version name   -> rmd v1.0.0 (2026-12-18)
+print_version() {
+        if [ -n "$1" ]; then
+                printf '%s v' "$SCRIPT_NAME"
+        fi
+        printf '%s (%s)\n' "$RMD_VERSION" "$RMD_CHANGED_DATE"
+}
+
+# Display a cute script name banner.
+banner() {
+       cat <<EOF
+┏━┓┏┳┓╺┳┓ 
+┣┳┛┃┃┃ ┃┃
+╹┗╸╹ ╹╺┻┛ v$(print_version)
+EOF
+}
+
+# Display help message
+show_help() {
+        banner
+        cat <<EOF
+
+Safely remove a directory recursively, with confirmation.
+
+${BOLD}${UNDERLINE}USAGE${RESET}
+  $SCRIPT_NAME [OPTIONS] [--] <path>
+
+${BOLD}${UNDERLINE}OPTIONS${RESET}
+  -V, --version   Show the version number, last-changed date, and exit.
+  -c, --no-color  Turn off all colors for this run, including tree and
+                  listing previews.
+  -h, --help      Show this help message and exit.
+  -l, --list      List the path contents before deletion.
+  -v, --verbose   Aliases for -l, --list.
+
+${BOLD}${UNDERLINE}ARGUMENTS${RESET}
+  <path>          The absolute or relative path to delete recursively.
+
+${BOLD}${UNDERLINE}EXAMPLES${RESET}
+  Delete a directory after confirming:
+    $SCRIPT_NAME old_project
+
+  Preview the contents first, then confirm:
+    $SCRIPT_NAME -l ~/Downloads/old_project
+
+  Quote paths that contain spaces:
+    $SCRIPT_NAME "My Old Project"
+
+  Use -- for names that start with a dash:
+    $SCRIPT_NAME -- -weird-dir
+
+  Preview without colors:
+    $SCRIPT_NAME -c -l build
+
+  Remove a symbolic link without touching its target:
+    $SCRIPT_NAME current_link
+
+  Delete from an fzf list with a key binding (e.g., Ctrl-D):
+    --bind="ctrl-d:execute($SCRIPT_NAME -l {}; eval up -F)"
+
+${BOLD}${UNDERLINE}DESCRIPTION${RESET}
+  This POSIX-compliant script recursively deletes a specified path,
+  with the option to preview its contents before confirming deletion.
+  The default answer is "no".
+
+  The -l option displays the absolute path name, a tree view, and a
+  detailed list, paged by less when longer than the screen. If eza is
+  unavailable, the script falls back to tree and/or ls.
+
+${BOLD}${UNDERLINE}SAFETY${RESET}
+  Refuses to remove /, HOME, any parent directory of HOME, and common
+  system directories. A symbolic link is removed by itself; its target
+  is never touched.
+
+${BOLD}${UNDERLINE}ENVIRONMENT${RESET}
+  NO_COLOR        Set to any non-empty value to disable styling.
+EOF
+}
+
+# Report a usage error and exit with status 2: $1=<message>
+usage_error() {
+        printf '%s: %s\n' "$SCRIPT_NAME" "$1" >&2
+        printf "Try '%s --help' for more information.\n" "$SCRIPT_NAME" >&2
+        exit 2
+}
+
+# Exit with status $1. In --list mode, pause briefly first so an fzf binding
+# such as --bind="ctrl-d:execute(rmd -l {}; eval up -F)" leaves time to read.
+finish() {
+        if [ "$list_and_sleep" = "true" ]; then
+                sleep 2
+        fi
+        exit "$1"
+}
+
+# Print the absolute, symlink-free path of $1 without requiring `realpath`.
+# A symbolic link is kept as the link itself so that it is never followed.
+resolve_path() {
+        if [ -d "$1" ] && [ ! -L "$1" ]; then
+                (cd -- "$1" 2>/dev/null && pwd -P)
+        else
+                _dir=$(dirname -- "$1")
+                _base=$(basename -- "$1")
+                _dir=$(cd -- "$_dir" 2>/dev/null && pwd -P) || return 1
+                if [ "$_dir" = "/" ]; then
+                        printf '/%s\n' "$_base"
+                else
+                        printf '%s/%s\n' "$_dir" "$_base"
+                fi
+        fi
+}
+
+# Succeed if $1 must never be deleted. Edit the list to suit your systems.
+is_protected() {
+        case $1 in
+                / | /bin | /boot | /dev | /etc | /home | /lib | /lib32 | /lib64 | /opt | /proc | \
+                /root | /run | /sbin | /srv | /sys | /usr | /var | \
+                /Applications | /Library | /System | /Users | /Volumes | /private)
+                        return 0
+                        ;;
+        esac
+
+        # HOME itself or any parent directory of HOME (also checks the symlink-free HOME)
+        _real_home=$(cd -- "$HOME" 2>/dev/null && pwd -P)
+        for _h in "$HOME" "$_real_home"; do
+                case "$_h/" in
+                        "$1"/*) return 0 ;;
+                esac
+        done
+        return 1
+}
+
+# Print a tree view of $1 with colors, using eza or tree. Fails if neither exists.
+tree_view() {
+        if command -v eza >/dev/null 2>&1; then
+                if [ "$use_color" = "true" ]; then
+                        eza --color=always --icons --tree "$1"
+                else
+                        eza --color=never --icons --tree "$1"
+                fi
+        elif command -v tree >/dev/null 2>&1; then
+                if [ "$use_color" = "true" ]; then
+                        tree -C "$1"
+                else
+                        tree -n "$1"
+                fi
+        else
+                return 1
+        fi
+}
+
+# Print a long, colored listing of $1 (eza, GNU ls, or BSD/macOS ls)
+long_list() {
+        if command -v eza >/dev/null 2>&1; then
+                if [ "$use_color" = "true" ]; then
+                        eza --color=always --icons -laah "$1"
+                else
+                        eza --color=never --icons -laah "$1"
+                fi
+        elif [ "$use_color" = "false" ]; then
+                ls -lAh "$1"
+        elif ls --color=always -d . >/dev/null 2>&1; then
+                ls --color=always -lAh "$1"
+        else
+                CLICOLOR_FORCE=1 ls -lAhG "$1"
+        fi
+}
+
+# Show text: print directly if it fits on screen, otherwise page it with less.
+# Returns 0 if printed directly and 1 if paged: $1=<text>
+show_paged() {
+        _lines=$(printf '%s\n' "$1" | wc -l | awk '{print $1}')
+        _term=$(tput lines 2>/dev/null) || _term=24
+        if [ ! -t 1 ] || [ "$_lines" -lt "$_term" ]; then
+                printf '%s\n' "$1"
+                return 0
+        fi
+        printf '%s\n' "$1" | less -R
+        return 1
+}
+
+# Parse arguments (options and the path may appear in any order)
+path_arg=""
+have_path=false
+end_of_options=false
+for arg in "$@"; do
+        if [ "$end_of_options" = "false" ]; then
+                case $arg in
+                        -c | --no-color)
+                                continue # Already handled by the pre-scan above
+                                ;;
+                        -h | --help)
+                                show_help
+                                exit 0
+                                ;;
+                        -V | --version)
+                                print_version
+                                exit 0
+                                ;;
+                        -l | --list | -v | --verbose)
+                                list_and_sleep=true
+                                continue
+                                ;;
+                        --)
+                                end_of_options=true
+                                continue
+                                ;;
+                        -?*)
+                                usage_error "unknown option: $arg"
+                                ;;
+                esac
+        fi
+        if [ "$have_path" = "true" ]; then
+                usage_error "only one path may be given"
+        fi
+        path_arg=$arg
+        have_path=true
+done
+
+if [ "$have_path" = "false" ]; then
+        usage_error "missing <path> argument"
+fi
+if [ -z "$path_arg" ]; then
+        usage_error "path must not be empty"
+fi
+
+# Resolve and validate the path
+if ! path_to_del=$(resolve_path "$path_arg"); then
+        printf '%s: unable to resolve path: %s\n' "$SCRIPT_NAME" "$path_arg" >&2
+        finish 1
+fi
+
+if [ ! -e "$path_to_del" ] && [ ! -L "$path_to_del" ]; then
+        printf '%s: path does not exist: %s%s%s\n' "$SCRIPT_NAME" "$RED" "$path_to_del" "$RESET" >&2
+        finish 1
+fi
+
+if is_protected "$path_to_del"; then
+        printf '%s: refusing to remove protected path: %s%s%s\n' "$SCRIPT_NAME" "$RED" "$path_to_del" "$RESET" >&2
+        finish 1
+fi
+
+is_link=false
+if [ -L "$path_to_del" ]; then
+        is_link=true
+fi
+
+is_dir=false
+if [ "$is_link" = "false" ] && [ -d "$path_to_del" ]; then
+        is_dir=true
+fi
+
+# Optionally list the contents
+printf '%s%s%s\n' "$LIGHTGREEN" "$path_to_del" "$RESET"
+if [ "$list_and_sleep" = "true" ]; then
+        printf '\nContents of path:\n\n'
+        if [ "$is_dir" = "true" ]; then
+                if tree_out=$(tree_view "$path_to_del"); then
+                        if show_paged "$tree_out"; then
+                                printf '\nEnter to continue... '
+                                read -r _
+                                printf '\n'
+                        fi
+                fi
+                show_paged "$(long_list "$path_to_del")"
+        else
+                ls -ld -- "$path_to_del"
+        fi
+        printf '\n'
+fi
+
+if [ "$is_dir" = "true" ]; then
+        total_items=$(find "$path_to_del" | wc -l | awk '{print $1}')
+        printf 'Files and directories inside this path: %s\n' "$((total_items - 1))"
+elif [ "$is_link" = "true" ]; then
+        printf 'This path is a symbolic link; only the link itself will be removed.\n'
+else
+        printf 'This path is a file.\n'
+fi
+
+# Confirmation prompt: anything other than yes cancels
+printf '\nAre you sure you want to delete this path recursively? (y/N) '
+read -r answer
+case $answer in
+        [Yy] | [Yy][Ee][Ss])
+                if [ "$is_link" = "true" ]; then
+                        rm -f -- "$path_to_del"
+                else
+                        rm -rf -- "$path_to_del"
+                fi
+                status=$?
+                if [ "$status" -ne 0 ]; then
+                        printf '\n%s: could not delete path:\n%s%s%s\n' "$SCRIPT_NAME" "$LIGHTGREEN" "$path_to_del" "$RESET" >&2
+                        finish 1
+                fi
+                printf '\n%s: deleted path recursively:\n%s%s%s\n' "$SCRIPT_NAME" "$RED" "$path_to_del" "$RESET"
+                ;;
+        *)
+                printf '%s: canceled deletion...\n' "$SCRIPT_NAME"
+                ;;
+esac
+
+finish 0

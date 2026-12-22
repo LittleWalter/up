@@ -1,31 +1,35 @@
-.TH up 1 "April 12, 2025" "Version 1.0.0" "General Commands Manual"
+.\" Man page for up(1): change to ancestor directories and track path history.
+.TH up 1 "December 20, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
 .SH NAME
-up — navigate ancestor directories and path histories with ease: a versatile companion to the built-in cd command
+up \(em navigate ancestor directories and path histories with ease: a versatile companion to the built-in cd command
+.sp
 .SH SYNOPSIS
 .B up
 [\fIOPTIONS\fR] [\fIindex|directory name|regex|$HOME\fR]
+.sp
 .SH DESCRIPTION
-\fBup\fR is a shell script designed to simplify navigation through parent and ancestor directories.
-
-Easily jump multiple levels by index or directory name with autocomplete and regex support. Explore and interact with directories using the popular fuzzy finder \fBfzf\fR, and optionally track your path history in plain text for effortless recall.
-
-This tool is ideal for terminal power users who frequently navigate deep directory structures or switch between project paths.
-
-\fBup\fR is compatible with both \fBBash\fR and \fBZsh\fR.
+\fBup\fR is a Bash/Zsh shell script that extends directory navigation beyond the built-in \fBcd\fR command, making it easy to jump to parent and ancestor directories or revisit previously visited paths.
+.sp
+Navigate upward by specifying an ancestor index, jump to directories by name or regular expression, and take advantage of shell completion for convenient discovery. Browse and select directories interactively with \fBfzf\fR, or optionally maintain a plain-text history of visited paths for quick recall.
+.sp
+Whether traversing deeply nested directory trees, switching between projects, or revisiting frequently used locations, \fBup\fR makes directory navigation faster and more convenient.
+.sp
 .SH OPTIONS
+.TP
+.B \-V, --version
+Print version and the last-changed date.
 .TP
 .B \-h, --help
 Print help.
 .TP
 .B \-v, --verbose
 Print additional information about directory changes, etc.
-
 .P
 .SS PWD NAVIGATION OPTIONS
 .TP
 .B \-e, --ends-with <regex>
 Jump to the nearest directory whose name matches a regex pattern that ends with \fI<regex>\fR.
-
+.sp
 This option is equivalent to using \fB\-r\fR with a regex pattern that ends with \fB$\fR.
 .TP
 .B \-f, --fzf
@@ -33,29 +37,30 @@ Open `fzf` to browse paths within the current working directory (\fBPWD\fR), pro
 .TP
 .B \-i, --ignore-case <regex>
 Enable case-insensitive matching for regex navigation.
-
+.sp
 By default, this option matches the specified regex pattern anywhere within ancestor directory names when not used in combination with other regex options.
 .TP
 .B \-r, --regex <regex>
 Jump to the nearest directory that matches the specified regex pattern.
-
-Note: Regex behavior may differ slightly between \fBBash\fR and \fBZsh\fR due to variations in their respective regex engines. For consistent results, ensure your regex patterns are compatible with the shell you are using.
+.sp
+NOTE: Regex behavior may differ slightly between \fBBash\fR and \fBZsh\fR due to variations in their respective regex engines. For consistent results, ensure your regex patterns are compatible with the shell you are using.
 .TP
 .B \-s, --starts-with <regex>
 Jump to the nearest directory whose name matches a regex pattern that starts with \fI<regex>\fR.
-
+.sp
 This option is equivalent to using \fB\-r\fR with a regex pattern that begins with \fB^\fR.
 .TP
 .B \-x, --exact <ancestor directory name>
 Jump to the nearest directory that exactly matches the specified \fI<ancestor directory name>\fR.
-
+.sp
 This is the default behavior when passing a string argument, provided \fB_UP_REGEX_DEFAULT\fR is not enabled. This option is particularly useful when regex matching is set as the default behavior, allowing you to override it for exact matches.
+.sp
 .P
 .SS PATH HISTORY MANAGEMENT OPTIONS
 .TP
 .B \-F, --fzf-hist
 Open `fzf` for all valid history entries, provided `fzf` is installed and available.
-
+.sp
 Paths are listed by recency, with history entries pointing to missing locations automatically excluded.
 .TP
 .B \-H, --hist-status
@@ -68,7 +73,7 @@ List historic paths by frequency with pagination, descending order of frequency 
 .TP
 .B \-R, --fzf-recent [timeframe abbrev.]
 Open `fzf` to display recent valid paths filtered by \fI<integer>(min|h|d|m)\fR.
-
+.sp
 Supported time units:
 .nf
   - \fBmin\fR: minutes
@@ -78,17 +83,17 @@ Supported time units:
 .fi
 .IP
 If no argument is provided, the default timeframe is '1h'. If only an integer is provided, the unit is assumed to be hours.
-
+.sp
 Paths are listed by recency within the specified timeframe, and history entries pointing to missing locations are automatically excluded.
 .TP
 .B \-S, --size
 Display the status of history logging, including a bar graph, percentage of usage, and the number of entries relative to the total capacity.
-
+.sp
 The total capacity is determined by the \fB_UP_HISTSIZE\fR environment variable, which specifies the maximum number of entries that can be stored in the history log file.
 .TP
 .B \-c, --clear [timeframe abbrev.]
 Clear history entries filtered by \fI<integer>(min|h|d|m)\fR.
-
+.sp
 Supported time units:
 .nf
   - \fBmin\fR: minutes
@@ -98,12 +103,12 @@ Supported time units:
 .fi
 .IP
 If no argument is provided, all history entries will be removed.
-
+.sp
 Use the verbose mode option (\fB-v\fR or \fB--verbose\fR) before the clear option (\fB-c\fR) to display and confirm the removed paths. For example, \fB-vc\fR or \fB--verbose \-c\fR.
 .TP
 .B \-j, --jump-hist <index>
 Jump to a path in history by its most recent index.
-
+.sp
 Use \fB-l, --list-list\fR to list history entries and determine the index value for jumping.
 .TP
 .B \-l, --list-hist
@@ -111,13 +116,14 @@ List the history of paths with index, human-readable timestamps, and pagination,
 .TP
 .B \-m, --fzf-freq
 Open `fzf` to browse and jump into the most frequently visited historic paths.
-
-Note: Visit counts are not displayed in this view. To see the visit counts, use the \fB-L, --list-freq\fR option.
+.sp
+NOTE: Visit counts are not displayed in this view. To see the visit counts, use the \fB-L, --list-freq\fR option.
 .TP
 .B \-p, --prune-hist
 Remove missing paths from history.
-
+.sp
 Use the verbose mode option before the prune option to display the removed paths. For example, \fB-vp\fR or \fB--verbose \-p\fR.
+.sp
 .SH HISTORY LOG FILE
 The history log file is a plain text file that tracks recently accessed paths and their associated human-readable timestamps. Each entry in the log follows the format:
 .IP
@@ -154,6 +160,7 @@ export _UP_ENABLE_HIST=true
 The history logging feature enhances usability by integrating `fzf` with options such as \fB\-R\fR (recent) and \fB\-m\fR (frequent) for quick access to relevant paths. Users can also specify timeframe arguments to filter history when clearing or visiting the most recent paths (e.g., '1h' for one hour or '15min' for 15 minutes).
 .PP
 For further details on managing the history log, refer to the relevant option and environment variable descriptions.
+.sp
 .SH EXAMPLES
 .TP
 .SS PWD NAVIGATION
@@ -182,6 +189,7 @@ Jump to nearest directory ending with 'logs' (ignore case).
 .B up -eiv logs
 Equivalent to previous example but with verbose output.
 .TP
+.sp
 .SS PATH HISTORY MANAGEMENT
 .TP
 .B up -j 20
@@ -201,6 +209,7 @@ Remove all history entries without confirmation.
 .TP
 .B up -vc 2d
 Display all history entries older than 2 days and prompt for confirmation before deleting them.
+.sp
 .SS EDGE CASES
 When a directory name is an integer or matches a command option, append a trailing \fB/\fR to avoid ambiguity.
 .TP
@@ -209,54 +218,197 @@ To navigate to a directory named \fB0\fR, use \fBup 0/\fR.
 For directories named \fB\-h\fR or \fB\-\-help\fR, use \fBup \-h/\fR or \fBup \-\-help/\fR.
 .TP
 Directories that begin with a hyphen, such as \fB\-exampleDir\fR, are fully supported. This is because all instances of \fBcd\fR within the script use the form \fBcd -- <path>\fR, ensuring compatibility with such names.
+.sp
 .SH DEPENDENCIES
 .TP
 .B eza, fzf, ls, stat, tree
 Optional dependencies for interactive fuzzy finding.
-
+.sp
+.RS
+.PD 0
+.IP \(bu 2
+\fBeza\fR: Modern replacement for \fBls\fR with colors, icons, and a tree view.
+.IP \(bu 2
+\fBfzf\fR: Command-line fuzzy finder.
+.IP \(bu 2
+\fBls\fR: List directory contents.
+.IP \(bu 2
+\fBstat\fR: Display file or file system status.
+.IP \(bu 2
+\fBtree\fR: List directory contents in a tree-like format.
+.PD
+.RE
+.IP
 If \fBeza\fR is not available, \fBls\fR and \fBtree\fR are the default tools utilized by \fBfzf\fR options for path inspection within the preview window.
-
+.IP
 The uutils coreutils (\fBustat\fR) and GNU coreutils (\fBgstat\fR) versions of \fBstat\fR are preferred over BSD variants for readability.
-
-Note: Default \fBfzf\fR options defined may not be supported with older versions. These scripts were tested with version 0.61.1. For example, the change-preview option is unavailable in 0.24 (devel).
+.IP
+NOTE: Default \fBfzf\fR options defined may not be supported with older versions. These scripts were tested with version 0.61.1+. For example, the change-preview option is unavailable in 0.24 (devel).
 .TP
-.B awk, cut, grep, perl, sed, sort, tac, tr, uniq
+.B awk, cut, grep, perl, set, sort, tac, tr, uniq
 Standard tools used for processing history files and transforming text.
+.sp
+.RS
+.PD 0
+.IP \(bu 2
+\fBawk\fR: Pattern scanning and text processing language.
+.IP \(bu 2
+\fBcut\fR: Select columns or fields from each line of input.
+.IP \(bu 2
+\fBgrep\fR: Print lines that match a pattern.
+.IP \(bu 2
+\fBperl\fR: General-purpose scripting language, often used for text processing.
+.IP \(bu 2
+\fBset\fR: Set or unset shell options and positional parameters.
+.IP \(bu 2
+\fBsort\fR: Sort lines of text.
+.IP \(bu 2
+\fBtac\fR: Print files with the last line first, the reverse of \fBcat\fR.
+.IP \(bu 2
+\fBtr\fR: Translate, squeeze, or delete characters.
+.IP \(bu 2
+\fBuniq\fR: Report or omit repeated adjacent lines.
+.PD
+.RE
 .TP
 .B bat, less, more, most
 Tools used for paginated outputs when viewing history listings, such as those generated by the \fB\-l\fR and \fB\-L\fR options. The tools are listed in order of preference.
+.sp
+.RS
+.PD 0
+.IP \(bu 2
+\fBbat\fR: A \fBcat\fR clone with syntax highlighting and Git integration.
+.IP \(bu 2
+\fBless\fR: Page through text one screen at a time, scrolling in both directions.
+.IP \(bu 2
+\fBmore\fR: Basic pager for viewing text one screen at a time.
+.IP \(bu 2
+\fBmost\fR: Pager with multiple windows and horizontal scrolling.
+.PD
+.RE
 .TP
+.sp
 .B ANSI-compatible terminal with Nerd Fonts
 Recommended for styled output and icon rendering of default \fBfzf\fR options, specifically for previews and headings.
-
-While most of the following terminal emulators have not been tested with these scripts, they are reportedly compatible with Nerd Fonts:
+.sp
+Only Alacritty and WezTerm have been tested with these scripts, but all of the following terminal emulators are reportedly compatible with Nerd Fonts:
 .RS 10
 .IP \(bu 2
-\fBAlacritty\fR: A lightweight and fast terminal emulator that fully supports Nerd Fonts.
+\fBAlacritty\fR: A fast, lightweight, cross-platform terminal emulator, written in Rust with OpenGL acceleration, that works well with Nerd Fonts. A single TOML (formerly YAML) configuration, reloaded live as you edit it, can travel across Linux, BSD, macOS, and Windows. Its minimalist design omits ligatures, splits, and fancy image rendering, so bring your own multiplexer and other shell accoutrements. A built-in vi mode adds keyboard-driven scrolling, selection, and search. Speed is a virtue! URL:
+.UR https://alacritty.org/
+.UE
 .IP \(bu 2
-\fBGNOME Terminal\fR: The default terminal for GNOME, which can display Nerd Fonts with proper configuration.
+\fBfoot\fR: The "foo terminal" is a fast, lightweight, and minimalist terminal emulator for Wayland on Linux, written in C. It displays Nerd Fonts once one is installed and configured. True to its name, foot can leave a smaller memory footprint than Alacritty. Efficiency is a virtue! URL:
+.UR https://codeberg.org/dnkl/foot
+.UE
 .IP \(bu 2
-\fBiTerm2\fR: A highly customizable terminal emulator for macOS, offering full Nerd Fonts support.
+\fBGhostty\fR: A fast, GPU-accelerated terminal emulator for macOS and Linux, written in Zig, with a platform-native UI (Swift on macOS) that feels at home on both. It offers tabs, splits, ligatures, and built-in Nerd Font support. There is no official Windows version as of December 2026. URL:
+.UR https://ghostty.org/
+.UE
 .IP \(bu 2
-\fBKitty\fR: A GPU-accelerated terminal emulator with advanced support for Nerd Fonts.
+\fBGNOME Console\fR: A simple, user-friendly terminal emulator for the GNOME desktop, with tabs and a minimal interface. It displays Nerd Fonts once one is installed and selected. Originally named King's Cross (\fBkgx\fR). URL:
+.UR https://apps.gnome.org/Console/
+.UE
 .IP \(bu 2
-\fBKonsole\fR: The default terminal emulator for KDE, supporting Nerd Fonts out of the box.
+\fBGNOME Terminal\fR: The long-standing terminal emulator of the GNOME desktop, written in C and built on GTK and VTE. It offers tabs, profiles, and custom color schemes, and it displays Nerd Fonts once one is installed and selected as a custom font in your profile preferences. It is a separate app from GNOME Console, and some distributions now default to newer alternatives such as Ptyxis. URL:
+.UR https://help.gnome.org/gnome-terminal/
+.UE
 .IP \(bu 2
-\fBWezTerm\fR: A modern terminal emulator with GPU acceleration and extensive font support.
+\fBGuake\fR: A Quake-inspired drop-down terminal emulator for GNOME, written in Python, with tabs and split panes. It displays Nerd Fonts once one is installed and selected in its preferences. SEE: Yakuake for a KDE-based alternative. URL:
+.UR https://guake.github.io/
+.UE
 .IP \(bu 2
-\fBWindows Terminal\fR: A modern terminal emulator for Windows with complete Nerd Fonts compatibility.
+\fBiTerm2\fR: A highly customizable, GPU-accelerated terminal emulator for macOS, written mainly in Objective-C and Swift, with full Nerd Font support, tabs, and split panes. It has long been a popular alternative to the default Terminal application. Its settings can sync across Macs from a custom folder, though they won't carry over to other operating systems. URL:
+.UR https://iterm2.com/
+.UE
+.IP \(bu 2
+\fBKitty\fR: A GPU-accelerated terminal emulator with excellent Nerd Font support and built-in tabs, splits, ligatures, and multiplexing, written mostly in Python, Go, and C. It treats the terminal as a platform, extensible through Python-based "kittens," though workflows built on them won't travel to other terminals. Its configuration reloads on demand without a restart, and it pioneered the Kitty graphics protocol for inline image rendering. Resource use is respectably moderate on Linux, macOS, and FreeBSD, but there is no Windows support. URL:
+.UR https://sw.kovidgoyal.net/kitty/
+.UE
+.IP \(bu 2
+\fBKonsole\fR: KDE's default terminal emulator, written in C++, with tabs, split views, and customizable profiles. It works well with Nerd Fonts once one is installed and selected. URL:
+.UR https://apps.kde.org/konsole/
+.UE
+.IP \(bu 2
+\fBKwi\fR: A modern, GPU-accelerated terminal emulator for KDE Plasma and other Linux desktops, written in C++ and built on Qt 6, Kirigami, and Ghostty's libghostty-vt terminal emulation library. It uses Vulkan or OpenGL acceleration through the Qt Scene Graph and integrates naturally with the KDE desktop. Designed as a modern alternative to Konsole, it offers a streamlined interface, tabs, keyboard-driven selection, and support for Konsole color schemes. Unlike Ghostty, it uses KDE's native application framework rather than Ghostty's own desktop interface. It also provides reusable terminal components for embedding in other KDE applications. Still relatively young, it has a smaller feature set than Konsole, with development ongoing. It displays Nerd Fonts once one is installed and selected in its font settings. A promising new ghost in the KDE terminal shell! URL:
+.UR https://apps.kde.org/kwi/
+.UE
+.IP \(bu 2
+\fBmintty\fR: A lightweight terminal emulator for Windows, written in C, and the default terminal of Git Bash, Cygwin, and MSYS2. It supports Unicode, true color, and inline images, and it displays Nerd Fonts once one is installed and selected under Options > Text. URL:
+.UR https://mintty.github.io/
+.UE
+.IP \(bu 2
+\fBPtyxis\fR: A container-focused terminal emulator for GNOME, with tabs and profiles, written in C. It displays Nerd Fonts once one is installed and selected. URL:
+.UR https://devsuite.app/ptyxis/
+.UE
+.IP \(bu 2
+\fBRex\fR: A terminal emulator and multiplexer from Superlogical, the company founded by Ghostty creator Mitchell Hashimoto, built on libghostty. It offers persistent sessions, tabs, split panes, a scriptable CLI, and Lua configuration. As of December 2026, Rex is in an invitation-only beta (version 0.1.0). The macOS app and an iOS TestFlight client are available to testers, a Linux server is available, and Linux and Windows desktop clients are still in development. It is free during the beta, with no account required. It displays Nerd Fonts once one is installed and selected in its font settings. URL:
+.UR https://superlogical.com/
+.UE
+.IP \(bu 2
+\fBRio\fR: A GPU-accelerated, cross-platform terminal emulator written in Rust, with tabs and split panes. It displays Nerd Fonts once one is installed and configured. URL:
+.UR https://rioterm.com/
+.UE
+.IP \(bu 2
+\fBst\fR: A minimalist terminal emulator for X11, written in C by the suckless project. It displays Nerd Fonts once one is installed and set in \fIconfig.h\fR and the terminal is recompiled. It omits tabs and scrollback by default, so bring your own multiplexer and/or source patches. Develop your terminal emulator and build from source! URL:
+.UR https://st.suckless.org/
+.UE
+.IP \(bu 2
+\fBTabby\fR: A highly configurable, cross-platform terminal emulator for Linux, macOS, and Windows, written in Typescript, with tabs, split panes, and built-in SSH and serial clients. Its Electron base makes it heavier and slower to start than native terminals, but it displays Nerd Fonts once one is installed and selected. URL:
+.UR https://tabby.sh/
+.UE
+.IP \(bu 2
+\fBTerminal.app\fR: The proprietary default terminal emulator for macOS, with tabs and customizable profiles. It displays Nerd Fonts once one is installed and selected in your profile, though icon sizing and spacing may vary. Let's be real: it looks pretty awful. Still, it's a handy tool for installing Homebrew, and then another terminal emulator! Note that Apple has finally shown some love in macOS Tahoe 26 by adding Liquid Glass-inspired Clear Light and Clear Dark themes, 24-bit color support, and native Powerline glyph support. Many macOS users prefer more modern terminal emulators with advanced features and cross-platform support. URL:
+.UR https://support.apple.com/guide/terminal/welcome/mac
+.UE
+.IP \(bu 2
+\fBTerminator\fR: A GTK-based terminal emulator for Linux, written in Python and built on VTE, that arranges many terminals in tiled grids within a single window. It offers split panes, drag-and-drop layouts, input broadcasting, and plugins, and it displays Nerd Fonts once one is installed and selected in its profile preferences. URL:
+.UR https://gnome-terminator.org/
+.UE
+.IP \(bu 2
+\fBVelocitty\fR: A new terminal emulator for Linux desktops from the Linux Mint team, designed to replace GNOME Terminal as the default in Linux Mint 27, which is in testing as of December 2026. Its design takes inspiration from Ghostty and Ptyxis. It offers tabs with sudo and SSH indicators, custom startup tabs, a tab overview, scrollback search, and preset color schemes, and is licensed under the GPLv3+. It displays Nerd Fonts once one is installed and selected in its preferences. URL:
+.UR https://github.com/xapp-project/velocitty
+.UE
+.IP \(bu 2
+\fBWarp\fR: An open-source (AGPL) terminal emulator for Linux, macOS, and Windows, written in Rust, with a heavy focus on AI features. The client was open sourced in April 2026, and a login has not been required for core use since November 2024. It displays Nerd Fonts once one is installed and selected. SEE:
+.UR https://www.warp.dev/blog/warp-is-now-open-source
+.UE
+and
+.UR https://www.warp.dev/blog/lifting-login-requirement
+.UE
+.IP \(bu 2
+\fBWezTerm\fR: A cross-platform, GPU-accelerated terminal emulator written in Rust, with extensive font features, including Nerd Font symbols and font fallback. Though resource-heavy, it gives power users maximum control through code-as-configuration in Lua, reloaded live as you edit it, plus ligatures, image rendering, and a built-in multiplexer \(em though the latter might not replace tmux et al. The learning curve can feel a bit steep, so start with a simple config. Neovim users who configure in Lua will feel right at home! URL:
+.UR https://wezterm.org/
+.UE
+.IP \(bu 2
+\fBWindows Terminal\fR: The default terminal on Microsoft Windows 11, written in C++, with tabs, split panes, and GPU-accelerated text rendering. It supports Nerd Fonts once one is installed and selected in your profile. If you know what "WSL" is, then you're probably familiar with this program. URL:
+.UR https://learn.microsoft.com/en-us/windows/terminal/
+.UE
+.IP \(bu 2
+\fBxfce4-terminal\fR: The lightweight, GTK-based terminal emulator of the Xfce desktop, written in C and built on VTE. It offers tabs, a drop-down mode, and custom color schemes, and it displays Nerd Fonts once one is installed and selected in its preferences. URL:
+.UR https://docs.xfce.org/apps/xfce4-terminal/start
+.UE
+.IP \(bu 2
+\fBxterm\fR: The classic terminal emulator for the X Window System, written in C. It can display Nerd Fonts once one is installed and set with the \fIfaceName\fR resource, though icon spacing may vary. URL:
+.UR https://invisible-island.net/xterm
+.UE
+.IP \(bu 2
+\fBYakuake\fR: A Quake-inspired drop-down terminal emulator for KDE, built on Konsole technology and written in C++, with tabs and split views. It displays Nerd Fonts once one is installed and selected in your Konsole profile. Instant hacker vibes! SEE: Guake for a GNOME-based alternative. URL:
+.UR https://apps.kde.org/yakuake/
+.UE
 .RE
 .IP
-Note: The default Terminal application on macOS does not support Nerd Fonts. To use Nerd Fonts, consider installing one of the terminal emulators above. For more details on configuring Nerd Fonts, visit:
-.IP
-\fBhttps://www.nerdfonts.com\fR
+TIP: If you work across operating systems, consider cross-platform terminal emulators. For more details on configuring Nerd Fonts, visit:
+.UR https://www.nerdfonts.com
+.UE
+.sp
 .SH INSTALLATION
 To install \fBup\fR, clone the repository to your preferred location and source the scripts in your shell configuration file. For example,
-
+.sp
 git clone https://github.com/LittleWalter/up ~/.local/share/shell/up
 .TP
 Add the following to your \fB.bashrc\fR or \fB.zshrc\fR file:
-
+.sp
 .nf
 source ~/.local/share/shell/up/up.bash
 .fi
@@ -266,50 +418,51 @@ Reload your shell configuration by sourcing your shell configuration file, e.g.,
 To enable tab completion for \fBup\fR, source the \fBup_completion.bash\fR script in your shell configuration file.
 .TP
 Add the following line to your \fB.bashrc\fR or \fB.zshrc\fR file:
-
+.sp
 .nf
 source ~/.local/share/shell/up/up_completion.bash
 .fi
 .TP
 For Zsh, add the following lines to your \fB.zshrc\fR before sourcing \fBup.bash\fR and \fBup_completion.bash\fR:
-
+.sp
 .nf
 autoload -U +X compinit && compinit # Enable Zsh completion
 autoload -U +X bashcompinit && bashcompinit # Enable Bash completion compatibility
 .fi
 .TP
 Reload your shell configuration by sourcing your shell configuration file, e.g., `source ~/.bashrc`, or relaunch terminal.
-.SH ENVIRONMENT VARIABLES
+.sp
+.SH ENVIRONMENT
 .TP
 Place environment variables within .bashrc, .zshrc, or .zshenv.
 .TP
 .B _UP_ALWAYS_VERBOSE
 Controls whether directory change information is always printed (Default: \fIfalse\fR).
-
+.sp
 To enable persistent verbose output, add the following to your shell configuration file:
- 
+.sp
 export _UP_ALWAYS_VERBOSE=true
 .TP
 .B _UP_CONFIG_FILE
 The path to the optional \fBup\fR configuration file, designed to reduce clutter in your shell configuration.
-
+.sp
 Default location: \fB$HOME/.config/up/up_settings.conf\fR
-
+.sp
 To simplify usage and eliminate the need for external parsers, the configuration file adopts a straightforward key-value format:
-
+.sp
 \fB_UP_ENVIRONMENT_VARIABLE_NAME=value\fR
-
+.sp
 For example,
-
+.sp
 .nf
 # ╻ ╻┏━┓   ┏━┓┏━╸╺┳╸╺┳╸╻┏┓╻┏━╸┏━┓ ┏━╸┏━┓┏┓╻┏━╸
 # ┃ ┃┣━┛   ┗━┓┣╸  ┃  ┃ ┃┃┗┫┃╺┓┗━┓ ┃  ┃ ┃┃┗┫┣╸
 # ┗━┛╹  ╺━╸┗━┛┗━╸ ╹  ╹ ╹╹ ╹┗━┛┗━┛╹┗━╸┗━┛╹ ╹╹
-# REF: `man up` or `up --help` for info on environent variables
-
+# TIP: `man up` or `up --help` for info on environment variables
+.sp
 # Genenal Settings
 _UP_ALWAYS_VERBOSE=false
-
+.sp
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
 _UP_REGEX_DEFAULT=false
@@ -317,12 +470,12 @@ _UP_FZF_PWDOPTS=(
 	--height=50%
 	--layout=reverse
 	--prompt=" Path: "
-	--header="󰌑 cd   ^P"
+	--header="󰌑 cd   ^P   ^C"
 	--preview="eza --color=always --icons --tree {}"
 	--bind="ctrl-p:toggle-preview"
-	--bind="ctrl-l:change-preview(eza --color=always --icons -laah {})"
+	--bind="ctrl-l:change-preview(eza --color=always --icons -laah {})"  # Use `eza` for long list
 	--bind="ctrl-i:change-preview(echo '\\`stat\\`:'; stat {})"
-	--bind="ctrl-t:change-preview(eza --color=always --icons --tree {})"
+	--bind="ctrl-t:change-preview(eza --color=always --icons --tree {})" # Use `eza` instead of `tree`
 	--bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
 	--preview-window=70%,border-double,top
 	--preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
@@ -331,7 +484,7 @@ _UP_FZF_PWDOPTS=(
 	--color="fg+:#f4dbd6,bg+:#272935,hl+:#94e2d5"
 	--color="info:#a6da95,prompt:#c6a0f6,pointer:#e28b83,marker:#94e2d5,spinner:#f5a97f,header:#e5c890"
 )
-
+.sp
 # History Settings
 _UP_ENABLE_HIST=true
 _UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
@@ -340,13 +493,13 @@ _UP_FZF_HISTOPTS=(
 	--height=50%
 	--layout=reverse
 	--prompt="󰜊 Path: "
-	--header="󰌑 cd   ^P  󰮉^D   Missing Paths Omitted"
+	--header="󰌑 cd   ^P   ^C  󰮉 ^D   Missing Paths Omitted"
 	--preview="eza --color=always --icons --tree {}"
 	--bind="ctrl-p:toggle-preview"
-	--bind="ctrl-l:change-preview(eza --color=always --icons -laah {})"
+	--bind="ctrl-l:change-preview(eza --color=always --icons -laah {})"  # Use `eza` for long list
 	--bind="ctrl-i:change-preview(echo '\\`stat\\`:'; stat {})"
-	--bind="ctrl-t:change-preview(eza --color=always --icons --tree {})"
-	--bind="ctrl-d:execute(rmd -l {})" # Run custom `rm -rf` script
+	--bind="ctrl-t:change-preview(eza --color=always --icons --tree {})" # Use `eza` instead of `tree`
+	--bind="ctrl-d:execute(rmd -l {})"  # Run custom `rm -rf` script, SEE: bin/rmd in project path
 	--preview-window=hidden
 	--bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
 	--preview-window=70%,border-double,top
@@ -359,7 +512,7 @@ _UP_FZF_HISTOPTS=(
 _UP_EXCLUDED_PATHS=(
 	"$HOME"
 )
-
+.sp
 # Style Settings: Catppuccin Mocha theme
 _UP_NO_STYLES=false
 _UP_DIR_CHANGE_STYLE="\\033[38;2;249;226;175m"
@@ -368,28 +521,28 @@ _UP_PWD_STYLE="\\033[38;2;166;227;161m"
 _UP_OLDPWD_STYLE="\\033[38;2;88;91;112m"
 _UP_REGEX_STYLE="\\033[38;2;116;199;236m"
 .fi
-
-Note: Environment variables explicitly defined in your shell configuration take precedence over values in the configuration file. If a variable is not defined in your shell configuration, the value from the configuration file is used. If neither is set, a sensible default is applied (refer to specific variables for default values).
-
+.sp
+NOTE: Environment variables explicitly defined in your shell configuration take precedence over values in the configuration file. If a variable is not defined in your shell configuration, the value from the configuration file is used. If neither is set, a sensible default is applied (refer to specific variables for default values).
+.sp
 .TP
 .SS PWD ENVIRONMENT VARIABLES
 .TP
 .B _UP_ALWAYS_IGNORE_CASE
 Enables case-insensitive regex matching by default (Default: \fIfalse\fR).
-
+.sp
 To enable this feature, add the following to your shell configuration file:
 .IP
 export _UP_ALWAYS_IGNORE_CASE=true
 .TP
 .B _UP_FZF_PWDOPTS
 Configure \fBfzf\fR options specifically for the current working directory. This environment variable, defined as an array, is utilized by the \fB-f, --fzf\fR option.
-
+.sp
 .nf
 FZF_PWDOPTS_DEFAULT=(
 	--height=50%
 	--layout=reverse
 	--prompt=" Path: "
-	--header="󰌑 cd   ^P"
+	--header="󰌑 cd   ^P   ^C"
 	--preview="tree -C {}"
 	--bind="ctrl-l:change-preview(ls --color=always -lAh {})"
 	--bind="ctrl-t:change-preview(tree -C {})"
@@ -421,27 +574,27 @@ Export the variable to make the changes effective:
 .IP
 export _UP_FZF_PWDOPTS
 .IP
-Note: A compatible terminal emulator with Nerd Fonts is required to render icons (see DEPENDENCIES).
+NOTE: A compatible terminal emulator with Nerd Fonts is required to render icons (see DEPENDENCIES).
 .TP
 .B _UP_REGEX_DEFAULT
 Use regex as default instead of exact matches (Default: \fBfalse\fR).
-
+.sp
 To enable regex searches for ancestor directory names, use: export _UP_REGEX_DEFAULT=true
 .TP
 .SS PATH HISTORY ENVIRONMENT VARIABLES
 .TP
 .B _UP_ENABLE_HIST
 Enable history file (Default: \fBfalse\fR).
-
+.sp
 To enable history logging, use: export _UP_ENABLE_HIST=true
 .TP
 .B _UP_EXCLUDED_PATHS
 An array of exact paths to exclude from the history log.
-
+.sp
 You can define this array in your shell configuration file to prevent specific paths from being logged. Paths listed in the array are matched directly against potential log entries. Wildcard expansion is not guaranteed to work correctly.
-
+.sp
 For example:
-
+.sp
 .nf
 _UP_EXCLUDED_PATHS=(
 	"$HOME"
@@ -451,27 +604,27 @@ _UP_EXCLUDED_PATHS=(
 	"/var/log"
 )
 .fi
-
+.sp
 Export the array to make the exclusions effective:
 .IP
 export _UP_EXCLUDED_PATHS
-
+.sp
 .IP
 This variable accepts full paths only; relative paths and glob patterns are not supported. Ensure that all entries are formatted correctly and represent valid directories or files to avoid unexpected behavior.
-
+.sp
 Default: Empty array, which logs all paths without exclusions.
 .TP
 .B _UP_FZF_HISTOPTS
 Configure \fBfzf\fR options specifically for history entries. This environment variable, defined as an array, is utilized by the \fB-F, --fzf-hist\fR and \fB-m, --fzf-freq\fR options.
-
+.sp
 When `eza` in not available, the default options are defined as:
-
+.sp
 .nf
 FZF_HISTOPTS_DEFAULT=(
 	--height=50%
 	--layout=reverse
 	--prompt="󰜊 Path: "
-	--header="󰌑 cd   ^P   Missing Paths Omitted"
+	--header="󰌑 cd   ^P   ^C   Missing Paths Omitted"
 	--preview-window=hidden
 	--preview="tree -C {}"
 	--bind="ctrl-l:change-preview(ls --color=always -lAh {})"
@@ -485,7 +638,7 @@ FZF_HISTOPTS_DEFAULT=(
 .fi
 .IP
 You can customize these options by defining the \fB_UP_FZF_HISTOPTS\fR array. For example:
-
+.sp
 .nf
 _UP_FZF_HISTOPTS=(
 	--height=40%
@@ -501,10 +654,10 @@ _UP_FZF_HISTOPTS=(
 .fi
 .IP
 Export the variable to make the changes effective:
-
+.sp
 export _UP_FZF_HISTOPTS
 .IP
-Note: A compatible terminal emulator with Nerd Fonts is required to render icons (see DEPENDENCIES).
+NOTE: A compatible terminal emulator with Nerd Fonts is required to render icons (see DEPENDENCIES).
 .TP
 .B _UP_HISTFILE
 Path to the history file (Default: \fB$HOME/.cache/up_history.log\fR).
@@ -522,7 +675,7 @@ Set ANSI styling for error message output.
 .TP
 .B _UP_NO_STYLES
 Disable all output styling (Default: \fBfalse\fR).
-
+.sp
 To disable output styling, use: export _UP_NO_STYLES=true
 .TP
 .B _UP_OLDPWD_STYLE
@@ -533,13 +686,14 @@ Set ANSI styling for the current directory (\fBPWD\fR).
 .TP
 .B _UP_REGEX_STYLE
 Set ANSI styling for regex patterns.
+.sp
 .SH RELATED COMMANDS
 .TP
 .B ph
 A wrapper function for \fBup\fR, designed specifically for navigating path history.
-
+.sp
 This function provides a more intuitive interface than using \fBup\fR directly, enabling efficient directory jumps by leveraging global path tracking with \fBup_passthru\fR.
-
+.sp
 For detailed usage information, see \fBph --help\fR.
 .TP
 .B up_passthru
@@ -551,7 +705,7 @@ alias cd='passthru cd' # cd support
 .br
 alias z='passthru z'   # zoxide support
 .IP
-Note: To skip history logging with \fBcd\fR, use the command:
+NOTE: To skip history logging with \fBcd\fR, use the command:
 .IP
 builtin cd -- <path>
 .P
@@ -560,6 +714,7 @@ To enable these functions, use:
 \fBexport _UP_ENABLE_HIST=true\fR
 .TP
 History-related functions are not sourced when \fB_UP_ENABLE_HIST\fR is not exported.
+.sp
 .SH TIPS AND TRICKS
 .TP
 .B Customize Default Behaviors
@@ -569,19 +724,19 @@ Use the \fB_UP_ENABLE_HIST\fR environment variable to enable or disable history 
 Adjust the maximum history size with \fB_UP_HISTSIZE\fR to suit your usage needs (e.g., increase the limit for longer path histories).
 .IP \(bu 2
 By enabling \fB_UP_REGEX_DEFAULT\fR, ancestor directories are matched using regex patterns by default instead of exact names.
-
+.sp
 .TP
 .B Combine Options for Flexibility
 .IP \(bu 2
 Combine \fB\-i\fR and \fB\-e\fR for case-insensitive regex searches (e.g., \fBup \-ie 'logs'\fR).
 .IP \(bu 2
 Use \fB\-e\fR or \fB\-s\fR with \fB\-x\fR to jump directly to directories based on specific patterns.
-
+.sp
 .TP
 .B Debug Directory Selection
 .IP \(bu 2
 Use the \fB\-v\fR option with any navigation command to print additional path information about the matching process.
-
+.sp
 .TP
 .B Create Aliases for Common Tasks
 .IP \(bu 2
@@ -592,14 +747,14 @@ Simplify navigation by adding aliases to your shell configuration file. Examples
 \fBalias m="up -m"\fR             # Open most frequently visited paths in `fzf`
 .br
 \fBalias recent="up -R 1d"\fR     # List paths accessed in the last day
-
+.sp
 Check for conflicts using \fBcommand -v <alias>\fR.
-
+.sp
 .TP
 .B Advanced Shell Configuration Ideas
 .IP \(bu 2
 Dynamically source and define aliases based on your current shell setup to gracefully handle errors, such as missing or inaccessible scripts.
-
+.sp
 .nf
 # Source the `up` function, if available
 _UP_SCRIPT_PATH="$HOME/.local/share/shell/up/up.bash"
@@ -615,6 +770,10 @@ if command -v up &>/dev/null; then
   fi
   # Path navigation aliases for convenience
   alias u="up -i"             # Jump to nearest regex match, case-insensitive
+  alias 1="up 1"              # Jump to parent, or up one directory
+  alias 2="up 2"              # Jump to grandparent, or up two directories
+  alias 3="up 3"              # Up three directories
+  alias 4="up 4"              # Up four directories
   # Check if path history logging is enabled
   if [[ "$(up -H)" =~ enabled ]]; then
     alias cd="up_passthru cd" # Track path history with `cd`
@@ -623,34 +782,71 @@ if command -v up &>/dev/null; then
   fi
 fi
 .fi
-
+.IP \(bu 2
+Keybind path history: create a shortcut that launches the \fBph\fR wrapper function, if path history is enabled.
+.sp
+Bind Control-G in Zsh:
+.sp
+.nf
+ph-widget() {
+  zle push-line         # stash whatever you were typing
+  BUFFER=" ph"          # leading space: skipped by HIST_IGNORE_SPACE, if set
+  zle accept-line
+}
+zle -N ph-widget
+bindkey \(aq^G\(aq ph-widget  # Ctrl+G: use `bindkey` to list all keybinds 
+.fi
+.sp
+Bind Control-G in Bash:
+.sp
+.nf
+# Control-G: use `bind -P` to list all keybinds
+bind \(aq"\eC-g": "\eC-a\eC-k ph\en"\(aq
+.fi
+.sp
+Control-G normally aborts the current line, which Control-C also does, so little is lost. Avoid Control-P (previous history) and Control-H (Backspace in some terminals), and check a key for conflicts before binding it with \fBbindkey\fR in Zsh or \fBbind -P\fR in Bash.
+.sp
 .TP
 .B Tab Completion
 .IP \(bu 2
 Enable tab completion for faster navigation. Source the provided \fBup_completion.bash\fR script in your shell configuration file (see TAB COMPLETION SETUP).
+.sp
 .SH SEE ALSO
 \fBcd(1)\fR, \fBeza(1)\fR, \fBfzf(1)\fR, \fBstat(1)\fR, \fBtree(1)\fR, \fBzoxide(1)\fR
-
+.sp
 For more information on related tools, visit:
-.nf
-https://github.com/eza-community/eza
-https://github.com/junegunn/fzf
-https://github.com/Old-Man-Programmer/tree
-https://github.com/ajeetdsouza/zoxide
-.fi
+.sp
+.UR "https://github.com/eza-community/eza"
+.UE
+.sp
+.UR "https://github.com/junegunn/fzf"
+.UE
+.sp
+.UR "https://github.com/Old-Man-Programmer/tree"
+.UE
+.sp
+.UR "https://github.com/ajeetdsouza/zoxide"
+.UE
+.sp
 .SH LICENSE
 This project is licensed under the MIT License.
-
+.sp
 Detailed licensing information can be found in the LICENSE file included in the repository or by visiting:
-https://opensource.org/licenses/MIT
+.sp
+.UR https://opensource.org/licenses/MIT
+.UE
+.sp
 .SH BUGS AND KNOWN ISSUES
-The accompanying tab completion script lacks support for color formatting and consistent ordering due to limitations in shell completion frameworks.
-
-.nf
+.spThe accompanying tab completion script lacks support for color formatting and consistent ordering due to limitations in shell completion frameworks.
+.sp
 Report issues or suggestions for improvement at:
-https://github.com/LittleWalter/up/issues
-.fi
+.sp
+.UR https://github.com/LittleWalter/up/issues
+.UE
+.sp
 .SH AUTHOR
 LittleWalter
-
-Source code: https://github.com/LittleWalter/up
+.sp
+Source code:
+.UR https://github.com/LittleWalter/up
+.UE

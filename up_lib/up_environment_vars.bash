@@ -4,9 +4,10 @@
 # Constant definitions used by `up` including those defined by
 # environment variables, plus related helper functions.
 
-### Non-environment variable named constants: avoid magic values in logic #######
+### Non-environment constants: avoid magic values in logic ######################
 
-VERSION="1.0.0"
+_UP_VERSION="1.1.0"
+_UP_CHANGED_DATE="December 20, 2026"
 
 EXIT_SUCCESS=0
 EXIT_FAILURE=1
@@ -66,8 +67,8 @@ _up::initialize_fzf_options() {
 	fi
 
 	# Check for Rust-based `ustat` availability
-  # NOTE: Added in case there's a GNU coreutils vs. uutils-coreutils linking conflict in
-  # Homebrew, etc. The one-line BSD version of `stat` is harder to read.
+	# NOTE: Added in case there's a GNU coreutils vs. uutils-coreutils linking conflict in
+	# Homebrew, etc. The one-line BSD version of `stat` is harder to read.
 	if _up::is_command_available "ustat"; then
 		stat_option="echo '\`stat\`:'; ustat {}"
 	elif _up::is_command_available "gstat"; then
@@ -79,7 +80,7 @@ _up::initialize_fzf_options() {
 		--height=50%
 		--layout=reverse
 		--prompt="󰜊 Path: "
-		--header="󰌑 cd   ^P   Missing Paths Omitted"
+		--header="󰌑 cd   ^P   ^C   Missing Paths Omitted"
 		--preview-window=hidden
 		--preview="$tree_option"
 		--bind="ctrl-l:change-preview($ls_option)"
@@ -95,7 +96,7 @@ _up::initialize_fzf_options() {
 		--height=50%
 		--layout=reverse
 		--prompt=" Path: "
-		--header="󰌑 cd   ^P"
+		--header="󰌑 cd   ^P   ^C"
 		--preview="$tree_option"
 		--bind="ctrl-l:change-preview($ls_option)"
 		--bind="ctrl-t:change-preview($tree_option)"
@@ -111,8 +112,8 @@ _up::initialize_fzf_options() {
 	FZF_PWDOPTS=("${_UP_FZF_PWDOPTS[@]:-${FZF_PWDOPTS_DEFAULT[@]}}")
 }
 
-# Parses and processes key-value pairs in configuration file, if the file exists
-# Comments and empty lines are skipped
+# Parses and processes key-value pairs in configuration file, if the file exists.
+# Comments and empty lines are skipped.
 _up::load_config_file() {
 	local -r config_file="${_UP_CONFIG_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/up/up_settings.conf}"
 

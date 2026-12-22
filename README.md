@@ -21,16 +21,20 @@ Kiss tedious `cd ..` chains goodbye!
 
 ## 📜 Table of Contents
 - [Key Features](#-key-features)
+- [Why `up`?](#-why-up)
 - [Installation](#-installation)
     - [Bash](#bash)
     - [Zsh](#zsh)
+    - [Requirements](#requirements)
+    - [`rmd` Script (Optional)](#rmd-script-optional)
     - [Man Page (Optional)](#man-page-optional)
+- [Uninstalling](#-uninstalling)
 - [Configuration](#-configuration)
 - [Usage](#-usage)
     - [Jump by Index](#jump-by-index)
     - [Jump to a Directory Name](#jump-to-a-directory-name)
     - [Jump to a Directory Name Using Regex](#jump-to-directory-name-using-regex)
-    - [Jump by `fzf`](#jump-by-fzf-fuzzy-finderhttpsgithubcomjunegunnfzf)
+    - [Jump by `fzf`](#jump-by-fzf-fuzzy-finder)
     - [Verbose Mode](#verbose-mode)
     - [Navigation to `HOME` and Previous Paths](#navigate-to-home-and-previous-paths)
     - [Output Style Environment Variables](#output-style-environment-variables)
@@ -58,7 +62,7 @@ Kiss tedious `cd ..` chains goodbye!
 
 5. **History Features (Optional)**
     - Track recently visited directories by exporting `_UP_ENABLE_HIST=true`.
-    - Jump history using `-F` (`fzf`) or the [](#ph-path-history-wrapper-function) wrapper.
+    - Jump history using `-F` (`fzf`) or the [`ph`](#ph-path-history-wrapper-function) wrapper.
         - Use `up_passthru` to capture directory changes from `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), etc.
     - List history in order of recency with `-l`.
     - Clear history using `-c`.
@@ -69,6 +73,14 @@ Kiss tedious `cd ..` chains goodbye!
 7. **Compatibility**
     - Supports both Bash and Zsh, with minimal, standard tool dependencies ensuring fast performance.
     - Optional integration with the fuzzy finder [`fzf`](https://github.com/junegunn/fzf), featuring [`tree`](https://oldmanprogrammer.net/source.php?dir=projects/tree), `ls`, and `stat` previews. (Or [`eza`](https://github.com/eza-community/eza) for `tree` and `ls` output, if available.)
+
+---
+
+## 🧭 Why `up`?
+
+Tools like [`zoxide`](https://github.com/ajeetdsouza/zoxide) and [`jump`](https://github.com/gsamokovarov/jump) rank directories you have visited before, which is ideal for hopping between projects. `up` solves a narrower problem: moving *up* to an ancestor of the directory you are already in. It needs no history and no prior visit, and tab completion lists only your current ancestors.
+
+The tools complement each other. With optional path history enabled, [`up_passthru`](#up_passthru-helper-function) can log jumps made with `cd`, `zoxide`, and others, so `up` can recall them later.
 
 ---
 
@@ -114,7 +126,7 @@ The `autoload` lines enable autocompletion modules.
 Add to `.zshrc`:
 
 ```bash
-autoload -U +X compinit && compinit # Enable Zsh completion 
+autoload -U +X compinit && compinit # Enable Zsh completion
 autoload -U +X bashcompinit && bashcompinit # Enable Bash completion compatibility
 
 source ~/.local/share/shell/up/up.bash # The `up` function
@@ -133,23 +145,62 @@ echo 'source ~/.local/share/shell/up/up.bash' >> ~/.zshrc
 echo 'source ~/.local/share/shell/up/up_completion.bash' >> ~/.zshrc
 ```
 
+### Requirements
+
+| Tool | Used for | Required? |
+| --- | --- | --- |
+| Bash or Zsh | Everything | Yes |
+| [`fzf`](https://github.com/junegunn/fzf) | Interactive jumps: `-f`, `-F`, `-R`, `-m` | Optional |
+| [`eza`](https://github.com/eza-community/eza) | Icon-rich `tree` and `ls` previews in `fzf` | Optional |
+| [`tree`](https://oldmanprogrammer.net/source.php?dir=projects/tree) | `fzf` directory previews when `eza` is not installed | Optional |
+| `ls`, `stat` | `fzf` preview panes | Standard tools |
+| [Nerd Font](https://www.nerdfonts.com/) | Icons in the default `fzf` headers and `eza` output | Optional |
+| [`rmd`](bin/README.md) (bundled in `bin/`) | Deleting paths from `fzf` with a key binding, as in the [sample configuration](#configuration-file-format) | Optional |
+
+### `rmd` Script (Optional)
+
+[`rmd`](bin/README.md) is a small, standalone POSIX `sh` script bundled in `bin/`. It is a safer `rm -rf`: it previews a path, refuses to remove protected directories, and asks for confirmation. `up` does not need it, but the [sample configuration](#configuration-file-format) uses it for a `Ctrl-D` delete binding in `fzf` path history. Install it only if you want that.
+
+Link it into a directory on your `PATH`:
+
+```sh
+mkdir -p ~/.local/bin
+ln -s ~/.local/share/shell/up/bin/rmd ~/.local/bin/rmd
+```
+
+If `~/.local/bin` is not on your `PATH`, add `export PATH="$HOME/.local/bin:$PATH"` to your shell configuration. See [`bin/README.md`](bin/README.md) for other ways to install it, or run `rmd --help`.
+
 ### Man Page (Optional)
 
-The man page for `up` provides detailed usage information that complements the `-h`/`--help` flags and this README. Installing it is optional but recommended for improved command-line documentation.
+The man page for `up` provides detailed usage information that complements the `-h`/`--help` flags and this README. Installing it is optional but recommended for improved command-line documentation. A separate man page for the optional [`rmd`](#rmd-script-optional) script is also available.
 
 To install the man page, run the following commands:
 
 ```sh
-cd ~/.config/shell/up/man         # Navigate to the directory where the scripts are located
-chmod +x install_up_man_page.bash # Ensure the script is executable
-./install_up_man_page.bash        # Run the installation script
+cd ~/.local/share/shell/up/man    # Navigate to the directory where the scripts are located
+chmod +x install-man-page.sh      # Ensure the script is executable
+./install-man-page.sh             # Run the installation script (prompts for system or user install)
 ```
 
-After installation, verify that the man page is available by running:
+The script asks whether to include the optional `rmd` man page as well; the default is no. After installation, verify that the man page is available by running:
 
 ```sh
 man up
+man rmd   # Only if you chose to install the rmd man page
 ```
+
+The install script also accepts options, so it can run without prompts:
+
+| Option | Description |
+| --- | --- |
+| `--user` | Install for your account only (`~/.local/share/man`); skips the prompt |
+| `--system` | Install system-wide (`/usr/share/man`); requires `sudo`; skips the prompt |
+| `-r`, `--with-rmd` | Also install the optional `rmd` man page (without this flag, you are asked when running interactively) |
+| `-u`, `--uninstall` | Remove the installed man pages, including `rmd`'s (both locations, unless `--user` or `--system` is given) |
+| `-c`, `--no-color` | Disable colored output (the `NO_COLOR` environment variable is also respected) |
+| `-h`, `--help` | Show usage and exit |
+
+For a user install, `man` must be able to find `~/.local/share/man`. The script checks your `manpath` and prints the `export MANPATH=...` line only if it is needed.
 
 ### 📝 Sidenote on `HOME` Directory Organization
 
@@ -166,6 +217,32 @@ export XDG_CONFIG_HOME="$HOME/.config" # Configuration files
 export XDG_DATA_HOME="$HOME/.local/share" # Persistent data storage
 export XDG_CACHE_HOME="$HOME/.cache" # Non-essential files such as shell command history, log files, etc.
 ```
+
+---
+
+## 🧹 Uninstalling
+
+1. Remove the `source` lines for `up.bash` and `up_completion.bash` from your `.bashrc`, `.bash_profile`, or `.zshrc`, along with any `up_passthru` aliases and `_UP_*` variables you added.
+2. Remove the man pages, if you installed them (do this before deleting the repository, since the script lives there). This removes the `rmd` man page too:
+
+    ```sh
+    cd ~/.local/share/shell/up/man
+    ./install-man-page.sh --uninstall
+    ```
+
+3. If you linked `rmd` onto your `PATH`, remove the link (or copy):
+
+    ```sh
+    rm ~/.local/bin/rmd
+    ```
+
+4. Delete the cloned repository:
+
+    ```sh
+    rm -rf ~/.local/share/shell/up
+    ```
+
+5. Optionally, delete files `up` created: the settings directory `~/.config/up/` and the history log (`~/.cache/up_history.log` by default, or wherever `_UP_HISTFILE` points).
 
 ---
 
@@ -195,17 +272,26 @@ You can centralize your environment variable definitions in a dedicated configur
 export _UP_CONFIG_FILE=$HOME/.config/up/my_custom_config.conf
 ```
 
+A sample file is included at [`examples/up_settings.conf`](examples/up_settings.conf). To use it:
+
+```sh
+mkdir -p ~/.config/up
+cp ~/.local/share/shell/up/examples/up_settings.conf ~/.config/up/
+```
+
 #### Configuration File Format
 
 The configuration file uses simple key-value pairs to define environment variables:
+
+**NOTE**: The following sample is the author's personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [uutils coreutils](https://github.com/uutils/coreutils) version of `stat` (installed here as `ustat`), and the bundled [`rmd`](#rmd-script-optional) script for the `ctrl-d` delete binding. Replace `ustat` with `stat` if you do not have uutils coreutils, and remove the `ctrl-d` binding if you do not install `rmd`.
 
 ```sh
 # ╻ ╻┏━┓   ┏━┓┏━╸╺┳╸╺┳╸╻┏┓╻┏━╸┏━┓ ┏━╸┏━┓┏┓╻┏━╸
 # ┃ ┃┣━┛   ┗━┓┣╸  ┃  ┃ ┃┃┗┫┃╺┓┗━┓ ┃  ┃ ┃┃┗┫┣╸
 # ┗━┛╹  ╺━╸┗━┛┗━╸ ╹  ╹ ╹╹ ╹┗━┛┗━┛╹┗━╸┗━┛╹ ╹╹
-# REF: `man up` or `up --help` for info on environent variables
+# REF: `man up` or `up --help` for info on environment variables
 
-# Genenal Settings
+# General Settings
 _UP_ALWAYS_VERBOSE=false
 
 # PWD Settings
@@ -244,7 +330,7 @@ _UP_FZF_HISTOPTS=(
   --bind="ctrl-l:change-preview(eza --color=always --icons -laah {})"
   --bind="ctrl-i:change-preview(echo '\`stat\`:'; ustat {})"
   --bind="ctrl-t:change-preview(eza --color=always --icons --tree {})"
-  --bind="ctrl-d:execute(rmd -l {})" # Run custom `rm -rf` script
+  --bind="ctrl-d:execute(rmd -l {})" # Delete with the bundled `rmd` script (optional)
   --preview-window=hidden
   --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
   --preview-window=70%,border-double,top
@@ -389,18 +475,18 @@ When [`eza`](https://github.com/eza-community/eza) is not installed, the default
 
 ```sh
 FZF_PWDOPTS_DEFAULT=(
-	--height=50%
-	--layout=reverse
-	--prompt=" Path: "
-	--header="󰌑 cd   ^P"
-	--preview="tree -C {}"
-	--bind="ctrl-l:change-preview(ls --color=always -lAh {})"
-	--bind="ctrl-i:change-preview(echo '\`stat\` Information:'; stat {})"
-	--bind="ctrl-t:change-preview(tree -C {})"
-	--bind="ctrl-p:toggle-preview"
-	--bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
-	--preview-window=70%,border-double,top
-	--preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
+        --height=50%
+        --layout=reverse
+        --prompt=" Path: "
+        --header="󰌑 cd   ^P"
+        --preview="tree -C {}"
+        --bind="ctrl-l:change-preview(ls --color=always -lAh {})"
+        --bind="ctrl-i:change-preview(echo '\`stat\` Information:'; stat {})"
+        --bind="ctrl-t:change-preview(tree -C {})"
+        --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
+        --preview-window=70%,border-double,top
+        --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
 )
 ```
 **NOTE**: The [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) for [icons](https://www.nerdfonts.com/) might not render in this Markdown file.
@@ -426,11 +512,11 @@ For example,
 ```sh
 # Define an array of fzf options for PWD
 _UP_FZF_PWDOPTS=(
-	--height=50%
-	--layout=reverse
-	--prompt="Select: "
-	--preview="ls -A {}"
-	--bind="ctrl-p:toggle-preview"
+        --height=50%
+        --layout=reverse
+        --prompt="Select: "
+        --preview="ls -A {}"
+        --bind="ctrl-p:toggle-preview"
 )
 export _UP_FZF_PWDOPTS
 ```
@@ -458,7 +544,7 @@ pwd: /Volumes/WD_SSD_1TB/Pictures
 ```
 
 ```sh
-$ up verbose 2
+$ up --verbose 2
 up: jumped 2 dirs
 old: /Volumes/WD_SSD_1TB/Pictures/wallpapers/apple
 pwd: /Volumes/WD_SSD_1TB/Pictures
@@ -557,7 +643,7 @@ export _UP_HISTFILE="$XDG_CACHE_HOME/up/up_path_history.log"
 export _UP_HISTSIZE=1000
 ```
 
-Exclude paths from history logging with the `_UP_EXCLUDED_PATHS` environent variable in `.bashrc`, `.zshrc`, or `.zshenv`:
+Exclude paths from history logging with the `_UP_EXCLUDED_PATHS` environment variable in `.bashrc`, `.zshrc`, or `.zshenv`:
 
 ```bash
 _UP_EXCLUDED_PATHS=(
@@ -682,19 +768,19 @@ When [`eza`](https://github.com/eza-community/eza) is not installed, the default
 
 ```sh
 FZF_HISTOPTS_DEFAULT=(
-	--height=50%
-	--layout=reverse
-	--prompt="󰜊 Path: "
-	--header="󰌑 cd   ^P   Missing Paths Omitted"
-	--preview-window=hidden
-	--preview="tree -C {}"
-	--bind="ctrl-l:change-preview(ls --color=always -lAh {})"
-	--bind="ctrl-t:change-preview(tree -C {})"
-	--bind="ctrl-i:change-preview(echo '\`stat\` Information:'; stat {})"
-	--bind="ctrl-p:toggle-preview"
-	--bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
-	--preview-window=70%,border-double,top
-	--preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
+        --height=50%
+        --layout=reverse
+        --prompt="󰜊 Path: "
+        --header="󰌑 cd   ^P   Missing Paths Omitted"
+        --preview-window=hidden
+        --preview="tree -C {}"
+        --bind="ctrl-l:change-preview(ls --color=always -lAh {})"
+        --bind="ctrl-t:change-preview(tree -C {})"
+        --bind="ctrl-i:change-preview(echo '\`stat\` Information:'; stat {})"
+        --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
+        --preview-window=70%,border-double,top
+        --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
 )
 ```
 
@@ -733,7 +819,7 @@ By default, `up` only tracks its own path history when `_UP_ENABLE_HIST=true` is
 To capture and track global path histories, use the `up_passthru` helper function by adding aliases to `.bashrc` and `.zshrc`.
 
 ```bash
-# up: Global history logging 
+# up: Global history logging
 alias cd='up_passthru cd' # cd: Use `builtin cd -- <path>` to a skip logging
 alias z='up_passthru z'   # zoxide
 ```
@@ -745,3 +831,27 @@ alias z='up_passthru z'   # zoxide
 If you are tracking path history of `cd`, `zoxide`, `jump`, etc., using `up_passthru`, this is a more intuitive interface.
 
 ![ph --help screenshot](assets/ph_help_screenshot.jpg "`ph --help` is an `up` wrapper for path history")
+
+##### Keybind for `ph` (Optional)
+
+To launch `ph` with a single key, add a widget to your shell configuration. This example uses `Ctrl-G`, which normally only aborts the current line (`Ctrl-C` does the same).
+
+Zsh (`.zshrc`):
+
+```zsh
+ph-widget() {
+  zle push-line         # stash whatever you were typing
+  BUFFER=" ph"          # leading space: skipped by HIST_IGNORE_SPACE, if set
+  zle accept-line
+}
+zle -N ph-widget
+bindkey '^G' ph-widget  # Ctrl+G
+```
+
+Bash (`.bashrc`):
+
+```bash
+bind '"\C-g": "\C-a\C-k ph\n"' # Ctrl+G; clears the current line first
+```
+
+Avoid `Ctrl-P` (previous history) and `Ctrl-H` (Backspace in some terminals). Before binding any key, check for conflicts with `bindkey` in Zsh or `bind -P` in Bash. With a Zsh vi-mode plugin, the binding applies to insert mode only; bind it again in command mode with `bindkey -M vicmd '^G' ph-widget` if you want it there.
