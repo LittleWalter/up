@@ -45,6 +45,26 @@ _up::page() {
 	cat # Fallback: No paginator available
 }
 
+# Removes `-n`/`--no-pager` from the args, wherever it appears, including in
+# combined flags like `-ln`. Sets NO_PAGER and UP_ARGS, so callers must declare
+# both as `local` to limit the effect to one invocation
+_up::extract_no_pager_flag() {
+	local arg
+	UP_ARGS=()
+	for arg in "$@"; do
+		case "$arg" in
+			--no-pager) NO_PAGER=true ;;
+			--*|*/) UP_ARGS+=("$arg") ;; # trailing slash means directory name
+			-*n*)
+				NO_PAGER=true
+				arg="${arg//n/}"
+				[[ "$arg" != "-" ]] && UP_ARGS+=("$arg")
+				;;
+			*) UP_ARGS+=("$arg") ;;
+		esac
+	done
+}
+
 # Remove leading 0's, base-10 conversion: $1=<integer string>
 _up::remove_leading_zeros() {
 	local -r integer="$1"

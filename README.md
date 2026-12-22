@@ -551,6 +551,8 @@ export _UP_PAGER_PATH="/usr/bin/less"
 export _UP_NO_PAGER=true
 ```
 
+To skip the pager just once, pass `-n` or `--no-pager` in any position, e.g., `up -l -n`, `up -ln`, or `ph --list --no-pager`. For `up_passthru`, it must be the first argument.
+
 Output that is piped or redirected is never paged.
 
 ### Path History Navigation (Optional)

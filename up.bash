@@ -64,6 +64,7 @@ EOF
 	_up::print_help_label "FLAGS"
 	cat <<EOF
   -h, --help     Print help
+  -n, --no-pager Print directly, without a pager
   -v, --verbose  Print additional information about directory changes, etc.
 
     PWD Navigation:
@@ -516,6 +517,11 @@ _up::filter_ancestors_with_fzf() {
 ### `up <int|dir name|regex>` ##########################################
 
 up() {
+	local NO_PAGER="$NO_PAGER" # Changes last for this invocation only
+	local UP_ARGS
+	_up::extract_no_pager_flag "$@"
+	set -- "${UP_ARGS[@]}"
+
 	# Check if `cd` is available
 	if ! _up::is_command_available "cd"; then
 		_up::print_msg "\`cd\` command not found"
