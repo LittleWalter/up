@@ -84,13 +84,9 @@ EOF
 EOF
 	_up::print_help_label "FLAGS"
 	cat <<EOF
-<<<<<<< HEAD
   -V, --version  Print version number, last-changed date, and exit
   -h, --help     Print help and exit
-=======
-  -h, --help     Print help
   -n, --no-pager Print directly, without a pager
->>>>>>> 878853dbcf85fc69eaee25ad81f526fa9336e13e
   -v, --verbose  Print additional information about directory changes, etc.
 
     PWD Navigation:

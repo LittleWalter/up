@@ -380,6 +380,9 @@ Only Alacritty and WezTerm have been tested with these scripts, but all of the f
 and
 .UR https://www.warp.dev/blog/lifting-login-requirement
 .UE
+URL:
+.UR https://www.warp.dev/
+.UE
 .IP \(bu 2
 \fBWezTerm\fR: A cross-platform, GPU-accelerated terminal emulator written in Rust, with extensive font features, including Nerd Font symbols and font fallback. Though resource-heavy, it gives power users maximum control through code-as-configuration in Lua, reloaded live as you edit it, plus ligatures, image rendering, and a built-in multiplexer \(em though the latter might not replace tmux et al. The learning curve can feel a bit steep, so start with a simple config. Neovim users who configure in Lua will feel right at home! URL:
 .UR https://wezterm.org/
@@ -477,12 +480,9 @@ For example,
 .sp
 # Genenal Settings
 _UP_ALWAYS_VERBOSE=false
-<<<<<<< HEAD
-.sp
-=======
 _UP_NO_PAGER=false
-
->>>>>>> 878853dbcf85fc69eaee25ad81f526fa9336e13e
+_UP_PAGER_PATH=bat
+.sp
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
 _UP_REGEX_DEFAULT=false
@@ -509,7 +509,6 @@ _UP_FZF_PWDOPTS=(
 _UP_ENABLE_HIST=true
 _UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
 _UP_HISTSIZE=1000
-_UP_PAGER_PATH=less
 _UP_FZF_HISTOPTS=(
 	--height=50%
 	--layout=reverse

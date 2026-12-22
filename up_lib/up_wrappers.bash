@@ -7,7 +7,7 @@ _up::print_up_passthru_banner() {
 	cat <<EOF
 ╻ ╻┏━┓   ┏━┓┏━┓┏━┓┏━┓╺┳╸╻ ╻┏━┓╻ ╻
 ┃ ┃┣━┛   ┣━┛┣━┫┗━┓┗━┓ ┃ ┣━┫┣┳┛┃ ┃
-┗━┛╹  ╺━╸╹  ╹ ╹┗━┛┗━┛ ╹ ╹ ╹╹┗╸┗━┛ for $(_up::print_version)
+┗━┛╹  ╺━╸╹  ╹ ╹┗━┛┗━┛ ╹ ╹ ╹╹┗╸┗━┛ for $(_up::print_version true)
 EOF
 }
 
@@ -27,12 +27,9 @@ EOF
 	_up::print_help_label "FLAGS"
 	cat <<EOF
   -H, --hist-status  Display the status of history logging
-  -h, --help         Print help
-<<<<<<< HEAD
   -V, --version      Print \`up --version\` information
-=======
+  -h, --help         Print help
   -n, --no-pager     Print help without a pager (must be the first flag)
->>>>>>> 878853dbcf85fc69eaee25ad81f526fa9336e13e
 EOF
 	_up::print_help_label "EXAMPLES"
 	cat <<EOF
@@ -76,7 +73,7 @@ up_passthru() {
 	fi
 	if [[ "$1" =~ ^(-V|--version)$ ]]; then
 		printf 'up_passthru for '
-		_up::print_version
+		_up::print_version true
 		return 0
 	fi
 	if [[ "$1" =~ ^(-H|--hist-status)$ ]]; then
@@ -109,7 +106,7 @@ _up::print_ph_banner() {
 	cat <<EOF
 ┏━┓╻ ╻
 ┣━┛┣━┫
-╹  ╹ ╹ for $(_up::print_version)
+╹  ╹ ╹ for $(_up::print_version true)
 EOF
 }
 
@@ -184,7 +181,7 @@ ph() {
 				;;
 			-V|--version)
 				printf 'ph for '
-				_up::print_version
+				_up::print_version true
 				return 0
 				;;
 			-l|--list)
