@@ -24,8 +24,8 @@ _up::page() {
 		return
 	fi
 
-	# Array of paginators (commands w/o options)
-	local paginators=("bat" "less" "most" "more")
+	# Array of the most common paginators (commands w/o options)
+	local paginators=("bat" "batcat" "less" "most" "more")
 
 	if [[ -n "$PAGER_PATH" ]]; then
 		if _up::is_command_available "$PAGER_PATH"; then
