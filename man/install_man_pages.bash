@@ -3,6 +3,10 @@
 # ┃┃┗┫┗━┓ ┃ ┣━┫┃  ┃     ┃┃┃┣━┫┃┗┫   ┣━┛┣━┫┃╺┓┣╸ ┗━┓ ┣┻┓┣━┫┗━┓┣━┫
 # ╹╹ ╹┗━┛ ╹ ╹ ╹┗━╸┗━╸╺━╸╹ ╹╹ ╹╹ ╹╺━╸╹  ╹ ╹┗━┛┗━╸┗━┛╹┗━┛╹ ╹┗━┛╹ ╹
 # Simple man page installation script for the `up` function and, optionally, the `rmd` script.
+#
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 
 # Set man page filenames and paths
 CORE_PAGES=("up.1")

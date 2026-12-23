@@ -2,6 +2,10 @@
 # ┏━┓┏┳┓╺┳┓ Simple recursive path deletion script with POSIX compliance
 # ┣┳┛┃┃┃ ┃┃ and a little bit of ANSI styling. Confirm terminal path
 # ╹┗╸╹ ╹╺┻┛ deletions and avoid unintended `rm -rf` commands!
+#
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 
 unset CDPATH # Otherwise `cd` may search CDPATH and print the directory
 

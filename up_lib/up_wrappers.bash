@@ -2,6 +2,10 @@
 # ┃ ┃┣━┛   ┃╻┃┣┳┛┣━┫┣━┛┣━┛┣╸ ┣┳┛┗━┓ ┣┻┓┣━┫┗━┓┣━┫
 # ┗━┛╹  ╺━╸┗┻┛╹┗╸╹ ╹╹  ╹  ┗━╸╹┗╸┗━┛╹┗━┛╹ ╹┗━┛╹ ╹
 # `up` wrapper function definitions: `up_passthru`, `ph` (path history)
+#
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 
 _up::print_up_passthru_banner() {
 	cat <<EOF
@@ -49,7 +53,7 @@ EOF
 	cat <<EOF
   _UP_ENABLE_HIST     Enable history file (Default: false)
   _UP_EXCLUDED_PATHS  List of paths to exclude from history as an array
-  _UP_HISTFILE        Path to the history file (Set as: $LOG_FILE)
+  _UP_HISTFILE        Path to the history file (Set as: $(_up::tildify_path "$LOG_FILE"))
   _UP_HISTSIZE        Maximum number of history entries (Set as: $LOG_SIZE)
 EOF
 }
@@ -156,7 +160,7 @@ EOF
   _UP_ENABLE_HIST     Enable history file (Default: false)
   _UP_EXCLUDED_PATHS  List of paths to exclude from history as an array
   _UP_FZF_HISTOPTS    Set \`fzf\` options for history as an array
-  _UP_HISTFILE        Path to the history file (Set as: $LOG_FILE)
+  _UP_HISTFILE        Path to the history file (Set as: $(_up::tildify_path "$LOG_FILE"))
   _UP_HISTSIZE        Maximum number of history entries (Set as: $LOG_SIZE)
 EOF
 }

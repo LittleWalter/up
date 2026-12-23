@@ -2,6 +2,10 @@
 # ┃ ┃┣━┛   ┃ ┃ ┃ ┃┃  ┗━┓ ┣┻┓┣━┫┗━┓┣━┫
 # ┗━┛╹  ╺━╸┗━┛ ╹ ╹┗━╸┗━┛╹┗━┛╹ ╹┗━┛╹ ╹
 # Miscellaneous helper function definitions
+#
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 
 # Basic check to check whether a command exists
 _up::is_command_available() {
@@ -99,6 +103,93 @@ _up::pluralize() {
 	fi
 
 	echo "$word_result" # Output the pluralized word
+}
+
+# Abbreviate a single path with `~` in place of `$HOME`
+# $1=<raw path>
+_up::tildify_path() {
+	local dir="$1"
+	local home="${HOME%/}"  # Ignore any trailing slash
+
+	if [[ -n "$home" && ( "$dir" == "$home" || "$dir" == "$home"/* ) ]]; then
+		printf '~%s\n' "${dir#"$home"}"
+	else
+		printf '%s\n' "$dir"
+	fi
+}
+
+# A stream-based abbreviation of a path list with `~` in place of `$HOME`
+_up::tildify_paths() {
+	local line
+	while IFS= read -r line; do
+		if [[ "$line" == */* ]]; then
+			printf '%s' "${line%%/*}"        # Text before the first slash
+			_up::tildify_path "/${line#*/}"       # The path itself
+		else
+			printf '%s\n' "$line"            # Headers, blank lines, etc.
+		fi
+	done
+}
+
+# Like fzf, but shows paths with ~ and returns the full path
+# stdin: one path per line; args: fzf options
+# Sends two tab-separated columns (real path, display path) and shows only the second
+_up::fzf_tilde() {
+	local line selected
+	selected=$(
+		while IFS= read -r line; do
+			printf '%s\t' "$line"
+			_up::tildify_path "$line"
+		done | fzf "$@" --delimiter=$'\t' --with-nth=2
+	) || return
+	printf '%s\n' "${selected%%$'\t'*}"
+}
+
+# Reads paths on stdin, one per line, and prints the ones that still exist
+_up::existing_dirs() {
+	local dir
+	while IFS= read -r dir; do
+		[[ -d "$dir" ]] && printf '%s\n' "$dir"
+	done
+	return 0
+}
+
+# Pick a path with fzf and cd into it
+# stdin: paths, one per line; $1=<list name> $2..=<fzf options>
+_up::pick_and_jump() {
+	local -r list_name="$1"
+	shift
+
+	if ! _up::is_command_available "fzf"; then
+		_up::print_msg "\`fzf\` command not found: check installation of fuzzy finder"
+		return "$ERR_ACCESS"
+	fi
+
+	local paths selected
+	paths=$(_up::existing_dirs)
+	if [[ -z "$paths" ]]; then
+		_up::print_msg "no existing paths in $list_name"
+		return 0
+	fi
+
+	selected=$(_up::fzf_tilde "$@" <<< "$paths")
+	if [[ -z "$selected" ]]; then
+		_up::print_msg "fzf: no path selected in $list_name"
+		return 0
+	elif [[ "$selected" == "$PWD" ]]; then
+		_up::print_msg "fzf: already in: ${PWD_STYLE}$(_up::tildify_path "$selected")${RESET}"
+		return "$ERR_NO_CHANGE"
+	fi
+
+	local -r prejump_path="$PWD"
+	if ! builtin cd -- "$selected"; then
+		_up::print_msg "fzf: failed to change to: ${ERR_STYLE}$(_up::tildify_path "$selected")${RESET}"
+		return "$ERR_BAD_ARG"
+	fi
+	if [[ "$verbose_mode" == true ]]; then
+		_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "fzf: jumped to a path in $list_name"
+	fi
+	_up::validate_and_log_history "$prejump_path"
 }
 
 # Non-default behavior flag processing. `up` and `ph` have default behavior

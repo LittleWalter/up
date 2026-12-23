@@ -11,11 +11,34 @@ Maybe I'll get around to learning POSIX-compliant scripting for portability late
 ## Table of Contents
 
 - [Motivation & Goals](#motivation--goals)
+- [December 2026](#december-2026)
 - [April 2025](#april-2025)
 - [March 2025](#march-2025)
 - [Known Issues](#-known-issues)
 - [TODOs and Future Ideas](#-todos-and-future-ideas)
 - [Credits](#credits)
+
+## December 2026
+
+Coming back to update the user interface after being annoyed enough.
+
+### __[2026-12-22]__
+
+* Bumping version number to `1.1.0` since I’m adding minor features.
+* Added flags:
+    - `-V` / `--version` to display the current version number.
+    - `-n` / `--no-pager` to print directly to stdout without a pager.
+* Added `_UP_PAGER_PATH` and `_UP_NO_PAGER` settings to control pagination.
+* Paths are now displayed with `~` in place of `$HOME`, including in `fzf` lists. History logs still store full paths.
+    - **NOTE:** In custom `_UP_FZF_*OPTS`, replace `{}` with `{1}` in preview and key-binding commands.
+* Added an optional, POSIX-compliant [`rmd`](./bin/rmd) script in [`./bin/`](./bin/) for use with `fzf`.
+    - A safer alternative to `rm -rf` for removing directories and their contents: it displays the count of files and directories and can show a tree view and long listing before permanent deletion.
+* Changed documentation.
+    - Updated main `README.md`.
+    - Updated the `man` page for `up` and added one for the `rmd` script.
+    - Added a [`README.md`](./bin/README.md) within [`./bin/`](./bin/).
+* Refactored the history `fzf` pickers to share one helper.
+* Fixed Various typo. Sometimes, I enjoy handcrafting my sloppy code and docs.
 
 ## April 2025
 

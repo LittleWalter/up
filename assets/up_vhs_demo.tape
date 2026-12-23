@@ -10,6 +10,10 @@
 # by charmbracelet.                (_)__\__,_| .__/ \___|
 #                                            |_|
 # REF: https://github.com/charmbracelet/vhs
+#
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 
 # Where should we write the GIF?
 Output up_vhs_demo_animation.gif

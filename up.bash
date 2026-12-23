@@ -15,6 +15,9 @@
 #        up <directory name; default: exact match>
 #        up 0/ (integer w/ slash to jump to int-named dir)
 #
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 #-----------------------------------------------------------------------
 
 # Get the absolute path of this file; avoids problems of relative paths
@@ -154,7 +157,7 @@ EOF
     _UP_ENABLE_HIST         Enable history file (Default: false)
     _UP_EXCLUDED_PATHS      List of paths to exclude from history as an array
     _UP_FZF_HISTOPTS        Set \`fzf\` options for history as an array
-    _UP_HISTFILE            Path to the history file (Set as: $LOG_FILE)
+    _UP_HISTFILE            Path to the history file (Set as: $(_up::tildify_path "$LOG_FILE"))
     _UP_HISTSIZE            Maximum number of history entries (Set as: $LOG_SIZE)
 
   Output Styling:
@@ -213,13 +216,13 @@ _up::print_msg() {
 
 # Helper: Prints stylized PWD
 _up::print_pwd() {
-	echo -e "pwd: ${PWD_STYLE}$PWD${RESET}"
+	echo -e "pwd: ${PWD_STYLE}$(_up::tildify_path "$PWD")${RESET}"
 }
 
 # Helper: Prints stylized OLDPWD or $1=<prejump_path>
 _up::print_oldpwd() {
 	local -r oldpwd=${1:-OLDPWD}
-	echo -e "old: ${OLDPWD_STYLE}$oldpwd${RESET}"
+	echo -e "old: ${OLDPWD_STYLE}$(_up::tildify_path "$oldpwd")${RESET}"
 }
 
 # Helper: Prints error message concerning history not enabled
@@ -285,13 +288,13 @@ _up::cd_by_int() {
 
 	# Attempt to change directory
 	if ! builtin cd -- "$dotted_path"; then # perform `cd`; show error if `cd` fails
-		_up::print_msg "couldn't go up ${ERR_STYLE}$jump_index $dir_pluralized${RESET}..."
+		_up::print_msg "couldn't go up ${ERR_STYLE}$jump_index $dir_pluralized${RESET}…"
 		return "$ERR_ACCESS"
 	fi
 
 	# Check for no change
 	if [ "$prejump_path" = "$PWD" ]; then
-		_up::print_msg "did not jump ${ERR_STYLE}$jump_index $dir_pluralized${RESET}, already on root..."
+		_up::print_msg "did not jump ${ERR_STYLE}$jump_index $dir_pluralized${RESET}, already on root…"
 		return "$ERR_NO_CHANGE" # technically not an error, but helpful to indicate to user of no change"
 	elif [[ "$HIST_ENABLED" == true ]]; then
 		_up::validate_and_log_history "$prejump_path"
@@ -427,7 +430,7 @@ _up::cd_by_dir_name() {
 	# Special case 1: handle root directory
 	if [[ "$dir_name" == "/" ]]; then
 		if [[ "$PWD" == "/" ]]; then
-			_up::print_msg "already on the root..."
+			_up::print_msg "already on the root…"
 			return "$ERR_NO_CHANGE"
 		fi
 		if ! builtin cd -- "/"; then
@@ -508,7 +511,7 @@ _up::filter_ancestors_with_fzf() {
 	paths+=("/") # Add root directory
 
 	# Use fzf for interactive fuzzy selection
-	local -r selected_path=$(printf "%s\n" "${paths[@]}" | fzf "${FZF_PWDOPTS[@]}")
+	local -r selected_path=$(printf "%s\n" "${paths[@]}" | _up::fzf_tilde "${FZF_PWDOPTS[@]}")
 
 	# Handle case where no selection is made
 	if [[ -z "$selected_path" ]]; then

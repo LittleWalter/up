@@ -178,8 +178,8 @@ To install the man page, run the following commands:
 
 ```sh
 cd ~/.local/share/shell/up/man    # Navigate to the directory where the scripts are located
-chmod +x install-man-page.sh      # Ensure the script is executable
-./install-man-page.sh             # Run the installation script (prompts for system or user install)
+chmod +x install_man_pages.bash   # Ensure the script is executable
+./install_man_pages.bash          # Run the installation script (prompts for system or user install)
 ```
 
 The script asks whether to include the optional `rmd` man page as well; the default is no. After installation, verify that the man page is available by running:
@@ -257,7 +257,7 @@ For a complete list of available environment variables and their default values,
 Define environment variables directly in your shell configuration file (`.bashrc`, `.zshrc`, or `.zshenv`). This approach integrates seamlessly into your existing shell setup:
 
 ```bash
-export _UP_ERR_STYLE=true
+export _UP_NO_STYLES=true
 export _UP_HISTFILE=$HOME/.cache/up/up_history.log
 export _UP_HISTSIZE=1000
 export _UP_ALWAYS_VERBOSE=true
@@ -283,67 +283,77 @@ cp ~/.local/share/shell/up/examples/up_settings.conf ~/.config/up/
 
 The configuration file uses simple key-value pairs to define environment variables:
 
-**NOTE**: The following sample is the author's personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [uutils coreutils](https://github.com/uutils/coreutils) version of `stat` (installed here as `ustat`), and the bundled [`rmd`](#rmd-script-optional) script for the `ctrl-d` delete binding. Replace `ustat` with `stat` if you do not have uutils coreutils, and remove the `ctrl-d` binding if you do not install `rmd`.
+> [!NOTE]
+> The following sample is the author's personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [uutils coreutils](https://github.com/uutils/coreutils) version of `stat` (installed here as `ustat`), and the bundled [`rmd`](#rmd-script-optional) script for the `ctrl-d` delete binding. Replace `ustat` with `stat` if you do not have uutils coreutils, and remove the `ctrl-d` binding if you do not install `rmd`.
 
 ```sh
 # ╻ ╻┏━┓   ┏━┓┏━╸╺┳╸╺┳╸╻┏┓╻┏━╸┏━┓ ┏━╸┏━┓┏┓╻┏━╸
 # ┃ ┃┣━┛   ┗━┓┣╸  ┃  ┃ ┃┃┗┫┃╺┓┗━┓ ┃  ┃ ┃┃┗┫┣╸
 # ┗━┛╹  ╺━╸┗━┛┗━╸ ╹  ╹ ╹╹ ╹┗━┛┗━┛╹┗━╸┗━┛╹ ╹╹
-# REF: `man up` or `up --help` for info on environment variables
+# TIP: `man up` or `up --help` for info on environment variables
+#
+# NOTE: fzf lists show ~ paths. Use {1} (the full path) in preview and
+# key-binding commands, not {}. For example,
+# --preview="eza --color=always --icons --tree {1}"
+# --bind="ctrl-d:execute(rmd -l {1})"
 
 # General Settings
 _UP_ALWAYS_VERBOSE=false
 _UP_NO_PAGER=false
+_UP_PAGER_PATH=bat  # Command name or full path, e.g., `/usr/bin/less`; omit to auto-select pager
 
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
 _UP_REGEX_DEFAULT=false
 _UP_FZF_PWDOPTS=(
-  --height=50%
-  --layout=reverse
-  --prompt=" Path: "
-  --header="󰌑 cd   ^P"
-  --preview="eza --color=always --icons --tree {}"
-  --bind="ctrl-p:toggle-preview"
-  --bind="ctrl-l:change-preview(eza --color=always --icons -laah {})"
-  --bind="ctrl-i:change-preview(echo '\`stat\`:'; ustat {})"
-  --bind="ctrl-t:change-preview(eza --color=always --icons --tree {})"
-  --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
-  --preview-window=70%,border-double,top
-  --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
-  # Catppuccin Mocha theme
-  --color="fg:#c6aad9,hl:#f5a97f"
-  --color="fg+:#f4dbd6,bg+:#272935,hl+:#94e2d5"
-  --color="info:#a6da95,prompt:#c6a0f6,pointer:#e28b83,marker:#94e2d5,spinner:#f5a97f,header:#e5c890"
+        --height=50%
+        --layout=reverse
+        --prompt=" Path: "
+        --header="󰌑 cd   ^P   󱊷 /^C"
+        --preview="eza --color=always --icons --tree {1}"
+        --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
+        --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
+        --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
+        --preview-window=70%,border-double,top
+        --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
+        # Catppuccin Mocha theme
+        --color="fg:#c6aad9,hl:#f5a97f"
+        --color="fg+:#f4dbd6,bg+:#272935,hl+:#94e2d5"
+        --color="info:#a6da95,prompt:#c6a0f6,pointer:#e28b83,marker:#94e2d5,spinner:#f5a97f,header:#e5c890"
 )
 
 # History Settings
 _UP_ENABLE_HIST=true
 _UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
-_UP_HISTSIZE=1000
-_UP_PAGER_PATH=less
+_UP_HISTSIZE=10000
 _UP_FZF_HISTOPTS=(
-  --height=50%
-  --layout=reverse
-  --prompt="󰜊 Path: "
-  --header="󰌑 cd   ^P  󰮉^D   Missing Paths Omitted"
-  --preview="eza --color=always --icons --tree {}"
-  --bind="ctrl-p:toggle-preview"
-  --bind="ctrl-l:change-preview(eza --color=always --icons -laah {})"
-  --bind="ctrl-i:change-preview(echo '\`stat\`:'; ustat {})"
-  --bind="ctrl-t:change-preview(eza --color=always --icons --tree {})"
-  --bind="ctrl-d:execute(rmd -l {})" # Delete with the bundled `rmd` script (optional)
-  --preview-window=hidden
-  --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
-  --preview-window=70%,border-double,top
-  --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
-  # Catppuccin Mocha theme
-  --color="fg:#b7bdf8,hl:#f4dbd6"
-  --color="fg+:#f4dbd6,bg+:#272935,hl+:#c6a0f6"
-  --color="info:#94e2d5,prompt:#f5c2e7,pointer:#f5a97f,marker:#94e2d5,spinner:#e28b83,header:#a6da95"
+        --height=50%
+        --layout=reverse
+        --prompt="󰜊 Path: "
+        --header="󰌑 cd   ^P   󱊷 /^C  󰮉 ^D   Missing Paths Omitted"
+        --preview="eza --color=always --icons --tree {1}"
+        --preview-window=hidden # Comment out to toggle display Preview window on launch
+        --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
+        --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
+        --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
+        --bind="ctrl-d:execute(rmd -l {1})"  # Delete with the bundled `rmd` script (optional)
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
+        --preview-window=70%,border-double,top
+        --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
+        # Catppuccin Mocha theme
+        --color="fg:#b7bdf8,hl:#f4dbd6"
+        --color="fg+:#f4dbd6,bg+:#272935,hl+:#c6a0f6"
+        --color="info:#94e2d5,prompt:#f5c2e7,pointer:#f5a97f,marker:#94e2d5,spinner:#e28b83,header:#a6da95"
 )
+
+# Skip History Paths
+# WARNING: No glob support
 _UP_EXCLUDED_PATHS=(
-  "$HOME"
+        "/"     # Root
+        "$HOME"
 )
 
 # Style Settings: Catppuccin Mocha theme
@@ -464,7 +474,7 @@ Check for conflicts using `command -v <alias>`.
 
 ### Jump by [`fzf` (Fuzzy Finder)](https://github.com/junegunn/fzf)
 
-Use an optional interactive fuzzy finder to jump directories in your PWD, use the `-f` / `--fzf` flags.
+To jump with an optional fuzzy finder, use the -f / --fzf flags.
 
 ```sh
 $ up -f
@@ -480,18 +490,17 @@ FZF_PWDOPTS_DEFAULT=(
         --height=50%
         --layout=reverse
         --prompt=" Path: "
-        --header="󰌑 cd   ^P"
-        --preview="tree -C {}"
-        --bind="ctrl-l:change-preview(ls --color=always -lAh {})"
-        --bind="ctrl-i:change-preview(echo '\`stat\` Information:'; stat {})"
-        --bind="ctrl-t:change-preview(tree -C {})"
+        --header="cd 󰌑   ^P   󱊷 /^C"
+        --preview="tree -C {1}"
+        --bind="ctrl-l:change-preview(ls --color=always -lAh {1})"
+        --bind="ctrl-i:change-preview(echo '\`stat\` Information:'; stat {1})"
+        --bind="ctrl-t:change-preview(tree -C {1})"
         --bind="ctrl-p:toggle-preview"
         --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
         --preview-window=70%,border-double,top
         --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
 )
 ```
-**NOTE**: The [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) for [icons](https://www.nerdfonts.com/) might not render in this Markdown file.
 
 If `eza` is installed, then the `tree` and `ls` respective equivalents are used for preview for icon support: `eza --color=always --tree --icons {}`, `eza --color=always --icons -laah {}`.
 
@@ -505,6 +514,9 @@ Default `fzf` keybinds:
 
 The line `--layout=reverse` will display `fzf` below the prompt line; `--height=50%` uses half of the available terminal emulator window.
 
+> [!NOTE]
+> The [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) for [icons](https://www.nerdfonts.com/) might not render in this Markdown file.
+
 ##### Example: `fzf` Options for Ancestor Paths (`PWD`)
 
 To customize the display of `fzf`, export `_UP_FZF_PWDOPTS` within `.bashrc`, `.zshrc`, or `.zshenv`.
@@ -517,7 +529,7 @@ _UP_FZF_PWDOPTS=(
         --height=50%
         --layout=reverse
         --prompt="Select: "
-        --preview="ls -A {}"
+        --preview="ls -A {1}"
         --bind="ctrl-p:toggle-preview"
 )
 export _UP_FZF_PWDOPTS
@@ -712,7 +724,7 @@ For example, to remove history entries older than 5 days:
 
 ```sh
 $ up --clear 5d
-up: cleared 31 history entries older than 5d: /home/mrpink/.cache/up_history.log
+up: cleared 31 history entries older than 5d: ~/.cache/up_history.log
 ```
 
 To clear all history, pass no timeframe argument:
@@ -727,23 +739,23 @@ Use the verbose flag (`-v`) before `-c` / `--clear` to display and confirm the r
 ```sh
 $ up -vc 12h
 Removing 14 Entries:
-  2025-04-13 22:58:09 /home/dietpi
-  2025-04-13 23:34:30 /home/dietpi/.cache
-  2025-04-13 23:36:25 /home/dietpi
-  2025-04-14 01:51:14 /home/dietpi/.local
-  2025-04-14 01:51:19 /home/dietpi/.local/share
-  2025-04-14 01:51:24 /home/dietpi/.local/share/bin
-  2025-04-14 01:51:36 /home/dietpi
-  2025-04-14 01:52:39 /home/dietpi/bin
-  2025-04-14 01:54:11 /home/dietpi
-  2025-04-14 01:59:55 /home/dietpi/.local/share/bin
-  2025-04-14 02:00:06 /home/dietpi/.local/share/bin/.fzf
-  2025-04-14 02:00:14 /home/dietpi/.local/share/bin/.fzf/bin
-  2025-04-14 02:00:38 /home/dietpi
-  2025-04-14 02:07:08 /home/dietpi/.config
-  2025-04-14 02:07:15 /home/dietpi
+  2025-04-13 22:58:09 ~
+  2025-04-13 23:34:30 ~/.cache
+  2025-04-13 23:36:25 ~
+  2025-04-14 01:51:14 ~/.local
+  2025-04-14 01:51:19 ~/.local/share
+  2025-04-14 01:51:24 ~/.local/share/bin
+  2025-04-14 01:51:36 ~
+  2025-04-14 01:52:39 ~/bin
+  2025-04-14 01:54:11 ~
+  2025-04-14 01:59:55 ~/.local/share/bin
+  2025-04-14 02:00:06 ~/.local/share/bin/.fzf
+  2025-04-14 02:00:14 ~/.local/share/bin/.fzf/bin
+  2025-04-14 02:00:38 ~
+  2025-04-14 02:07:08 ~/.config
+  2025-04-14 02:07:15 ~
 Confirm clear of path history entries older than 12h (Y/n): y
-up: cleared 14 history entries older than 12h: /home/dietpi/.cache/up_history.log
+up: cleared 14 history entries older than 12h: ~/.cache/up_history.log
 ```
 
 Prune missing paths in history file with `-p` / `--prune-hist`:
@@ -869,4 +881,5 @@ Bash (`.bashrc`):
 bind '"\C-g": "\C-a\C-k ph\n"' # Ctrl+G; clears the current line first
 ```
 
-Avoid `Ctrl-P` (previous history) and `Ctrl-H` (Backspace in some terminals). Before binding any key, check for conflicts with `bindkey` in Zsh or `bind -P` in Bash. With a Zsh vi-mode plugin, the binding applies to insert mode only; bind it again in command mode with `bindkey -M vicmd '^G' ph-widget` if you want it there.
+> [!TIP]
+> Avoid `Ctrl-P` (previous history) and `Ctrl-H` (Backspace in some terminals). Before binding any key, check for conflicts with `bindkey` in Zsh or `bind -P` in Bash. With a Zsh vi-mode plugin, the binding applies to insert mode only; bind it again in command mode with `bindkey -M vicmd '^G' ph-widget` if you want it there.

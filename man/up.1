@@ -1,5 +1,5 @@
 .\" Man page for up(1): change to ancestor directories and track path history.
-.TH up 1 "December 20, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
+.TH up 1 "December 22, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
 .SH NAME
 up \(em navigate ancestor directories and path histories with ease: a versatile companion to the built-in cd command
 .sp
@@ -477,69 +477,78 @@ For example,
 # ┃ ┃┣━┛   ┗━┓┣╸  ┃  ┃ ┃┃┗┫┃╺┓┗━┓ ┃  ┃ ┃┃┗┫┣╸
 # ┗━┛╹  ╺━╸┗━┛┗━╸ ╹  ╹ ╹╹ ╹┗━┛┗━┛╹┗━╸┗━┛╹ ╹╹
 # TIP: `man up` or `up --help` for info on environment variables
-.sp
+#
+# NOTE: fzf lists show ~ paths. Use {1} (the full path) in preview and
+# key-binding commands, not {}. For example,
+# --preview="eza --color=always --icons --tree {1}"
+# --bind="ctrl-d:execute(rmd -l {1})"
+sp
 # Genenal Settings
 _UP_ALWAYS_VERBOSE=false
 _UP_NO_PAGER=false
-_UP_PAGER_PATH=bat
+_UP_PAGER_PATH=bat  # command name or full path, e.g., `/usr/bin/less`
 .sp
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
 _UP_REGEX_DEFAULT=false
 _UP_FZF_PWDOPTS=(
-	--height=50%
-	--layout=reverse
-	--prompt=" Path: "
-	--header="󰌑 cd   ^P   ^C"
-	--preview="eza --color=always --icons --tree {}"
-	--bind="ctrl-p:toggle-preview"
-	--bind="ctrl-l:change-preview(eza --color=always --icons -laah {})"  # Use `eza` for long list
-	--bind="ctrl-i:change-preview(echo '\\`stat\\`:'; stat {})"
-	--bind="ctrl-t:change-preview(eza --color=always --icons --tree {})" # Use `eza` instead of `tree`
-	--bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
-	--preview-window=70%,border-double,top
-	--preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
-	# Catppuccin Mocha theme
-	--color="fg:#c6aad9,hl:#f5a97f"
-	--color="fg+:#f4dbd6,bg+:#272935,hl+:#94e2d5"
-	--color="info:#a6da95,prompt:#c6a0f6,pointer:#e28b83,marker:#94e2d5,spinner:#f5a97f,header:#e5c890"
+        --height=50%
+        --layout=reverse
+        --prompt=" Path: "
+        --header="󰌑 cd   ^P   󱊷 /^C"
+        --preview="eza --color=always --icons --tree {1}"
+        --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
+        --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
+        --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
+        --preview-window=70%,border-double,top
+        --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
+        # Catppuccin Mocha theme
+        --color="fg:#c6aad9,hl:#f5a97f"
+        --color="fg+:#f4dbd6,bg+:#272935,hl+:#94e2d5"
+        --color="info:#a6da95,prompt:#c6a0f6,pointer:#e28b83,marker:#94e2d5,spinner:#f5a97f,header:#e5c890"
 )
 .sp
 # History Settings
 _UP_ENABLE_HIST=true
 _UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
-_UP_HISTSIZE=1000
+_UP_HISTSIZE=10000
 _UP_FZF_HISTOPTS=(
-	--height=50%
-	--layout=reverse
-	--prompt="󰜊 Path: "
-	--header="󰌑 cd   ^P   ^C  󰮉 ^D   Missing Paths Omitted"
-	--preview="eza --color=always --icons --tree {}"
-	--bind="ctrl-p:toggle-preview"
-	--bind="ctrl-l:change-preview(eza --color=always --icons -laah {})"  # Use `eza` for long list
-	--bind="ctrl-i:change-preview(echo '\\`stat\\`:'; stat {})"
-	--bind="ctrl-t:change-preview(eza --color=always --icons --tree {})" # Use `eza` instead of `tree`
-	--bind="ctrl-d:execute(rmd -l {})"  # Run custom `rm -rf` script, SEE: bin/rmd in project path
-	--preview-window=hidden
-	--bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
-	--preview-window=70%,border-double,top
-	--preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
-	# Catppuccin Mocha theme
-	--color="fg:#b7bdf8,hl:#f4dbd6"
-	--color="fg+:#f4dbd6,bg+:#272935,hl+:#c6a0f6"
-	--color="info:#94e2d5,prompt:#f5c2e7,pointer:#f5a97f,marker:#94e2d5,spinner:#e28b83,header:#a6da95"
+        --height=50%
+        --layout=reverse
+        --prompt="󰜊 Path: "
+        --header="󰌑 cd   ^P   󱊷 /^C  󰮉 ^D   Missing Paths Omitted"
+        --preview="eza --color=always --icons --tree {1}"
+        --preview-window=hidden # Comment out to toggle display Preview window on launch
+        --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
+        --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
+        --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
+        --bind="ctrl-d:execute(rmd -l {1})"  # Delete with the bundled `rmd` script (optional)
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
+        --preview-window=70%,border-double,top
+        --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
+        # Catppuccin Mocha theme
+        --color="fg:#b7bdf8,hl:#f4dbd6"
+        --color="fg+:#f4dbd6,bg+:#272935,hl+:#c6a0f6"
+        --color="info:#94e2d5,prompt:#f5c2e7,pointer:#f5a97f,marker:#94e2d5,spinner:#e28b83,header:#a6da95"
 )
+.sp
+# Skip History Paths
+# WARNING: No glob support
 _UP_EXCLUDED_PATHS=(
-	"$HOME"
+        "/"     # Root
+        "$HOME"
 )
 .sp
 # Style Settings: Catppuccin Mocha theme
 _UP_NO_STYLES=false
-_UP_DIR_CHANGE_STYLE="\\033[38;2;249;226;175m"
-_UP_ERR_STYLE="\\033[48;2;243;160;168m\\033[38;2;30;30;46m"
-_UP_PWD_STYLE="\\033[38;2;166;227;161m"
-_UP_OLDPWD_STYLE="\\033[38;2;88;91;112m"
-_UP_REGEX_STYLE="\\033[38;2;116;199;236m"
+_UP_DIR_CHANGE_STYLE="\033[38;2;249;226;175m"
+_UP_ERR_STYLE="\033[48;2;243;160;168m\033[38;2;30;30;46m"
+_UP_PWD_STYLE="\033[38;2;166;227;161m"
+_UP_OLDPWD_STYLE="\033[38;2;88;91;112m"
+_UP_REGEX_STYLE="\033[38;2;116;199;236m"
 .fi
 .sp
 NOTE: Environment variables explicitly defined in your shell configuration take precedence over values in the configuration file. If a variable is not defined in your shell configuration, the value from the configuration file is used. If neither is set, a sensible default is applied (refer to specific variables for default values).

@@ -21,6 +21,10 @@
 # For Homebrew, run: `brew install bats-core`.
 #
 # REF: https://github.com/bats-core/bats-core
+#
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 #-----------------------------------------------------------------------
 
 # Change into this test file's path, then load `up.bash`

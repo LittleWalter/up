@@ -22,6 +22,10 @@
 # autoload -U +X bashcompinit && bashcompinit
 # source ~/path/to/up.bash
 # source ~/path/to/up-completion.bash
+#
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 #-----------------------------------------------------------------------
 
 # Removes extra forward slashes and leading slash
@@ -44,7 +48,7 @@ __up::escape_dir_name() {
 			s/([][{}()<>*?|&^$!~`"\\])/\\\1/g;
 			s/ /\\ /g
 		')
-	else # Fallback escaping: should not get here...
+	else # Fallback escaping: should not get here…
 		# WARN: This approach causes problems w/ Unicode characters
 		# like Japanese, Cyrillic, emojis, etc.
 		printf -v escaped_dir_name '%q' "$dir_name"

@@ -3,11 +3,15 @@
 # ┗━┛╹  ╺━╸┗━╸╹ ╹┗┛ ╹╹┗╸┗━┛╹ ╹╹ ╹┗━╸╹ ╹ ╹ ╺━╸┗┛ ╹ ╹╹┗╸┗━┛╹┗━┛╹ ╹┗━┛╹ ╹
 # Constant definitions used by `up` including those defined by
 # environment variables, plus related helper functions.
+#
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 
 ### Non-environment constants: avoid magic values in logic ######################
 
 _UP_VERSION="1.1.0"
-_UP_CHANGED_DATE="December 20, 2026"
+_UP_CHANGED_DATE="December 22, 2026"
 
 EXIT_SUCCESS=0
 EXIT_FAILURE=1
@@ -56,23 +60,23 @@ _up::reset_styling() {
 # Ctrl-T displays dir tree in color (dependency: might need to install `tree` or `eza`)
 # Ctrl-I displays `stat` information in preview
 _up::initialize_fzf_options() {
-	local tree_option="tree -C {}"
-	local ls_option="ls --color=always -lAh {}"
-	local stat_option="echo '\`stat\`:'; stat {}"
+	local tree_option="tree -C {1}"
+	local ls_option="ls --color=always -lAh {1}"
+	local stat_option="echo '\`stat\`:'; stat {1}"
 
 	# Check for `eza` availability
 	if _up::is_command_available "eza"; then
-		tree_option="eza --color=always --tree --icons {}"
-		ls_option="eza --color=always --icons -laah {}"
+		tree_option="eza --color=always --tree --icons {1}"
+		ls_option="eza --color=always --icons -laah {1}"
 	fi
 
 	# Check for Rust-based `ustat` availability
 	# NOTE: Added in case there's a GNU coreutils vs. uutils-coreutils linking conflict in
 	# Homebrew, etc. The one-line BSD version of `stat` is harder to read.
 	if _up::is_command_available "ustat"; then
-		stat_option="echo '\`stat\`:'; ustat {}"
+		stat_option="echo '\`stat\`:'; ustat {1}"
 	elif _up::is_command_available "gstat"; then
-		stat_option="echo '\`stat\`:'; gstat {}" # GNU coreutils are prefixed with "g" when using brew
+		stat_option="echo '\`stat\`:'; gstat {1}" # GNU coreutils are prefixed with "g" when using brew
 	fi
 
 	# Initialize default FZF options for history and PWD
@@ -80,7 +84,7 @@ _up::initialize_fzf_options() {
 		--height=50%
 		--layout=reverse
 		--prompt="󰜊 Path: "
-		--header="󰌑 cd   ^P   ^C   Missing Paths Omitted"
+		--header="cd 󰌑   ^P   󱊷 /^C   Missing Paths Omitted"
 		--preview-window=hidden
 		--preview="$tree_option"
 		--bind="ctrl-l:change-preview($ls_option)"
@@ -96,7 +100,7 @@ _up::initialize_fzf_options() {
 		--height=50%
 		--layout=reverse
 		--prompt=" Path: "
-		--header="󰌑 cd   ^P   ^C"
+		--header="cd 󰌑   ^P   󱊷 /^C"
 		--preview="$tree_option"
 		--bind="ctrl-l:change-preview($ls_option)"
 		--bind="ctrl-t:change-preview($tree_option)"

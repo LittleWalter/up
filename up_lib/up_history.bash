@@ -2,6 +2,10 @@
 # ┃ ┃┣━┛   ┣━┫┃┗━┓ ┃ ┃ ┃┣┳┛┗┳┛ ┣┻┓┣━┫┗━┓┣━┫
 # ┗━┛╹  ╺━╸╹ ╹╹┗━┛ ╹ ┗━┛╹┗╸ ╹ ╹┗━┛╹ ╹┗━┛╹ ╹
 # `up` path history function definitions
+#
+# Copyright © 2026 LittleWalter
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/LittleWalter/up
 
 # Prints the history logging status
 _up::print_history_status() {
@@ -9,6 +13,8 @@ _up::print_history_status() {
 	_up::print_msg "history disabled; set \`export _UP_ENABLE_HIST=true\` in shell config"
 }
 
+# Add a new entry to the history log, or skip if in the excluded paths array
+# $1=<path to log>
 _up::log_history() {
 	local -r log_entry="$1"
 	local -r timestamp="$(date '+%Y-%m-%d %H:%M:%S')"
@@ -22,7 +28,7 @@ _up::log_history() {
 		if [[ "$log_entry" == $excluded ]]; then
 			if [[ "$verbose_mode" == true ]]; then
 				echo ""
-				_up::print_msg "path excluded from history log..."
+				_up::print_msg "path excluded from history log…"
 			fi
 		# Skip logging if the entry matches an excluded pattern
 		return 0
@@ -47,7 +53,7 @@ _up::validate_and_log_history() {
 	if [[ "$log_entry" != "$prejump_path" ]]; then
 		# WARN: Potential race conditions for log file on multiple shell instances
 		# IDEA: Code is a rudimentary locking simulation, try `flock` and `lockf`?
-		# Might be overkill for non-critical path history logging
+		# Might be overkill for this non-critical path history logging script
 		local -r lock_file="/tmp/up_history.lock"
 		local -r retries=10 # Maximum retries to lock
 		local -r delay=0.1  # Delay in seconds
@@ -73,13 +79,13 @@ _up::validate_and_log_history() {
 
 # Removes missing/removed paths from history file
 _up::prune_history() {
-	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "no history file found to prune..." && return 0
+	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "no history file found to prune…" && return 0
 
 	local -r lock_file="/tmp/up_history.lock"
 	local -r temp_file="${LOG_FILE}.tmp"
 	local -r original_count=$(_up::history_count)
 
-	[[ "$original_count" -eq 0 ]] && _up::print_msg "no history entries to prune, file empty..." && return 0
+	[[ "$original_count" -eq 0 ]] && _up::print_msg "no history entries to prune, file empty…" && return 0
 
 	# Try to acquire the lock
 	local -r max_retries=10  # Limit retries to 100 (10 seconds with 0.1s sleeps)
@@ -140,7 +146,7 @@ _up::prune_history() {
 # Clear history log file with optional timeframe and lockfile mechanism: $1=<integer>(min|h|d|m)
 _up::clear_history() {
 	local timeframe="$1" # Accepts timeframe (e.g., "1h", "2d", "15min")
-	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "No history file available..." && return 0
+	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "No history file available…" && return 0
 	local -r original_count=$(_up::history_count)
 	local new_count
 	local diff_count
@@ -156,7 +162,7 @@ _up::clear_history() {
 			if [[ -f "$lockfile" ]]; then
 				lock_pid=$(cat "$lockfile")
 				if ! ps -p "$lock_pid" > /dev/null 2>&1; then
-					_up::print_msg "stale lockfile detected, cleaning it up..."
+					_up::print_msg "stale lockfile detected, cleaning it up…"
 					rm -f "$lockfile"
 					continue
 				fi
@@ -185,10 +191,11 @@ _up::clear_history() {
 		new_count=$(_up::history_count)
 		diff_count=$((original_count - new_count))
 		pluralized_entries=$(_up::pluralize "entry" "$diff_count")
-		_up::print_msg "history file cleared ${DIR_CHANGE_STYLE}$diff_count $pluralized_entries${RESET}: $LOG_FILE."
+		_up::print_msg "history file cleared \
+			${DIR_CHANGE_STYLE}$diff_count $pluralized_entries${RESET}: $(_up::tildify_path "$LOG_FILE")."
 		return 0
 	elif [[ "$original_count" -eq 0 ]]; then
-		_up::print_msg "no history entries to clear..."
+		_up::print_msg "no history entries to clear…"
 		return 0
 	fi
 
@@ -261,10 +268,10 @@ _up::clear_history() {
 	# Print summary
 	new_count=$(_up::history_count)
 	if [[ "$removed_count" -eq 0 ]]; then
-		_up::print_msg "did not clear any history entries older than $timeframe..."
+		_up::print_msg "did not clear any history entries older than $timeframe…"
 	else
 		pluralized_entries=$(_up::pluralize "entry" "$diff_count")
-		_up::print_msg "cleared ${DIR_CHANGE_STYLE}$removed_count history $pluralized_entries${RESET} older than $timeframe: $LOG_FILE"
+		_up::print_msg "cleared ${DIR_CHANGE_STYLE}$removed_count history $pluralized_entries${RESET} older than $timeframe: $(_up::tildify_path "$LOG_FILE")"
 	fi
 }
 
@@ -300,9 +307,9 @@ _up::print_paths_by_frequency() {
 		local -r most_freq_command="_up::print_help_label 'PATHS BY FREQUENCY'; awk '{print substr(\$0, index(\$0, \$3))}' $LOG_FILE | sort | uniq -c | sort -nr"
 		_up::run_with_pagination "$most_freq_command"
 	elif [[ "$(_up::history_count)" -eq 0 ]]; then
-		_up::print_msg "history file is empty..."
+		_up::print_msg "history file is empty…"
 	else
-		_up::print_msg "no history file available..."
+		_up::print_msg "no history file available…"
 	fi
 }
 
@@ -310,7 +317,7 @@ _up::print_paths_by_frequency() {
 _up::run_with_pagination() {
 	local -r base_command="$1"
 
-	eval "$base_command" | _up::page
+	eval "$base_command" | _up::tildify_paths | _up::page
 	[[ "$HIST_ENABLED" == false ]] && { echo ""; _up::print_history_status; }
 }
 
@@ -318,14 +325,14 @@ _up::run_with_pagination() {
 _up::show_history() {
 	local -r count=$(_up::history_count)
 	if [ "$count" -eq 0 ]; then
-		_up::print_msg "no history entries..."
+		_up::print_msg "no history entries…"
 		[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
 	elif [[ -f "$LOG_FILE" ]]; then
 		# Display a numbered list of history entries in reverse order
 		local -r base_history_command="_up::print_help_label 'PATH HISTORY'; nl -b a <(tac $LOG_FILE)"
 		_up::run_with_pagination "$base_history_command"
 	else
-		_up::print_msg "no history file available..."
+		_up::print_msg "no history file available…"
 	fi
 }
 
@@ -369,18 +376,19 @@ _up::jump_from_history() {
 	dir=$(echo "$dir" | sed -e 's/^ *//;s/ *$//') # Trim extra whitespace
 
 	if [[ "$dir" == "$PWD" ]]; then
-		_up::print_msg "already in: ${PWD_STYLE}$dir${RESET}"
+		_up::print_msg "already in: ${PWD_STYLE}$(_up::tildify_path "$dir")${RESET}"
 		return "$ERR_NO_CHANGE"
 	# Check if the directory exists, then jump to it
 	elif [[ -d "$dir" ]]; then
-		builtin cd -- "$dir" || _up::print_msg "failed to jump to ${ERR_STYLE}$dir${RESET}"
+		builtin cd -- "$dir" || _up::print_msg \
+			"failed to jump to ${ERR_STYLE}$(_up::tildify_path "$dir")${RESET}"
 		_up::validate_and_log_history "$prejump_path"
 		if [[ "$verbose_mode" == true ]]; then
 			local -r msg="jumped to ${DIR_CHANGE_STYLE}index $index${RESET} in history (line $reversed_index)"
 			_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "$msg"
 		fi
 	else
-		_up::print_msg "path does not exist: ${ERR_STYLE}$dir${RESET}"
+		_up::print_msg "path does not exist: ${ERR_STYLE}$(_up::tildify_path "$dir")${RESET}"
 		return "$ERR_BAD_ARG"
 	fi
 }
@@ -389,61 +397,26 @@ _up::jump_from_history() {
 _up::filter_history_with_fzf() {
 	local -r prejump_path="$PWD"
 
-	# Warn user if history logging is off...
+	# Warn user if history logging is off…
 	[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
 
 	if ! _up::is_command_available "fzf"; then
 		_up::print_msg "\`fzf\` command not found: check installation of fuzzy finder"
 		return "$ERR_ACCESS"
 	elif [[ "$(_up::history_count)" -eq 0 ]]; then
-		_up::print_msg "no history entries..."
+		_up::print_msg "no history entries…"
 		return 0
 	fi
 
-	if [[ -f "$LOG_FILE" ]]; then
-		# Filter out missing paths from the history file
-		local valid_paths=$(tac "$LOG_FILE" | awk '{print substr($0, index($0, $3))}' | while IFS= read -r path; do
-			[[ -d "$path" ]] && echo "$path"
-		done)
-
-		# Check if there are valid paths to filter
-		if [[ -z "$valid_paths" ]]; then
-			_up::print_msg "paths in history file no longer exist..."
-			return 0
-		fi
-
-		# Run fzf with valid paths
-		local selected_path=$(echo "$valid_paths" | fzf "${FZF_HISTOPTS[@]}")
-
-		if [[ "$selected_path" == "$PWD" ]]; then
-			_up::print_msg "fzf: already in: ${PWD_STYLE}$selected_path${RESET}"
-			return "$ERR_NO_CHANGE"
-		elif [[ -n "$selected_path" ]]; then
-			if [[ -d "$selected_path" ]]; then
-				builtin cd -- "$selected_path" || _up::print_msg "fzf: failed to change directory to: ${ERR_STYLE}$selected_path${RESET}"
-				if [[ "$verbose_mode" == true ]]; then
-					local -r msg="fzf: changed path in history"
-					_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "$msg"
-				fi
-				_up::validate_and_log_history "$prejump_path"
-			else
-				_up::print_msg "fzf: not a valid directory: ${ERR_STYLE}$selected_path${RESET}"
-				return "$ERR_BAD_ARG"
-			fi
-		else
-			_up::print_msg "fzf: no path selected in history"
-		fi
-	else
-		_up::print_msg "fzf: no history file available to filter"
-		return "$ERR_BAD_ARG"
-	fi
+	_up::pick_and_jump "history" "${FZF_HISTOPTS[@]}" \
+		< <(tac "$LOG_FILE" | awk '{print substr($0, index($0, $3))}')
 }
 
 # Filters history by recency: $1=<time string by hours or days, e.g., "15min", "2h", "3d">
 _up::recent_paths() {
 	local -r timeframe="$1" # Accepts timeframe (e.g., "1h", "24h")
-	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "no history file available..." && return 0
-	# Warn user if history logging is off...
+	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "no history file available…" && return 0
+	# Warn user if history logging is off…
 	[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
 
 	# Convert timeframe to seconds
@@ -499,14 +472,11 @@ _up::filter_recent_history_with_fzf() {
 		return "$ERR_BAD_ARG"
 	fi
 
-	# Warn user if history logging is off...
+	# Warn user if history logging is off…
 	[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
 
-	if ! _up::is_command_available "fzf"; then
-		_up::print_msg "\`fzf\` command not found: check installation of fuzzy finder"
-		return "$ERR_ACCESS"
-	elif [[ "$(_up::history_count)" -eq 0 ]]; then
-		_up::print_msg "no history entries..."
+	if [[ "$(_up::history_count)" -eq 0 ]]; then
+		_up::print_msg "no history entries…"
 		return 0
 	fi
 
@@ -519,14 +489,10 @@ _up::filter_recent_history_with_fzf() {
 		return 0
 	fi
 
-	# Filter out missing paths from the timeframe
-	recent_paths=$(echo "$recent_paths" | awk '{print substr($0, index($0, $3))}' | while IFS= read -r path; do
-		[[ -d "$path" ]] && echo "$path"
-	done)
-
 	# Append the timeframe to the fzf header
 	local FZF_RECENT_HISTOPTS=("${FZF_HISTOPTS[@]}") # Create a copy of the fzf options
-	local -r timeframe_header="  󰥌 ${timeframe_arg} ago"
+	local -r timeframe_header="  󰥌 ${timeframe_arg} ago"
+	local i
 	# Replace the header line for one-time use
 	if [[ -n "$BASH_VERSION" ]]; then
 		# Bash-compatible iteration
@@ -547,76 +513,27 @@ _up::filter_recent_history_with_fzf() {
 		return "$ERR_ACCESS"
 	fi
 
-	local -r selected_path=$(echo "$recent_paths" | fzf "${FZF_RECENT_HISTOPTS[@]}")
-
-	if [[ -n "$selected_path" ]]; then
-		local -r prejump_path="$PWD"
-		builtin cd -- "$selected_path" || { _up::print_msg "failed to change path"; return "$ERR_BAD_ARG"; }
-		_up::validate_and_log_history "$prejump_path"
-		if [[ "$verbose_mode" == true ]]; then
-			local -r msg="jumped to a path from history (${DIR_CHANGE_STYLE}within $timeframe_arg${RESET})"
-			_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "$msg"
-		fi
-	else
-		_up::print_msg "no path selected from $timeframe_arg ago"
-	fi
+	_up::pick_and_jump "the last $timeframe_arg" "${FZF_RECENT_HISTOPTS[@]}" \
+		< <(awk '{print substr($0, index($0, $3))}' <<< "$recent_paths")
 }
 
 # Filter and select the most frequent paths from the history log; missing paths removed from list
 _up::filter_most_frequent_paths() {
 	local -r prejump_path="$PWD"
 
-	# Warn user if history logging is off...
+	# Warn user if history logging is off…
 	[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
 
 	if ! _up::is_command_available "fzf"; then
 		_up::print_msg "\`fzf\` command not found: check installation of fuzzy finder"
 		return "$ERR_ACCESS"
 	elif [[ "$(_up::history_count)" -eq 0 ]]; then
-		_up::print_msg "no history entries..."
+		_up::print_msg "no history entries…"
 		return 0
 	fi
 
-	if [[ -f "$LOG_FILE" ]]; then
-		# Extract and count occurrences of paths, preserving whitespace
-		local frequent_paths
-		frequent_paths=$(awk '{print substr($0, index($0, $3))}' "$LOG_FILE" | sort | uniq -c | sort -nr | awk '{print substr($0, index($0, $2))}')
-
-		# Check if there are any paths
-		if [[ -z "$frequent_paths" ]]; then
-			_up::print_msg "no valid paths found in most frequently visited..."
-			return 0
-		fi
-
-		# Filter out missing paths from the frequency list
-		frequent_paths=$(echo "$frequent_paths" | while IFS= read -r path; do
-			[[ -d $path ]] && echo "$path"
-		done)
-
-		# Use fzf to let the user select from the most frequent paths
-		local selected_path
-		selected_path=$(echo "$frequent_paths" | fzf "${FZF_HISTOPTS[@]}")
-
-		if [[ "$selected_path" == "$PWD" ]]; then
-			_up::print_msg "already in: ${PWD_STYLE}$selected_path${RESET}"
-			return "$ERR_NO_CHANGE"
-		elif [[ -n "$selected_path" ]]; then
-			if [[ -d "$selected_path" ]]; then
-				builtin cd -- "$selected_path" || _up::print_msg "failed to change to: ${ERR_STYLE}$selected_path${RESET}"
-				if [[ "$verbose_mode" == true ]]; then
-					local -r msg="fzf: changed to path in most frequently visited list"
-					_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "$msg"
-				fi
-				_up::validate_and_log_history "$prejump_path"
-			else
-				_up::print_msg "fzf: not a valid directory: ${ERR_STYLE}$selected_path${RESET}"
-				return "$ERR_BAD_ARG"
-			fi
-		else
-			_up::print_msg "fzf: no path selected in most frequently visited list"
-		fi
-	else
-		_up::print_msg "no history file available..."
-		return "$ERR_BAD_ARG"
-	fi
+	_up::pick_and_jump "most frequent paths" "${FZF_HISTOPTS[@]}" \
+		< <(awk '{print substr($0, index($0, $3))}' "$LOG_FILE" |
+			sort | uniq -c | sort -nr |
+			awk '{print substr($0, index($0, $2))}')
 }
