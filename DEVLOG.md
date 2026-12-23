@@ -6,7 +6,7 @@ Development-related notes, not really a CHANGELOG.
 
 The goal of this project is to deepen my understanding of shell scripting, specifically Bash and Zsh, by building something useful. While I recognize there are excellent existing solutions for directory navigation, this project serves as a creative opportunity to experiment and learn.
 
-Maybe I'll get around to learning POSIX-compliant scripting for portability later.
+Maybe I’ll get around to learning POSIX-compliant scripting for portability later.
 
 ## Table of Contents
 
@@ -39,7 +39,10 @@ Coming back to update the user interface after being annoyed enough.
     - Updated the `man` page for `up` and added one for the `rmd` script.
     - Added a [`README.md`](./bin/README.md) within [`./bin/`](./bin/).
 * Refactored the history `fzf` pickers to share one helper.
-* Fixed Various typos. Sometimes, I enjoy handcrafting my sloppy code and docs.
+* Added an [examples directory](`./examples/`) to help w/ configuration.
+    - My personal config is at [`./examples/up_settings.conf`](./examples/up_settings.conf).
+    - 20 auto-generated themes located at [`./examples/themes/](./examples/themes). The colors probably have to tweaked per theme, but it’s a start.
+* Fixed various typos. Sometimes, I enjoy handcrafting my sloppy code and docs.
 
 ## April 2025
 
@@ -238,7 +241,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 ### March 2025
 
 - [ ] Write a fish-compatible version.
-  * I'm not using [fish](https://fishshell.com/) as my primary shell.
+  * I’m not using [fish](https://fishshell.com/) as my primary shell.
 - [ ] Write a binary version of `up.bash` in a language like Go or Rust for universal shell compatibility. (Better idea than this script?)
   * Only completion scripts for target shells would need to be created.
 - [ ] History session management.
@@ -248,9 +251,9 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 
 Thanks to the original script writers and public shell configs!
 
-### [Derek Taylor's Dotfiles (dwt1 on GitLab)](https://gitlab.com/dwt1/dotfiles)
+### [Derek Taylor’s Dotfiles (dwt1 on GitLab)](https://gitlab.com/dwt1/dotfiles)
 
-Originally, I used Derek Taylor's `up` function unmodified within his [`.zshrc`](https://gitlab.com/dwt1/dotfiles/-/blob/master/.zshrc?ref_type=heads):
+Originally, I used Derek Taylor’s `up` function unmodified within his [`.zshrc`](https://gitlab.com/dwt1/dotfiles/-/blob/master/.zshrc?ref_type=heads):
 
 ```bash
 up () {
@@ -275,7 +278,7 @@ up () {
 
 This minimalist function works well for navigating up by the number of directories.
 
-### [Oliver Weiler's `up` Bash Scripts (helpermethod on GitHub)](https://github.com/helpermethod/up)
+### [Oliver Weiler’s `up` Bash Scripts (helpermethod on GitHub)](https://github.com/helpermethod/up)
 
 I later found [this simple `up` Bash script](https://github.com/helpermethod/up/blob/main/up) to navigate by directory name, complete with tab completion and [bats](https://bats-core.readthedocs.io/en/stable/index.html) scripts. 
 
@@ -292,6 +295,6 @@ up() {
 My modifications are a result of combining the functionalities of these two `up` functions. 
 
 
-### [Jonathan Suh's Terminal Colors for Bash (jonsuh on GitHub)](https://gist.github.com/jonsuh/3c89c004888dfc7352be)
+### [Jonathan Suh’s Terminal Colors for Bash (jonsuh on GitHub)](https://gist.github.com/jonsuh/3c89c004888dfc7352be)
 
 Instead of writing ANSI escape codes manually, use this simple list of 15 colors and a reset value in your shell config.

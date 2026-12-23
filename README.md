@@ -186,7 +186,7 @@ The script asks whether to include the optional `rmd` man page as well; the defa
 
 ```sh
 man up
-man rmd   # Only if you chose to install the rmd man page
+man rmd   # Only if you chose to install the `rmd` script man page
 ```
 
 The install script also accepts options, so it can run without prompts:
@@ -474,9 +474,10 @@ Check for conflicts using `command -v <alias>`.
 
 ### Jump by [`fzf` (Fuzzy Finder)](https://github.com/junegunn/fzf)
 
-To jump with an optional fuzzy finder, use the -f / --fzf flags.
+To jump with an optional fuzzy finder, use the `-f` / `--fzf` flags.
 
 ```sh
+# Open PWD in `fzf`
 $ up -f
 $ up --fzf
 ```
@@ -612,7 +613,8 @@ Default values represent standard ANSI colors, which work reliably across most t
 
 Some terminal emulators may be flexible displaying basic colors and automatically match your preconfigured terminal theme, depending on the capabilities of your terminal emulator (e.g., [WezTerm](https://wezterm.org/) for advanced color support).
 
-Refer to [this GitHub Gist](https://gist.github.com/JBlond/2fea43a3049b38287e5e9cefc87b2124) for more styling ideas.
+> [!TIP]
+> Refer to [`./examples/themes/`](`./examples/themes/`) or [this GitHub Gist](https://gist.github.com/JBlond/2fea43a3049b38287e5e9cefc87b2124) for more styling ideas.
 
 #### Example: Custom Style Theming
 
