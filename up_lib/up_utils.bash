@@ -24,11 +24,11 @@ _up::page() {
 		return
 	fi
 
-	# Array of the most common paginators (commands w/o options)
+	# Array of paginators (commands w/o options)
 	local paginators=("bat" "batcat" "less" "most" "more")
 
 	if [[ -n "$PAGER_PATH" ]]; then
-		if _up::is_command_available "$PAGER_PATH"; then
+		if [[ "$(command -v "$PAGER_PATH")" == /* ]]; then
 			paginators=("$PAGER_PATH" "${paginators[@]}")
 		else
 			_up::print_msg "pager not found: ${ERR_STYLE}'$PAGER_PATH'${RESET}, using default" >&2
@@ -37,7 +37,7 @@ _up::page() {
 
 	local paginator
 	for paginator in "${paginators[@]}"; do
-		if _up::is_command_available "$paginator"; then
+		if [[ "$(command -v "$paginator")" == /* ]]; then
 			case "${paginator##*/}" in # match on name, so full paths work
 				bat|batcat) "$paginator" --style="plain" ;;
 				less) "$paginator" -R ;; # -R renders ANSI colors
