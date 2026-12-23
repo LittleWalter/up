@@ -281,10 +281,10 @@ cp ~/.local/share/shell/up/examples/up_settings.conf ~/.config/up/
 
 #### Configuration File Format
 
-The configuration file uses simple key-value pairs to define environment variables:
-
 > [!NOTE]
 > The following sample is the author's personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [uutils coreutils](https://github.com/uutils/coreutils) version of `stat` (installed here as `ustat`), and the bundled [`rmd`](#rmd-script-optional) script for the `ctrl-d` delete binding. Replace `ustat` with `stat` if you do not have uutils coreutils, and remove the `ctrl-d` binding if you do not install `rmd`.
+
+The configuration file uses simple key-value pairs to define environment variables:
 
 ```sh
 # ╻ ╻┏━┓   ┏━┓┏━╸╺┳╸╺┳╸╻┏┓╻┏━╸┏━┓ ┏━╸┏━┓┏┓╻┏━╸

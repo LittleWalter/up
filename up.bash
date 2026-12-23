@@ -136,15 +136,15 @@ EOF
 	# Determine whether user has config file
 	local config_path="Default: $HOME/.config/up/up_settings.conf"
 	if [ -f "$_UP_CONFIG_FILE" ]; then
-		config_path="Set as $_UP_CONFIG_FILE"
+		config_path="$_UP_CONFIG_FILE"
 	elif [ -f "$HOME/.config/up/up_settings.conf" ]; then
-		config_path="Set as $HOME/.config/up/up_settings.conf"
+		config_path="$HOME/.config/up/up_settings.conf"
 	fi
 	_up::print_help_label "ENVIRONMENT"
 	cat <<EOF
   _UP_ALWAYS_VERBOSE  Always print change directory information (Default: false)
   _UP_CONFIG_FILE     Path to the optional \`up\` configuration file
-                      ($config_path)
+                        (Set as: $(_up::tildify_path "$config_path"))
   _UP_NO_PAGER        Always print directly, without a pager (Default: false)
   _UP_PAGER_PATH      Pager for help and history lists (Set as: ${PAGER_PATH:-auto-detect})
 
