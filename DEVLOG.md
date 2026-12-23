@@ -25,9 +25,10 @@ Coming back to update the user interface after being annoyed enough.
 ### __[2026-12-22]__
 
 * Bumping version number to `1.1.0` since I’m adding minor features.
-* Added flags:
+* Added flags for `up`, `ph`, and `up_passthru`:
     - `-V` / `--version` to display the current version number.
     - `-n` / `--no-pager` to print directly to stdout without a pager.
+    - Added pagination for `-h` / `--help` output by default.
 * Added `_UP_PAGER_PATH` and `_UP_NO_PAGER` settings to control pagination.
 * Paths are now displayed with `~` in place of `$HOME`, including in `fzf` lists. History logs still store full paths.
     - **NOTE:** In custom `_UP_FZF_*OPTS`, replace `{}` with `{1}` in preview and key-binding commands.
@@ -38,7 +39,7 @@ Coming back to update the user interface after being annoyed enough.
     - Updated the `man` page for `up` and added one for the `rmd` script.
     - Added a [`README.md`](./bin/README.md) within [`./bin/`](./bin/).
 * Refactored the history `fzf` pickers to share one helper.
-* Fixed Various typo. Sometimes, I enjoy handcrafting my sloppy code and docs.
+* Fixed Various typos. Sometimes, I enjoy handcrafting my sloppy code and docs.
 
 ## April 2025
 
