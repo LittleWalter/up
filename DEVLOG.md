@@ -22,27 +22,33 @@ Maybe I’ll get around to learning POSIX-compliant scripting for portability la
 
 Coming back to update the user interface after being annoyed enough.
 
+### __[2026-12-23]__
+
+* __Fixed:__ Broken `bats` test for `up` to stay in place if `$HOME` is unset.
+* __Fixed:__ `-i` no longer overrides an earlier `-e` or `-s,` and `-ei,` `-ie` and `-eiv` now behave the same in Bash and Zsh.
+* __Changes:__ Fixed typos, etc., in `up.1` man page.
+
 ### __[2026-12-22]__
 
 * Bumping version number to `1.1.0` since I’m adding minor features.
-* Added flags for `up`, `ph`, and `up_passthru`:
+* __Features:__ Added flags for `up`, `ph`, and `up_passthru`:
     - `-V` / `--version` to display the current version number.
     - `-n` / `--no-pager` to print directly to stdout without a pager.
     - Added pagination for `-h` / `--help` output by default.
-* Added `_UP_PAGER_PATH` and `_UP_NO_PAGER` settings to control pagination.
-* Paths are now displayed with `~` in place of `$HOME`, including in `fzf` lists. History logs still store full paths.
+* __Features:__ Added `_UP_PAGER_PATH` and `_UP_NO_PAGER` settings to control pagination.
+* __Changes:__ Paths are now displayed with `~` in place of `$HOME`, including in `fzf` lists. History logs still store full paths.
     - **NOTE:** In custom `_UP_FZF_*OPTS`, replace `{}` with `{1}` in preview and key-binding commands.
-* Added an optional, POSIX-compliant [`rmd`](./bin/rmd) script in [`./bin/`](./bin/) for use with `fzf`.
+* __New:__ Added an optional, POSIX-compliant [`rmd`](./bin/rmd) script in [`./bin/`](./bin/) for use with `fzf`.
     - A safer alternative to `rm -rf` for removing directories and their contents: it displays the count of files and directories and can show a tree view and long listing before permanent deletion.
-* Changed documentation.
+* __Changes:__ Updated docs.
     - Updated main `README.md`.
     - Updated the `man` page for `up` and added one for the `rmd` script.
     - Added a [`README.md`](./bin/README.md) within [`./bin/`](./bin/).
-* Refactored the history `fzf` pickers to share one helper.
+* __Refactor:__ History `fzf` pickers to share one helper.
 * Added an [examples directory](`./examples/`) to help w/ configuration.
     - My personal config is at [`./examples/up_settings.conf`](./examples/up_settings.conf).
     - 20 auto-generated themes located at [`./examples/themes/](./examples/themes). The colors probably have to tweaked per theme, but it’s a start.
-* Fixed various typos. Sometimes, I enjoy handcrafting my sloppy code and docs.
+* __Fixes:__ various typos. Sometimes, I enjoy handcrafting my sloppy code and docs.
 
 ## April 2025
 
@@ -53,7 +59,7 @@ Coming back to update the user interface after being annoyed enough.
 
 ### __[2025-04-14]__
 
-* __Refactoring:__ Changed sub-function names from `up::` and `_up::` to `_up::` and `__up::` to obscure from Bash completion. `_up::` denotes sub-functions for `up` and `__up::` for `_up` tab completion.
+* __Refactor:__ Changed sub-function names from `up::` and `_up::` to `_up::` and `__up::` to obscure from Bash completion. `_up::` denotes sub-functions for `up` and `__up::` for `_up` tab completion.
 * __Changes:__
     - Hiding sub-functions from Zsh autocompletion with `zstyle ':completion:*' ignored-patterns '_up::*|__up::*'. Could not figure out how to do the same with Bash.
     - Skipping tab completion for most flags such as `-h`, `-f`, `--list-hist`, etc.
@@ -110,13 +116,13 @@ Coming back to update the user interface after being annoyed enough.
 * __Features:__ Modified the `-c` / `--clear` function to take `<integer>(min|h|d|m)` argument.
 
 ### __[2025-04-06]__
-* __Refactoring:__ Modularized pagination code from `up::show_history` into `up::run_with_pagination`.
+* __Refactor:__ Modularized pagination code from `up::show_history` into `up::run_with_pagination`.
 * __Features:__
     - `L` / `--list-freq` flags display the history sorted by frequency of paths visited.
     - `m` / `--fzf-freq` opens `fzf` with the most frequently visited list, sorted by most to least visited; only displays existing paths.
 
 ### __[2025-04-05]__
-* __Refactoring:__ Path history functions only sourced when `_UP_ENABLE_HIST=true`. `up.bash` history flags displays message when using and logging disabled.
+* __Refactor:__ Path history functions only sourced when `_UP_ENABLE_HIST=true`. `up.bash` history flags displays message when using and logging disabled.
 
 ### __[2025-04-04]__
 * __Features:__ Added `-R`, `--fzf-recent` to open `fzf` for recent paths by `<integer>[min|h|d|m]` for timeframes representing hours, days, and months.
@@ -124,7 +130,7 @@ Coming back to update the user interface after being annoyed enough.
   - Updated `-h` / `--help` text by organizing flags by sections "PWD Navigation" and "Path History Management".
 
 ### __[2025-04-02]__
-* __Refactoring:__
+* __Refactor:__
   - Modularized monolithic `up.bash` into multiple files (1200+ raw lines).
     - `up_lib/up_environment_vars.bash`: Definitions of constants defined by environment variables, etc.
     - `up_lib/up_wrappers.bash`: Definitions of wrapper functions such as `ph` and `up_passthru`.
@@ -146,7 +152,7 @@ Regular commits to main branch.
 
 ### __[2025-03-31]__
 * __Fixes:__ Verbose flag handling for wrapper function `ph -v`.
-* __Refactoring:__ Minor changes to `up-completion.bash`.
+* __Refactor:__ Minor changes to `up-completion.bash`.
 * __Documentation:__
   - Added `ph -help` screenshot to `README.md`.
   - Moved contributing section in `README.md` to `CONTRIBUTING.md`.

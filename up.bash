@@ -94,7 +94,7 @@ EOF
 
     PWD Navigation:
       -e, --ends-with    Jump to nearest directory regex that ends with <string>
-      -f, --fzf          Open \`fzf\` for paths of PWD, if available
+      -f, --fzf          Open \`fzf\` for ancestors of PWD, if available
       -i, --ignore-case  Case-insensitive regex matching <string>
       -r, --regex        Jump to nearest directory regex matching <string>
       -s, --starts-with  Jump to nearest directory regex that starts with <string>
@@ -150,7 +150,7 @@ EOF
 
   PWD Navigation:
     _UP_ALWAYS_IGNORE_CASE  Enable case-insensitive regex by default (Default: false)
-    _UP_FZF_PWDOPTS         Set \`fzf\` options for current working directory as an array
+    _UP_FZF_PWDOPTS         Set \`fzf\` options for ancestor directories as an array
     _UP_REGEX_DEFAULT       Use regex as default instead of exact matches (Default: false)
 
   Path History Management:
@@ -668,7 +668,7 @@ up() {
 				-i|--ignore-case)
 					ignore_case=true
 					# Default to regular regex matches when not combined w/ -s, -e flags
-					match_mode=MATCH_REGEX
+					[[ "$match_mode" == MATCH_EXACT ]] && match_mode=MATCH_REGEX
 					shift
 					change_dir_arg="${1:-1}"
 					;;
@@ -756,7 +756,7 @@ up() {
 							i)
 								ignore_case=true
 								# Default to regular regex matches when not combined w/ -s, -e flags
-								match_mode=MATCH_REGEX
+								[[ "$match_mode" == MATCH_EXACT ]] && match_mode=MATCH_REGEX
 								;;
 							*)
 								_up::print_msg "unknown flag: ${ERR_STYLE}-$char${RESET}"

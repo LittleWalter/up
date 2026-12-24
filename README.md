@@ -9,7 +9,7 @@ Kiss tedious `cd ..` chains goodbye!
 
 ## Bash Demo
 
-![vhs animation showing the up script in action](assets/up_vhs_demo_animation.gif "See `up` in action using charmbracelet's `vhs` tool in Bash!")
+![vhs animation showing the up script in action](assets/up_vhs_demo_animation.gif "See `up` in action using charmbracelet’s `vhs` tool in Bash!")
 
 *Animated GIF generated programmatically with [`vhs`](https://github.com/charmbracelet/vhs)*
 
@@ -81,6 +81,8 @@ Kiss tedious `cd ..` chains goodbye!
 Tools like [`zoxide`](https://github.com/ajeetdsouza/zoxide) and [`jump`](https://github.com/gsamokovarov/jump) rank directories you have visited before, which is ideal for hopping between projects. `up` solves a narrower problem: moving *up* to an ancestor of the directory you are already in. It needs no history and no prior visit, and tab completion lists only your current ancestors.
 
 The tools complement each other. With optional path history enabled, [`up_passthru`](#up_passthru-helper-function) can log jumps made with `cd`, `zoxide`, and others, so `up` can recall them later.
+
+`up` is written entirely in shell script (Bash, with a few Zsh-specific lines), so there’s nothing to compile and it’s easy to modify and customize.
 
 ---
 
@@ -196,7 +198,7 @@ The install script also accepts options, so it can run without prompts:
 | `--user` | Install for your account only (`~/.local/share/man`); skips the prompt |
 | `--system` | Install system-wide (`/usr/share/man`); requires `sudo`; skips the prompt |
 | `-r`, `--with-rmd` | Also install the optional `rmd` man page (without this flag, you are asked when running interactively) |
-| `-u`, `--uninstall` | Remove the installed man pages, including `rmd`'s (both locations, unless `--user` or `--system` is given) |
+| `-u`, `--uninstall` | Remove the installed man pages, including `rmd`’s (both locations, unless `--user` or `--system` is given) |
 | `-c`, `--no-color` | Disable colored output (the `NO_COLOR` environment variable is also respected) |
 | `-h`, `--help` | Show usage and exit |
 
@@ -282,7 +284,7 @@ cp ~/.local/share/shell/up/examples/up_settings.conf ~/.config/up/
 #### Configuration File Format
 
 > [!NOTE]
-> The following sample is the author's personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [uutils coreutils](https://github.com/uutils/coreutils) version of `stat` (installed here as `ustat`), and the bundled [`rmd`](#rmd-script-optional) script for the `ctrl-d` delete binding. Replace `ustat` with `stat` if you do not have uutils coreutils, and remove the `ctrl-d` binding if you do not install `rmd`.
+> The following sample is the author’s personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [uutils coreutils](https://github.com/uutils/coreutils) version of `stat` (installed here as `ustat`), and the bundled [`rmd`](#rmd-script-optional) script for the `ctrl-d` delete binding. Replace `ustat` with `stat` if you do not have uutils coreutils, and remove the `ctrl-d` binding if you do not install `rmd`.
 
 The configuration file uses simple key-value pairs to define environment variables:
 
@@ -579,7 +581,7 @@ For the sake of completeness, navigating to your `HOME` and previous paths are i
 
 `HOME` is the only valid full path `up` allows; all other arguments must be a single directory name.
 
-You don't have to be in a `HOME` directory for this to work.
+You don’t have to be in a `HOME` directory for this to work.
 
 ```sh
 $ pwd

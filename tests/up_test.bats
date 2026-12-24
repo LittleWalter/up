@@ -361,7 +361,7 @@ teardown() {
 	[[ $PWD == $HOME ]]
 }
 
-@test 'up should handle unset HOME variable and jump 1 directory' {
+@test 'up should handle unset HOME variable and not jump directories' {
 	local -r path=${BATS_TEST_TMPDIR}/dir1/dir2/dir3
 	mkdir -p "$path"
 	cd "$path"
@@ -372,7 +372,7 @@ teardown() {
 	run up $HOME
 
 	[ $status -eq 0 ]
-	[[ $PWD == "${BATS_TEST_TMPDIR}/dir1/dir2" ]]
+	[[ $PWD == "${BATS_TEST_TMPDIR}/dir1/dir2/dir3" ]]
 
 	export HOME=$original_home  # Restore the original value
 }
