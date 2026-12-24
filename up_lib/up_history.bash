@@ -42,6 +42,30 @@ _up::log_history() {
 	tail -n "$LOG_SIZE" "$LOG_FILE" > "$LOG_FILE.tmp" && mv "$LOG_FILE.tmp" "$LOG_FILE"
 }
 
+# Lock the history log. `mkdir` is atomic, so only one shell can succeed.
+# A lock older than a minute is treated as left over from an interrupted shell.
+_up::lock_history() {
+	local -r lock_dir="${LOG_FILE}.lock"
+	local attempts=0
+
+	if [[ -n "$(find "$lock_dir" -prune -mmin +1 2>/dev/null)" ]]; then
+		rmdir "$lock_dir" 2>/dev/null
+	fi
+
+	while ! mkdir "$lock_dir" 2>/dev/null; do
+		attempts=$((attempts + 1))
+		if [[ "$attempts" -ge 10 ]]; then
+			_up::print_msg "failed to lock history file; if no other shell is using it, remove: $(_up::tildify_path "$lock_dir")"
+			return "$ERR_ACCESS"
+		fi
+		sleep 0.1
+	done
+}
+
+_up::unlock_history() {
+	rmdir "${LOG_FILE}.lock" 2>/dev/null
+}
+
 # Checks to see if path changed before adding line to history
 # $1=<prejump_path>
 _up::validate_and_log_history() {
@@ -51,85 +75,49 @@ _up::validate_and_log_history() {
 	local -r log_entry="$PWD"
 
 	if [[ "$log_entry" != "$prejump_path" ]]; then
-		# WARN: Potential race conditions for log file on multiple shell instances
-		# IDEA: Code is a rudimentary locking simulation, try `flock` and `lockf`?
-		# Might be overkill for this non-critical path history logging script
-		local -r lock_file="/tmp/up_history.lock"
-		local -r retries=10 # Maximum retries to lock
-		local -r delay=0.1  # Delay in seconds
-		for ((i=1; i<=retries; i++)); do
-			# Acquire the lock using a unique identifier (e.g., PID)
-			if echo "$$" >"$lock_file" 2>/dev/null; then
-				# Perform logging
-				_up::log_history "$log_entry"
-				# Release lock
-				rm -f "$lock_file"
-				return 0
-			else
-				sleep "$delay"
-			fi
-		done
-		# Failed to acquire lock; report failure
-		_up::print_msg "failed to acquire history file lock after $retries attempts"
-		return "$ERR_ACCESS"
+		_up::lock_history || return "$ERR_ACCESS"
+		_up::log_history "$log_entry"
+		_up::unlock_history
 	else
 		return "$ERR_NO_CHANGE"
 	fi
 }
 
 # Removes missing/removed paths from history file
+# NOTE: Paths come from directory names, so only ever test them with `[[ -d ]]`
+# and never pass them to another shell
 _up::prune_history() {
 	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "no history file found to prune…" && return 0
 
-	local -r lock_file="/tmp/up_history.lock"
-	local -r temp_file="${LOG_FILE}.tmp"
 	local -r original_count=$(_up::history_count)
-
 	[[ "$original_count" -eq 0 ]] && _up::print_msg "no history entries to prune, file empty…" && return 0
 
-	# Try to acquire the lock
-	local -r max_retries=10  # Limit retries to 100 (10 seconds with 0.1s sleeps)
-	local attempts=0
-	while ! (echo $$ > "$lock_file" 2>/dev/null); do
-		sleep 0.1 # Wait for the lock to be released
-		((attempts++))
-		if [[ $attempts -ge $max_retries ]]; then
-			_up::print_msg "failed to acquire lock after $max_retries attempts"
-			return "$ERR_ACCESS"
+	_up::lock_history || return "$ERR_ACCESS"
+
+	local -r temp_file="${LOG_FILE}.tmp"
+	local line entry_path
+	local line_number=0 header_printed=false
+
+	while IFS= read -r line || [[ -n "$line" ]]; do
+		line_number=$((line_number + 1))
+		entry_path="${line#* * }" # Skip the date and time
+		if [[ -d "$entry_path" ]]; then
+			printf '%s\n' "$line" >&3
+		elif [[ "$verbose_mode" == true ]]; then
+			if [[ "$header_printed" == false ]]; then
+				echo "History Line: Invalid Path"
+				header_printed=true
+			fi
+			printf '%s: %s\n' "$line_number" "$entry_path"
 		fi
+	done < "$LOG_FILE" 3>| "$temp_file"
 
-		# Check for stale lock (optional)
-		lock_pid=$(cat "$lock_file" 2>/dev/null || echo "")
-		if [[ -n "$lock_pid" ]] && ! ps -p "$lock_pid" > /dev/null 2>&1; then
-			_up::print_msg "removing stale lock file (PID $lock_pid not running)"
-			rm -f "$lock_file"
-		fi
-	done
-
-	# Perform pruning only if lock acquired
-	{
-		# Filter out invalid paths, preserve timestamps
-		awk -v verbose="$verbose_mode" '
-		BEGIN { header_printed = 0 } # Flag to track if header is printed
-		{
-			path = substr($0, index($0, $3)) # Extract the path (skip timestamp)
-			gsub(/^ +| +$/, "", path)        # Trim whitespace
-			if (system("[ -d \"" path "\" ]") == 0) {
-				print $0 >> "'"$temp_file"'"   # Save valid paths to temp_file
-			} else if (verbose == "true") {
-				if (header_printed == 0) {
-					print "History Line: Invalid Path";
-					header_printed = 1; # Set flag to prevent duplicate header
-				}
-				print NR ": " path # Print line number and invalid path
-			}
-		}' "$LOG_FILE"
-
-		# Replace the log file with the pruned version
-		mv "$temp_file" "$LOG_FILE"
-	} || { _up::print_msg "failed to prune the history file"; return "$ERR_ACCESS"; }
-
-	rm -f "$lock_file" # Release lock
+	if ! mv -f "$temp_file" "$LOG_FILE"; then
+		_up::unlock_history
+		_up::print_msg "failed to prune the history file"
+		return "$ERR_ACCESS"
+	fi
+	_up::unlock_history
 
 	# Print summary
 	local -r new_count=$(_up::history_count)
@@ -143,145 +131,79 @@ _up::prune_history() {
 	fi
 }
 
-# Clear history log file with optional timeframe and lockfile mechanism: $1=<integer>(min|h|d|m)
-_up::clear_history() {
-	local timeframe="$1" # Accepts timeframe (e.g., "1h", "2d", "15min")
-	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "No history file available…" && return 0
-	local -r original_count=$(_up::history_count)
-	local new_count
-	local diff_count
-	local pluralized_entries
-
-	# Attempt to acquire the lock
-	for ((i=1; i<=retries; i++)); do
-		if (set -o noclobber; echo "$$" > "$lockfile") 2>/dev/null; then
-			trap 'rm -f "$lockfile"' EXIT # Ensure lockfile is removed on exit
-			break
-		else
-		# Check if the process holding the lock is still running
-			if [[ -f "$lockfile" ]]; then
-				lock_pid=$(cat "$lockfile")
-				if ! ps -p "$lock_pid" > /dev/null 2>&1; then
-					_up::print_msg "stale lockfile detected, cleaning it up…"
-					rm -f "$lockfile"
-					continue
-				fi
-			fi
-		fi
-
-		if ((i == retries)); then
-			_up::print_msg "failed to acquire lock after $retries attempts."
-			return "$ERR_ACCESS"
-		fi
-		sleep "$delay" # Wait before retrying
-	done
-
-	# If no timeframe is provided, delete all entries
-	if [[ -z "$timeframe" ]] && [[ "$original_count" -gt 0 ]]; then
-		if [[ "$verbose_mode" == true ]]; then
-			_up::run_with_pagination "echo 'Removing $original_count Entries:'; cat $LOG_FILE"
-			printf "Confirm clear of all path history entries (Y/n): "
-			read -r user_input
-			user_input=$(echo "$user_input" | tr '[:upper:]' '[:lower:]')
-			if [[ "$user_input" != "y" ]] && [[ "$user_input" != "yes" ]]; then
-				return 0
-			fi
-		fi
-		: > "$LOG_FILE" # Truncate the log file
-		new_count=$(_up::history_count)
-		diff_count=$((original_count - new_count))
-		pluralized_entries=$(_up::pluralize "entry" "$diff_count")
-		_up::print_msg "history file cleared \
-			${DIR_CHANGE_STYLE}$diff_count $pluralized_entries${RESET}: $(_up::tildify_path "$LOG_FILE")."
-		return 0
-	elif [[ "$original_count" -eq 0 ]]; then
-		_up::print_msg "no history entries to clear…"
-		return 0
-	fi
-
-	local lockfile="/tmp/up_history.lock" # Lockfile location
-	local retries=10   # Maximum retries for acquiring the lock
-	local delay=0.1    # Delay between retries
-
-	# Convert timeframe to seconds
-	local seconds=0
-	case "$timeframe" in
-		*min) seconds=$(( ${timeframe%min} * 60 )) ;;  # Minutes
-		*h) seconds=$(( ${timeframe%h} * 3600 )) ;;    # Hours
-		*d) seconds=$(( ${timeframe%d} * 86400 )) ;;   # Days
-		*m) seconds=$(( ${timeframe%m} * 2592000 )) ;; # Months (~30 days/month)
-		*) _up::print_msg "invalid timeframe format: use <integer>(min|h|d|m), e.g., '15min', '5h', '2d', etc." && return "$ERR_BAD_ARG" ;;
-	esac
-
-	# Current time and cutoff time (in UNIX seconds)
-	local current_time=$(date +%s)
-	local cutoff_time=$((current_time - seconds))
-
-	# Use Perl to filter and retain entries newer than the cutoff time
-	perl -e '
-		use strict;
-		use warnings;
-		use Time::Local;
-
-		my $cutoff = $ARGV[0]; # Pass cutoff time as an argument
-		my @removed;
-		while (<STDIN>) {
-			chomp;
-			if (/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) (.+)$/) {
-				my $timestamp = "$1 $2";
-
-				# Parse timestamp into epoch time
-				if ($timestamp =~ /(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})/) {
-					my ($year, $mon, $mday, $hour, $min, $sec) = ($1, $2, $3, $4, $5, $6);
-					my $epoch = timelocal($sec, $min, $hour, $mday, $mon - 1, $year);
-
-					if ($epoch >= $cutoff) { # Keep entry
-						print "$_\n";
-					} else {
-						push @removed, $_; # Capture removed entry for verbose output
-					}
-				}
-			}
-		}
-		# Print removed entries to STDERR for later use
-    print STDERR join("\n", @removed);
-	' "$cutoff_time" < "$LOG_FILE" > "${LOG_FILE}.tmp" 2> "${LOG_FILE}.removed"
-
-	local -r removed_count=$(_up::history_count true)
-
-	# Verbose: print all entries to delete and confirm
-	if [[ "$verbose_mode" == true ]] && [[ "$removed_count" -ne 0 ]]; then
-		_up::run_with_pagination "echo 'Removing $removed_count Entries:'; cat ${LOG_FILE}.removed"
-		echo -n "Confirm clear of path history entries older than $timeframe (Y/n): "
-		read -r user_input
-		user_input=$(echo "$user_input" | tr '[:upper:]' '[:lower:]')
-		if [[ "$user_input" != "y" ]] && [[ "$user_input" != "yes" ]]; then
-			rm -f "${LOG_FILE}.removed" "${LOG_FILE}.tmp"
-			return 0
-		fi
-	fi
-
-	# Replace the original log file with the filtered entries; remove file w/ removed items
-	mv "${LOG_FILE}.tmp" "$LOG_FILE"
-	rm -f "${LOG_FILE}.removed"
-
-	# Print summary
-	new_count=$(_up::history_count)
-	if [[ "$removed_count" -eq 0 ]]; then
-		_up::print_msg "did not clear any history entries older than $timeframe…"
-	else
-		pluralized_entries=$(_up::pluralize "entry" "$diff_count")
-		_up::print_msg "cleared ${DIR_CHANGE_STYLE}$removed_count history $pluralized_entries${RESET} older than $timeframe: $(_up::tildify_path "$LOG_FILE")"
-	fi
+# Prints history entries on one side of a cutoff. Timestamps are zero-padded,
+# so they compare correctly as strings
+# $1=<cutoff "YYYY-MM-DD HH:MM:SS"> $2=<old|new>
+_up::split_history() {
+	awk -v cutoff="$1" -v side="$2" '
+		{ is_old = (($1 " " $2) < cutoff) }
+		(side == "old") == is_old
+	' "$LOG_FILE"
 }
 
-# Number of entries (lines) in the history log file: $1=<Boolean to print temp removed count file>
-_up::history_count() {
-	# if true is passed, then we want the temp history file for removed count
-	if [[ "$1" == true ]] && [[ -f "${LOG_FILE}".removed ]]; then
-		wc -l < "${LOG_FILE}".removed | xargs
+# Asks a yes/no question, defaulting to no: $1=<question>
+_up::confirm() {
+	local answer
+	printf '%s (y/N): ' "$1"
+	read -r answer
+	[[ "$answer" =~ ^([yY]|[yY][eE][sS])$ ]]
+}
+
+# Clear history log file, optionally only entries older than a timeframe
+# $1=<integer>(min|h|d|m)
+_up::clear_history() {
+	local -r timeframe="$1"
+	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "No history file available…" && return 0
+	local -r original_count=$(_up::history_count)
+	[[ "$original_count" -eq 0 ]] && _up::print_msg "no history entries to clear…" && return 0
+
+	# Cutoff as a timestamp; entries older than this are removed
+	local cutoff="9999-99-99 99:99:99" # No timeframe: everything is older
+	if [[ -n "$timeframe" ]]; then
+		if ! [[ "$timeframe" =~ ^[0-9]+(min|h|d|m)$ ]]; then
+			_up::print_msg "invalid timeframe format: use <integer>(min|h|d|m), e.g., '15min', '5h', '2d', etc."
+			return "$ERR_BAD_ARG"
+		fi
+		local seconds
+		case "$timeframe" in
+			*min) seconds=$((10#${timeframe%min} * 60)) ;;
+			*h) seconds=$((10#${timeframe%h} * 3600)) ;;
+			*d) seconds=$((10#${timeframe%d} * 86400)) ;;
+			*m) seconds=$((10#${timeframe%m} * 2592000)) ;; # ~30 days per month
+		esac
+		cutoff=$(perl -MPOSIX -e 'print strftime("%Y-%m-%d %H:%M:%S", localtime(time - $ARGV[0]))' "$seconds")
+		[[ -z "$cutoff" ]] && _up::print_msg "could not compute the cutoff time" && return "$ERR_ACCESS"
+	fi
+	local -r older_than="${timeframe:+ older than $timeframe}"
+
+	local -r removed_count=$(_up::split_history "$cutoff" old | wc -l | xargs)
+	if [[ "$removed_count" -eq 0 ]]; then
+		_up::print_msg "did not clear any history entries$older_than…"
 		return 0
 	fi
+
+	# Confirm before locking, so other shells aren't blocked at the prompt
+	if [[ "$verbose_mode" == true ]]; then
+		{
+			echo "Removing $removed_count $(_up::pluralize "entry" "$removed_count"):"
+			_up::split_history "$cutoff" old | _up::tildify_paths
+		} | _up::page
+		_up::confirm "Confirm clear of path history entries$older_than" || return 0
+	fi
+
+	_up::lock_history || return "$ERR_ACCESS"
+	if ! { _up::split_history "$cutoff" new >| "${LOG_FILE}.tmp" && mv -f "${LOG_FILE}.tmp" "$LOG_FILE"; }; then
+		_up::unlock_history
+		_up::print_msg "failed to clear the history file"
+		return "$ERR_ACCESS"
+	fi
+	_up::unlock_history
+
+	_up::print_msg "cleared ${DIR_CHANGE_STYLE}$removed_count history $(_up::pluralize "entry" "$removed_count")${RESET}$older_than: $(_up::tildify_path "$LOG_FILE")"
+}
+
+# Number of entries (lines) in the history log file
+_up::history_count() {
 	[[ -f "$LOG_FILE" ]] && wc -l < "$LOG_FILE" | xargs && return 0
 	echo "0" # history file doesn't exist
 }

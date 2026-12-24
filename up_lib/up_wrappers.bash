@@ -95,15 +95,22 @@ up_passthru() {
 		return "$ERR_ACCESS"
 	fi
 
-	# Handle directory changes
-	if [[ $# -eq 0 ]]; then
-		"$main_command" # Commonly, commands change to HOME w/o args
-	else
-		"$main_command" "${@}" # Change to specified directory
-	fi
+	# Handle directory changes, keeping the command's exit status
+	local exit_code=0
+	"$main_command" "$@" || exit_code=$?
 
-	_up::validate_and_log_history "$prejump_path"
-	return "$?"
+	_up::validate_and_log_history "$prejump_path" || true # Logging isn't the result
+	return "$exit_code"
+
+	# Handle directory changes
+	# if [[ $# -eq 0 ]]; then
+	# 	"$main_command" # Commonly, commands change to HOME w/o args
+	# else
+	# 	"$main_command" "${@}" # Change to specified directory
+	# fi
+	#
+	# _up::validate_and_log_history "$prejump_path"
+	# return "$?"
 }
 
 _up::print_ph_banner() {

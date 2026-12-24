@@ -24,9 +24,23 @@ Coming back to update the user interface after being annoyed enough.
 
 ### __[2026-12-23]__
 
-* __Fixed:__ Broken `bats` test for `up` to stay in place if `$HOME` is unset.
-* __Fixed:__ `-i` no longer overrides an earlier `-e` or `-s,` and `-ei,` `-ie` and `-eiv` now behave the same in Bash and Zsh.
-* __Changes:__ Fixed typos, etc., in `up.1` man page.
+* __Fixes:__
+    - `up -p` / `--prune-hist` could run commands embedded in a directory name. Paths are now only tested, never executed.
+    - Pruning failed when every history entry was stale.
+    - `up -vc` deleted a single matching entry without asking, then reported that nothing was cleared.
+    - The history file lock never actually locked. It's now one shared `mkdir` lock, reclaimed if left behind for over a minute.
+    - `up_passthru` now returns the wrapped command's exit status instead of the history logger's.
+    - `-i` no longer overrides an earlier `-e` or `-s`, and `-ei`, `-ie`, and `-eiv` now behave the same in Bash and Zsh.
+    - The `bats` test for jumping up one directory with `$HOME` unset now passes.
+* __Changes:__
+    - The history lock moved from `/tmp` to sit next to the history log (`up_history.log.lock`).
+    - The clear confirmation prompt now reads `(y/N)`, matching its default.
+    - Corrected the `-f` / `--fzf` description in `up --help`: it browses ancestor directories.
+    - The example config now sets `_UP_HISTFILE` under `$HOME/.cache`, since `$XDG_CACHE_HOME` may be unset.
+* __Tests:__ Added `tests/up_history_test.bats` for logging, pruning, clearing, locking, jumping, and `fzf` history.
+* __Documentation:__ Updated the `up.1` man page.
+    - Fixed the missing Known Issues text, the `up_passthru` alias examples, the `fzf` `{1}` examples, config precedence for arrays, and typos.
+    - Added EXIT STATUS and FILES sections.
 
 ### __[2026-12-22]__
 
@@ -45,9 +59,9 @@ Coming back to update the user interface after being annoyed enough.
     - Updated the `man` page for `up` and added one for the `rmd` script.
     - Added a [`README.md`](./bin/README.md) within [`./bin/`](./bin/).
 * __Refactor:__ History `fzf` pickers to share one helper.
-* Added an [examples directory](`./examples/`) to help w/ configuration.
+* Added an [examples directory](./examples/) to help w/ configuration.
     - My personal config is at [`./examples/up_settings.conf`](./examples/up_settings.conf).
-    - 20 auto-generated themes located at [`./examples/themes/](./examples/themes). The colors probably have to tweaked per theme, but it’s a start.
+    - 20 auto-generated themes located at [`./examples/themes/`](./examples/themes). The colors probably have to be tweaked per theme, but it’s a start.
 * __Fixes:__ various typos. Sometimes, I enjoy handcrafting my sloppy code and docs.
 
 ## April 2025
@@ -68,7 +82,7 @@ Coming back to update the user interface after being annoyed enough.
 ### __[2025-04-13]__
 
 * __Fixes:__
-    - Tab completion properly escapes multiple whitespace characters in a row, e.g., `a dir_name  2 spaces` should be `a\ dir_name\ \2\ spaces/`. Directory names with more than one space were collapsed.
+    - Tab completion properly escapes multiple whitespace characters in a row, e.g., `a dir_name  2 spaces` should be `a\ dir_name\ \ 2\ spaces/`. Directory names with more than one space were collapsed.
     - Properly handle paths with multiple whitespace characters in a row for `-m`/`--fzf-freq`, `-F`/`--fzf-hist`, and `-R`/`--fzf-recent` flags, i.e., options using `fzf`. Paths with spaces were not being shown; mostly incorrect `awk` invocations.
 * __Changes:__
     - Added header and history line numbers of removed paths for verbose mode output with the `-p`/`--prune` flag.
@@ -118,14 +132,14 @@ Coming back to update the user interface after being annoyed enough.
 ### __[2025-04-06]__
 * __Refactor:__ Modularized pagination code from `up::show_history` into `up::run_with_pagination`.
 * __Features:__
-    - `L` / `--list-freq` flags display the history sorted by frequency of paths visited.
-    - `m` / `--fzf-freq` opens `fzf` with the most frequently visited list, sorted by most to least visited; only displays existing paths.
+    - `-L` / `--list-freq` flags display the history sorted by frequency of paths visited.
+    - `-m` / `--fzf-freq` opens `fzf` with the most frequently visited list, sorted by most to least visited; only displays existing paths.
 
 ### __[2025-04-05]__
-* __Refactor:__ Path history functions only sourced when `_UP_ENABLE_HIST=true`. `up.bash` history flags displays message when using and logging disabled.
+* __Refactor:__ Path history functions only sourced when `_UP_ENABLE_HIST=true`. `up.bash` history flags display a message when used while logging is disabled.
 
 ### __[2025-04-04]__
-* __Features:__ Added `-R`, `--fzf-recent` to open `fzf` for recent paths by `<integer>[min|h|d|m]` for timeframes representing hours, days, and months.
+* __Features:__ Added `-R`, `--fzf-recent` to open `fzf` for recent paths by `<integer>[min|h|d|m]` for timeframes representing minutes, hours, days, and months.
 * __Documentation:__
   - Updated `-h` / `--help` text by organizing flags by sections "PWD Navigation" and "Path History Management".
 
@@ -135,7 +149,7 @@ Coming back to update the user interface after being annoyed enough.
     - `up_lib/up_environment_vars.bash`: Definitions of constants defined by environment variables, etc.
     - `up_lib/up_wrappers.bash`: Definitions of wrapper functions such as `ph` and `up_passthru`.
     - `up_lib/up_history.bash`: Definitions of path history functions.
-    - `up_lib/up_utils.bash`: Definitions of miscellanous helper functions.
+    - `up_lib/up_utils.bash`: Definitions of miscellaneous helper functions.
   - Moved `bats` test files into `tests/` directory.
   - _Linting_: Turned on Bash LSP support for Neovim by using [`bash-language-server`](https://github.com/bash-lsp/bash-language-server) and [`shellcheck`](https://www.shellcheck.net/); fixing basic mistakes and closing most warnings, e.g., missing quotes, etc.
 * __Changes:__ Added checks for `ustat` and `gstat` for `fzf` options defaults; the macOS BSD version of `stat` is harder to visually parse.
@@ -143,7 +157,7 @@ Coming back to update the user interface after being annoyed enough.
 
 ### __[2025-04-01]__
 * __Fixes:__ Flag processing behavior for `up` and `ph` on arbitrary combinations of flag ordering. Issues around flags that should not immediately return an exit value such as `fzf`-related commands.
-* __Documentation:__ Added programmatic [`vhs`](https://github.com/charmbracelet/vhs) animated demo source code at `assets/up_vhs_demo.tape`; the file is `asset/up_vhs_demo_animation.gif`.
+* __Documentation:__ Added programmatic [`vhs`](https://github.com/charmbracelet/vhs) animated demo source code at `assets/up_vhs_demo.tape`; the file is `assets/up_vhs_demo_animation.gif`.
 * __Changes:__ Dynamically check for `eza` installation for use with `fzf`; default to `ls` and `tree` when not available.
 
 ## March 2025
@@ -154,7 +168,7 @@ Regular commits to main branch.
 * __Fixes:__ Verbose flag handling for wrapper function `ph -v`.
 * __Refactor:__ Minor changes to `up-completion.bash`.
 * __Documentation:__
-  - Added `ph -help` screenshot to `README.md`.
+  - Added `ph --help` screenshot to `README.md`.
   - Moved contributing section in `README.md` to `CONTRIBUTING.md`.
 
 ### __[2025-03-30]__
@@ -200,13 +214,13 @@ Regular commits to main branch.
 * __Refactor:__ Using `local -r` where possible for immutable variables.
 * __Features:__ Started writing code for history log file. New flags and environment variables:
   - `-l` / `--list-hist`: List the content of history log file.
-  - `-j` / `--jump-hist`: Jump to path in history by most recent index, i.e, `1` is the previous, etc.
+  - `-j` / `--jump-hist`: Jump to path in history by most recent index, i.e., `1` is the previous, etc.
   - `-f` / `--fzf`: Supports fuzzy search if user has `fzf` installed; drop down menu appears below command prompt.
   - `-c` / `--clear`: Clears all history in log file.
-  - `_UP_HISTFILE`: Environment variable for the path of the history log file, default: ~/.cache/up_history.zsh`
+  - `_UP_HISTFILE`: Environment variable for the path of the history log file, default: `~/.cache/up_history.zsh`
   - `_UP_HISTSIZE`: Environment variable for the maximum number of history entries, i.e., the number of lines in the log file.
   - `up_passthru`: Function to use with aliases to track directory changes universally in the shell.
-    - `alias cd='up_passthru cd'` for shell buitin `cd` support.
+    - `alias cd='up_passthru cd'` for shell builtin `cd` support.
     - `alias z='up_passthru z'` for [zoxide](https://github.com/ajeetdsouza/zoxide) support.
 * __Fixes:__ Removed `return` from `up::num_of_dirs_changed`; now a call to "return" `echo` instead.
   - `return` only handles unsigned 8-bit integers.
@@ -214,7 +228,7 @@ Regular commits to main branch.
 ### __[2025-03-26]__
 * __Features:__ Added support for regular expressions. Need to add tests.
   - Added `-r` / `--regex`, `-s` / `--starts-with`, `-e` / `--ends-with`, and `-i` / `--ignore-case` flags.
-* __Features:__ Added `_UP_REGEX_STYLE`, `_UP_REGEX_DEFAULT`, `_UP_ALWAY_IGNORE_CASE` environment varibles for regex support.
+* __Features:__ Added `_UP_REGEX_STYLE`, `_UP_REGEX_DEFAULT`, `_UP_ALWAYS_IGNORE_CASE` environment variables for regex support.
 * __Changes:__ Removed naked (non-tack) flags. All flags must have one or two dashes.
 
 ### __[2025-03-23]__
@@ -233,18 +247,18 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 
 ### TODOs
 
-### March 2025
+#### March 2025
 
-- [ ] Add pager environment variable.
+- [x] Add pager environment variable.
 - [ ] Clean and refactor `up.bash` to make it more readable and maintainable.
 - [ ] Add `bats` tests for `up.bash` related to:
     - [ ] Regex flags
-    - [ ] History tracking and navigation
+    - [x] History tracking and navigation
 - [ ] Add more styling examples in `README.md`, e.g., Dracula, gruvbox.
 
 ### Ideas
 
-### March 2025
+#### March 2025
 
 - [ ] Write a fish-compatible version.
   * I’m not using [fish](https://fishshell.com/) as my primary shell.
