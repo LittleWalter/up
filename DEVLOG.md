@@ -31,7 +31,7 @@ Coming back to update the user interface after being annoyed enough.
     - The history file lock never actually locked. It's now one shared `mkdir` lock, reclaimed if left behind for over a minute.
     - `up_passthru` now returns the wrapped command's exit status instead of the history logger's.
     - `-i` no longer overrides an earlier `-e` or `-s`, and `-ei`, `-ie`, and `-eiv` now behave the same in Bash and Zsh.
-    - The `bats` test for jumping up one directory with `$HOME` unset now passes.
+    - The `bats` test for not jumping up directories with `$HOME` unset.
 * __Changes:__
     - The history lock moved from `/tmp` to sit next to the history log (`up_history.log.lock`).
     - The clear confirmation prompt now reads `(y/N)`, matching its default.
@@ -41,6 +41,7 @@ Coming back to update the user interface after being annoyed enough.
 * __Documentation:__ Updated the `up.1` man page.
     - Fixed the missing Known Issues text, the `up_passthru` alias examples, the `fzf` `{1}` examples, config precedence for arrays, and typos.
     - Added EXIT STATUS and FILES sections.
+    - Added [./tests/README.md](./tests/README.md) to describe the `bats` tests.
 
 ### __[2026-12-22]__
 

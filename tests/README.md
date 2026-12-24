@@ -1,0 +1,58 @@
+# Tests
+
+[`bats`](https://github.com/bats-core/bats-core) tests for `up`.
+
+## Test Files
+
+| File | Tests | Covers |
+| --- | --- | --- |
+| [`up_test.bats`](./up_test.bats) | 37 | Jumping by index and name, edge-case directory names, `HOME` and root, verbose and help output |
+| [`up_completion_test.bats`](./up_completion_test.bats) | 16 | Tab completion, including whitespace, special characters, Unicode, and deep paths |
+| [`up_history_test.bats`](./up_history_test.bats) | 23 | Logging, exclusions, size limit, list, jump, clear, prune, locking, `ph`, `up_passthru`, and `fzf` history |
+
+## Requirements
+
+* `bats-core` 1.5.0 or newer
+* `perl`, used by the timeframe option of `--clear`
+* The `en_US.UTF-8` locale for the Unicode tests
+
+`fzf` isn't needed: the history tests replace it with a small stand-in function.
+
+Install `bats-core` with Homebrew:
+
+```bash
+brew install bats-core
+```
+
+On Linux, use your package manager and check the version with `bats --version`.
+
+## Running Tests
+
+From the repository root:
+
+```bash
+bats tests                            # Everything
+bats tests/up_history_test.bats       # One file
+bats tests --filter 'prune'           # Tests with matching names
+```
+
+## Keeping Your History Safe
+
+`up_history_test.bats` uses a temporary `HOME` and history log. The other two files load your own configuration, so if you have history enabled, they may add temporary paths to your real log. To avoid that, run:
+
+```bash
+HOME="$(mktemp -d)" _UP_ENABLE_HIST=false _UP_CONFIG_FILE=/dev/null bats tests
+```
+
+## Writing Tests
+
+* Work inside `$BATS_TEST_TMPDIR`.
+* `run` uses a subshell, so call `up` directly when checking `$PWD`.
+* Use `run` when checking `$status` or `$output`. For an expected exit status of 127, use `run -127`.
+* In history tests, set environment variables *before* `up.bash` is sourced in `setup`.
+
+## Not Covered
+
+* Zsh: Bats runs the tests in Bash, so check Zsh changes by hand.
+* The `-R` (recent) and `-m` (frequent) pickers.
+* Several shells writing history at once.

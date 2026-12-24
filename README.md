@@ -616,7 +616,7 @@ Default values represent standard ANSI colors, which work reliably across most t
 Some terminal emulators may be flexible displaying basic colors and automatically match your preconfigured terminal theme, depending on the capabilities of your terminal emulator (e.g., [WezTerm](https://wezterm.org/) for advanced color support).
 
 > [!TIP]
-> Refer to [`./examples/themes/`](`./examples/themes/`) or [this GitHub Gist](https://gist.github.com/JBlond/2fea43a3049b38287e5e9cefc87b2124) for more styling ideas.
+> Refer to [`./examples/themes/`](`examples/themes/`) or [this GitHub Gist](https://gist.github.com/JBlond/2fea43a3049b38287e5e9cefc87b2124) for more styling ideas.
 
 #### Example: Custom Style Theming
 
