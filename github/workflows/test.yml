@@ -1,0 +1,34 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y bats zsh
+
+      - name: Install tools (macOS)
+        if: runner.os == 'macOS'
+        run: brew install bats-core
+
+      - name: Run Bats tests
+        run: bats tests
+
+      - name: Zsh smoke test
+        run: |
+          zsh -f -c 'source ./up.bash && mkdir -p /tmp/a/b && cd /tmp/a/b && up && [[ $PWD == /tmp/a ]]'
