@@ -172,9 +172,9 @@ ln -s ~/.local/share/shell/up/bin/rmd ~/.local/bin/rmd
 
 If `~/.local/bin` is not on your `PATH`, add `export PATH="$HOME/.local/bin:$PATH"` to your shell configuration. See [`bin/README.md`](bin/README.md) for other ways to install it, or run `rmd --help`.
 
-### Man Page (Optional)
+### Man Pages (Optional)
 
-The man page for `up` provides detailed usage information that complements the `-h`/`--help` flags and this README. Installing it is optional but recommended for improved command-line documentation. A separate man page for the optional [`rmd`](#rmd-script-optional) script is also available.
+The man pages for `up` provides detailed usage information that complements the `-h`/`--help` flags and this README. Installing it is optional but recommended for improved command-line documentation. A separate man page is also available for the optional [`rmd`](#rmd-script-optional) script, which you can use to delete directories while browsing your path history in `fzf`.
 
 To install the man page, run the following commands:
 
@@ -203,6 +203,10 @@ The install script also accepts options, so it can run without prompts:
 | `-h`, `--help` | Show usage and exit |
 
 For a user install, `man` must be able to find `~/.local/share/man`. The script checks your `manpath` and prints the `export MANPATH=...` line only if it is needed.
+
+### `tldr` Pages (Optional)
+
+For quick examples of `up` and `ph`, see the [`tldr` pages](./tldr/README.md), with notes for the Node.js `tldr`, `tlrc`, and `tealdeer` clients.
 
 ### 📝 Sidenote on `HOME` Directory Organization
 

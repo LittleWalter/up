@@ -24,23 +24,25 @@ Coming back to update the user interface after being annoyed enough.
 
 ### __[2026-12-24]__
 
-* __Features:__ Added `_UP_FZF_RELOAD`, set only inside `up`’s `fzf` session, so key bindings can refresh the list after deleting a directory.
-    - Entries that no longer exist are dropped, including subdirectories of a removed directory.
-* __Fixes:__ Deleting the current directory, or one of its parents, from within `fzf` no longer leaves the shell in a removed directory. `up` moves to the nearest remaining parent when `fzf` closes.
-* __Fixes:__ `up -v ~` failed with a read-only variable error when run from inside `$HOME`.
+* __Features:__
+    - Added `_UP_FZF_RELOAD`, set only inside `up`’s `fzf` session, so key bindings can refresh the list after deleting a directory.
 * __Fixes:__
     - `up -cv` and `ph -cv` cleared history without asking. `clear` and `prune` now run after all flags are read, so flag order doesn’t matter, and an unexpected argument stops them.
+    - Deleting the current directory, or one of its parents, from within `fzf` no longer leaves the shell in a removed directory.
+    - `up -v ~` failed with a read-only variable error when run from inside `$HOME`.
     - Tab completion no longer offers directories left over from earlier completions.
     - `up -l` and `up -L` work when the history file path contains a space.
     - `up -j` can reach directories whose names end in a space, and accepts indexes like `08` in Bash.
-* __Changes:__ `_up::fzf_tilde` now writes the list to a temporary file so it can be reloaded, and removes the file when `fzf` exits.
-    - Added the `_up::leave_deleted_dir` helper.
+* __Changes:__
+    - `_up::fzf_tilde` writes the list to a temporary file so it can be reloaded.
+    - Added the `_up::leave_deleted_dir` and `_up::run_hist_action` helpers.
+    - Sample configs use the plain `reload` binding, which also works with `fzf` older than 0.45.0.
+* __Tests:__ Added `tests/up_fzf_test.bats`, plus history, completion and verbose-output tests.
 * __Documentation:__
-    - Added a “Refreshed After Recursive Path Deletion” note to `examples/README.md`, including an optional `transform` binding (`fzf` 0.45.0+) that skips the reload when a deletion is canceled.
-    - Updated main README and `up.1` man page.
-    - Sample configs now use the plain `reload` binding, which also works with `fzf` older than 0.45.0.
+    - Added `tldr` pages for `up` and `ph` in [`./tldr/`](./tldr/), with notes on available client differences. The Rust-based [Tealdeer](https://docs.tealdeer.org/stable/) has support for custom pages.
+    - Added a “Refreshed After Recursive Path Deletion” note to `examples/README.md`.
+    - Updated the main `README.md` and `up.1` man page, including flag order and configuration precedence.
     - Replaced the outdated `rmd` binding example in `rmd.1` and the `rmd` script.
-* __Tests:__ Added `tests/up_fzf_test.bats` for list reloading and leaving a deleted directory.
 
 ### __[2026-12-23]__
 
