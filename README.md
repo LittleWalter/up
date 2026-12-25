@@ -27,7 +27,8 @@ Kiss tedious `cd ..` chains goodbye!
     - [Zsh](#zsh)
     - [Requirements](#requirements)
     - [`rmd` Script (Optional)](#rmd-script-optional)
-    - [Man Page (Optional)](#man-page-optional)
+    - [Man Pages (Optional)](#man-pages-optional)
+    - [`tldr` Pages (Optional)](#tldr-pages-optional)
 - [Uninstalling](#-uninstalling)
 - [Configuration](#-configuration)
 - [Usage](#-usage)
@@ -208,21 +209,22 @@ For a user install, `man` must be able to find `~/.local/share/man`. The script 
 
 For quick examples of `up` and `ph`, see the [`tldr` pages](./tldr/README.md), with notes for the Node.js `tldr`, `tlrc`, and `tealdeer` clients.
 
-### 📝 Sidenote on `HOME` Directory Organization
-
-Following best practices, I recommend using the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/) to reduce `HOME` directory clutter.
-
-By default, `XDG_CONFIG_HOME` is `$HOME/.config` and `XDG_DATA_HOME` is `$HOME/.local/share`. However, these paths might not be explicitly defined in your shell configuration; verify with `echo $XDG_CONFIG_HOME`.
-
-For this project, somewhere within `XDG_DATA_HOME` makes sense.
-
-Within your `.bashrc` or `.zshrc`, or more appropriately `.zshenv`, you may define these as environment variables:
-
-```sh
-export XDG_CONFIG_HOME="$HOME/.config" # Configuration files
-export XDG_DATA_HOME="$HOME/.local/share" # Persistent data storage
-export XDG_CACHE_HOME="$HOME/.cache" # Non-essential files such as shell command history, log files, etc.
-```
+> [!NOTE]
+> **`HOME` Directory Organization**
+>
+> Following best practices, I recommend using the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/) to reduce `HOME` directory clutter.
+>
+> By default, `XDG_CONFIG_HOME` is `$HOME/.config` and `XDG_DATA_HOME` is `$HOME/.local/share`. However, these paths might not be explicitly defined in your shell configuration by default; verify by running `echo $XDG_CONFIG_HOME`, etc.
+>
+> I suggest installing `up` somewhere within `XDG_DATA_HOME`.
+>
+> You can define these in `.bashrc` for Bash, or in `.zshenv` (preferred) or `.zshrc` for Zsh:
+>
+> ```sh
+> export XDG_CONFIG_HOME="$HOME/.config" # Configuration files
+> export XDG_DATA_HOME="$HOME/.local/share" # Persistent data storage
+> export XDG_CACHE_HOME="$HOME/.cache" # Non-essential files such as shell command history, log files, etc.
+> ```
 
 ---
 
