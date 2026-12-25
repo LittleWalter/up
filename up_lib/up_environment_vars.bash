@@ -118,6 +118,8 @@ _up::initialize_fzf_options() {
 
 # Parses and processes key-value pairs in configuration file, if the file exists.
 # Comments and empty lines are skipped.
+# WARNING: Arrays need ( and ) on separate lines, with one option per line. Other values must
+# fit on one line.
 _up::load_config_file() {
 	local -r config_file="${_UP_CONFIG_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/up/up_settings.conf}"
 
@@ -137,15 +139,15 @@ _up::load_config_file() {
 			# Detect the start of a multiline array
 			# NOTE: Use `command grep`, in the event grep is aliased to ripgrep (`rg`)
 			# ripgrep does not have an `-E` flag
-			if echo "$line" | command grep -qE '^[a-zA-Z_][a-zA-Z0-9_]*=\($'; then
-				var_name=$(echo "$line" | cut -d'=' -f1)
+			if echo "$trimmed_line" | command grep -qE '^[a-zA-Z_][a-zA-Z0-9_]*=\([[:space:]]*(#.*)?$'; then
+				var_name=$(echo "$trimmed_line" | cut -d'=' -f1)
 				current_array=()
 				inside_array=true
 				continue
 			fi
 
 			# Detect the end of the multiline array
-			if [ "$inside_array" = true ] && echo "$line" | command grep -qE '^\)$'; then
+			if [ "$inside_array" = true ] && echo "$trimmed_line" | command grep -qE '^\)[[:space:]]*(#.*)?$'; then
 				inside_array=false
 				eval "$var_name=(\"\${current_array[@]}\")" # Export array as variable
 				unset current_array

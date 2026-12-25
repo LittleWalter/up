@@ -21,7 +21,7 @@ Kiss tedious `cd ..` chains goodbye!
 
 ## 📜 Table of Contents
 - [Key Features](#-key-features)
-- [Why `up`?](#-why-up)
+- [Why use `up`?](#-why-use-up)
 - [Installation](#-installation)
     - [Bash](#bash)
     - [Zsh](#zsh)
@@ -77,13 +77,13 @@ Kiss tedious `cd ..` chains goodbye!
 
 ---
 
-## 🧭 Why `up`?
+## 🧭 Why use `up`?
 
-Tools like [`zoxide`](https://github.com/ajeetdsouza/zoxide) and [`jump`](https://github.com/gsamokovarov/jump) rank directories you have visited before, which is ideal for hopping between projects. `up` solves a narrower problem: moving *up* to an ancestor of the directory you are already in. It needs no history and no prior visit, and tab completion lists only your current ancestors.
+Sometimes you just want to get back up the tree. `up` moves you to an ancestor of your current directory, without counting `../`s. Pick a directory above you with an index, tab completion, or a simple regex.
 
-The tools complement each other. With optional path history enabled, [`up_passthru`](#up_passthru-helper-function) can log jumps made with `cd`, `zoxide`, and others, so `up` can recall them later.
+It also works well with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends. They’re great for hopping between projects, and `up` handles the climb once you’re there. With optional path history enabled, [`up_passthru`](#up_passthru-helper-function) can log the jumps you make with them, so you can return to an exact path later with [`fzf`](https://github.com/junegunn/fzf) or by its history index (listed by `up -l` or `ph -l`).
 
-`up` is written entirely in shell script (Bash, with a few Zsh-specific lines), so there’s nothing to compile and it’s easy to modify and customize.
+It’s all shell script (Bash, with a few Zsh-specific lines), so there’s nothing to compile and it’s easy to bend to your liking.
 
 ---
 
@@ -289,95 +289,23 @@ cp ~/.local/share/shell/up/examples/up_settings.conf ~/.config/up/
 
 #### Configuration File Format
 
-> [!NOTE]
-> The following sample is the author’s personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [uutils coreutils](https://github.com/uutils/coreutils) version of `stat` (installed here as `ustat`), and the bundled [`rmd`](#rmd-script-optional) script for the `ctrl-d` delete binding. Replace `ustat` with `stat` if you do not have uutils coreutils, and remove the `ctrl-d` binding if you do not install `rmd`.
-
-The configuration file uses simple key-value pairs to define environment variables:
+The configuration file sets `up`'s options using shell syntax:
 
 ```sh
-# ╻ ╻┏━┓   ┏━┓┏━╸╺┳╸╺┳╸╻┏┓╻┏━╸┏━┓ ┏━╸┏━┓┏┓╻┏━╸
-# ┃ ┃┣━┛   ┗━┓┣╸  ┃  ┃ ┃┃┗┫┃╺┓┗━┓ ┃  ┃ ┃┃┗┫┣╸
-# ┗━┛╹  ╺━╸┗━┛┗━╸ ╹  ╹ ╹╹ ╹┗━┛┗━┛╹┗━╸┗━┛╹ ╹╹
-# TIP: `man up` or `up --help` for info on environment variables
-#
-# NOTE: To display the tilde-abbreviated path w/ fzf use `{1}`; use `{0}` to display
-# full path. For example,
-# --preview="eza --color=always --icons --tree {1}"
-# --bind="ctrl-d:execute(rmd -l {1})"
-
-# Genenal Settings
-_UP_ALWAYS_VERBOSE=false
 _UP_NO_PAGER=false
-_UP_PAGER_PATH=/opt/homebrew/bin/bat  # Command name or full path; omit to auto-detect pager
-
-# PWD Settings
-_UP_ALWAYS_IGNORE_CASE=false
-_UP_REGEX_DEFAULT=false
-_UP_FZF_PWDOPTS=(
-        --height=50%
-        --layout=reverse
-        --prompt=" Path: "
-        --header="󰌑 cd   ^P   󱊷 /^C"
-        --preview="eza --color=always --icons --tree {1}"
-        --bind="ctrl-p:toggle-preview"
-        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"              # Vim j/k for PGDN/PGUP
-        --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
-        --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
-        --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
-        --preview-window=70%,border-double,top
-        --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
-        # Catppuccin Mocha theme
-        --color="fg:#c6aad9,hl:#f5a97f"
-        --color="fg+:#f4dbd6,bg+:#272935,hl+:#94e2d5"
-        --color="info:#a6da95,prompt:#c6a0f6,pointer:#e28b83,marker:#94e2d5,spinner:#f5a97f,header:#e5c890"
-)
-
-# History Settings
-_UP_ENABLE_HIST=true
-_UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
-_UP_HISTSIZE=10000
-_UP_FZF_HISTOPTS=(
-        --height=50%
-        --layout=reverse
-        --prompt="󰜊 Path: "
-        --header="󰌑 cd   ^P   󱊷 /^C  󰮉 ^D   Missing Paths Omitted"
-        --preview="eza --color=always --icons --tree {1}"
-        --preview-window=hidden # Comment out to toggle display Preview window on launch
-        --bind="ctrl-p:toggle-preview"
-        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"              # Vim j/k for PGDN/PGUP
-        --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
-        --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
-        --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
-          # Optional: delete with the bundled `rmd` script, then reload the fzf list
-          # TIP: fzf 0.45.0+ can skip the reload on cancel, see examples/README.md
-          # SEE: _up::fzf_tilde in up_utils.bash for implementation details
-        --bind='ctrl-d:execute(rmd -l {1})+reload(eval "$_UP_FZF_RELOAD")'
-        --preview-window=70%,border-double,top
-        --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
-        # Catppuccin Mocha theme
-        --color="fg:#b7bdf8,hl:#f4dbd6"
-        --color="fg+:#f4dbd6,bg+:#272935,hl+:#c6a0f6"
-        --color="info:#94e2d5,prompt:#f5c2e7,pointer:#f5a97f,marker:#94e2d5,spinner:#e28b83,header:#a6da95"
-)
-
-# Skip History Paths
-# WARNING: No glob support, exact paths needed
 _UP_EXCLUDED_PATHS=(
-        "/"     # Root
-        "$HOME"
+    "/"
+    "$HOME"
 )
-
-# Style Settings: Catppuccin Mocha theme
-# SEE: examples/themes/ in `up` project path
-_UP_NO_STYLES=false
 _UP_DIR_CHANGE_STYLE="\033[38;2;249;226;175m"
-_UP_ERR_STYLE="\033[48;2;243;160;168m\033[38;2;30;30;46m"
-_UP_PWD_STYLE="\033[38;2;166;227;161m"
-_UP_OLDPWD_STYLE="\033[38;2;88;91;112m"
-_UP_REGEX_STYLE="\033[38;2;116;199;236m"
 ```
 
-Environment variables are expanded automatically (e.g., `$HOME` becomes `/home/user`). Variables defined in the shell configuration take precedence over those in the configuration file, allowing flexibility.
+Arrays need `(` and `)` on separate lines, with one option per line. Other values must fit on one line.
+
+Variables are expanded automatically (e.g., `$HOME` becomes `/home/user`). If a setting is defined in both your shell configuration and this file, the shell’s value wins.
+
+> [!IMPORTANT]
+> The samples in [`./examples/`](./examples/) include the author’s personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [GNU Coreutils](https://www.gnu.org/software/coreutils/) version of `stat` (installed as `gstat`), and the bundled [`rmd`](#rmd-script-optional) script for the `ctrl-d` delete binding. Without Coreutils, replace `gstat` with `stat`; without `rmd`, remove the `ctrl-d` binding.
 
 ---
 

@@ -22,6 +22,19 @@ Maybe I’ll get around to learning POSIX-compliant scripting for portability la
 
 Coming back to update the user interface after being annoyed enough.
 
+### __[2026-12-25]__
+
+Merry Xmas! My 🎁 to myself: finding out that my own `fzf` note told people to use `{0}`, which only hands the preview a literal `{0}`.
+
+* __Fixes:__
+    - Config file arrays now load with an indented `)` or a trailing comment after `(` or `)`.
+    - Cleaned up `up.1` formatting after checking it with `mandoc` and `groff`.
+* __Documentation:__
+    - Corrected the `fzf` placeholder note and examples: use `{1}`, not `{0}` or `{}`.
+    - Revised the “Configuration File Format” section of main `README.md`, covering array layout and precedence.
+    - Clarified in `examples/README.md` that arrays take one item per line.
+    - Turned the `HOME` directory sidenote into a callout and added `tldr` pages to the table of contents.
+
 ### __[2026-12-24]__
 
 Christmas Eve revisions were supposed to fix `fzf` not refreshing after path deletion via `Ctrl-D`. Apparently, there were lots of edge case bugs to resolve too…

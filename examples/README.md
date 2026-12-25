@@ -24,6 +24,7 @@ To keep the file elsewhere, set `_UP_CONFIG_FILE` to its path *before* sourcing 
 
 This is a personal setup, so review these settings to fit your desired configuration:
 
+* Use `KEY=value` on a single line, or arrays with `(` and `)` on their own lines and one item per line.
 * **History is on** (`_UP_ENABLE_HIST=true`) and keeps up to 10,000 entries. The default size is 250.
 * **`/` and `$HOME` aren’t logged** (`_UP_EXCLUDED_PATHS`).
 * **`Ctrl-D` in the history pickers runs `rmd`**, which deletes the *directory itself* after confirmation, not just its history entry. Remove that `--bind` line if you don’t want it.
