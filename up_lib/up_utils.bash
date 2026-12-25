@@ -16,6 +16,15 @@ _up::is_command_available() {
 	fi
 }
 
+# If the current directory was removed, move to its nearest surviving ancestor
+_up::leave_deleted_dir() {
+	[[ -d "$PWD" ]] && return 0
+	local dir="$PWD"
+	while [[ -n "$dir" && ! -d "$dir" ]]; do dir="${dir%/*}"; done
+	builtin cd -- "${dir:-/}" || return
+	_up::print_msg "current directory was removed: moved to ${PWD_STYLE}$(_up::tildify_path "$PWD")${RESET}"
+}
+
 # Displays stdin in a pager, or prints it directly if `_UP_NO_PAGER=true` or
 # stdout isn't a terminal. Tries `_UP_PAGER_PATH` first, if set
 _up::page() {
@@ -135,13 +144,19 @@ _up::tildify_paths() {
 # stdin: one path per line; args: fzf options
 # Sends two tab-separated columns (real path, display path) and shows only the second
 _up::fzf_tilde() {
-	local line selected
-	selected=$(
-		while IFS= read -r line; do
-			printf '%s\t' "$line"
-			_up::tildify_path "$line"
-		done | fzf "$@" --delimiter=$'\t' --with-nth=2
-	) || return
+	local line selected list rc
+	list=$(mktemp) || return
+	while IFS= read -r line; do
+		printf '%s\t' "$line"
+		_up::tildify_path "$line"
+	done > "$list"
+
+	# For `reload(...)` bindings: reprint the list, keeping directories that still exist
+	local -r reload='while IFS= read -r l; do if [ -d "${l%%$(printf "\t")*}" ]; then printf "%s\n" "$l"; fi; done < "$_UP_FZF_LIST"'
+	selected=$(_UP_FZF_LIST="$list" _UP_FZF_RELOAD="$reload" fzf "$@" --delimiter=$'\t' --with-nth=2 < "$list")
+	rc=$?
+	rm -f "$list"
+	(( rc == 0 )) || return "$rc"
 	printf '%s\n' "${selected%%$'\t'*}"
 }
 
@@ -173,6 +188,8 @@ _up::pick_and_jump() {
 	fi
 
 	selected=$(_up::fzf_tilde "$@" <<< "$paths")
+	_up::leave_deleted_dir
+
 	if [[ -z "$selected" ]]; then
 		_up::print_msg "fzf: no path selected in $list_name"
 		return 0

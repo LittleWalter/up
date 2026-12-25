@@ -1,5 +1,5 @@
 .\" Man page for up(1): change to ancestor directories and track path history.
-.TH up 1 "December 22, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
+.TH up 1 "December 24, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
 .SH NAME
 up \(em navigate ancestor directories and path histories with ease: a versatile companion to the built-in cd command
 .sp
@@ -338,7 +338,7 @@ Only Alacritty and WezTerm have been tested with these scripts, but all of the f
 .UR https://apps.kde.org/kwi/
 .UE
 .IP \(bu 2
-\fBmintty\fR: A lightweight terminal emulator for Windows, written in C, and the default terminal of Git Bash, Cygwin, and MSYS2. It supports Unicode, true color, and inline images, and it displays Nerd Fonts once one is installed and selected under Options > Text. URL:
+\fBmintty\fR: A lightweight terminal emulator for Windows, written in C, and the default terminal of Git Bash, Cygwin, and MSYS2. It supports Unicode, true color, and inline images, and it displays Nerd Fonts once one is installed and selected under Options > Text, or set with \fIFont=\fR in \fI~/.minttyrc\fR. URL:
 .UR https://mintty.github.io/
 .UE
 .IP \(bu 2
@@ -452,13 +452,13 @@ export _UP_ALWAYS_VERBOSE=true
 .TP
 .B _UP_NO_PAGER
 Always print help and history lists directly, without a pager (Default: \fIfalse\fR).
-
+.sp
 To disable paging, use: export _UP_NO_PAGER=true
 .TP
 .B _UP_PAGER_PATH
 Command name or full path of the pager for help and history lists, without options.
 If unset or not found, the first available of \fBbat\fR, \fBless\fR, \fBmost\fR, or \fBmore\fR is used.
-
+.sp
 For example: export _UP_PAGER_PATH=/usr/bin/less
 .TP
 .B _UP_CONFIG_FILE
@@ -478,15 +478,15 @@ For example,
 # ┗━┛╹  ╺━╸┗━┛┗━╸ ╹  ╹ ╹╹ ╹┗━┛┗━┛╹┗━╸┗━┛╹ ╹╹
 # TIP: `man up` or `up --help` for info on environment variables
 #
-# NOTE: fzf lists show ~ paths. Use {1} (the full path) in preview and
-# key-binding commands, not {}. For example,
+# NOTE: To display the tilde-abbreviated path w/ fzf use `{1}`; use `{0}` to display
+# full path. For example,
 # --preview="eza --color=always --icons --tree {1}"
 # --bind="ctrl-d:execute(rmd -l {1})"
 .sp
-# General Settings
+# Genenal Settings
 _UP_ALWAYS_VERBOSE=false
 _UP_NO_PAGER=false
-_UP_PAGER_PATH=bat  # command name or full path, e.g., `/usr/bin/less`
+_UP_PAGER_PATH=/opt/homebrew/bin/bat  # Command name or full path; omit to auto-detect pager
 .sp
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
@@ -498,10 +498,10 @@ _UP_FZF_PWDOPTS=(
         --header="󰌑 cd   ^P   󱊷 /^C"
         --preview="eza --color=always --icons --tree {1}"
         --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"              # Vim j/k for PGDN/PGUP
         --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
         --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
         --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
-        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
         --preview-window=70%,border-double,top
         --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
         # Catppuccin Mocha theme
@@ -512,7 +512,7 @@ _UP_FZF_PWDOPTS=(
 .sp
 # History Settings
 _UP_ENABLE_HIST=true
-_UP_HISTFILE=$HOME/.cache/up_history.log
+_UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
 _UP_HISTSIZE=10000
 _UP_FZF_HISTOPTS=(
         --height=50%
@@ -522,11 +522,13 @@ _UP_FZF_HISTOPTS=(
         --preview="eza --color=always --icons --tree {1}"
         --preview-window=hidden # Comment out to toggle display Preview window on launch
         --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"              # Vim j/k for PGDN/PGUP
         --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
         --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
         --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
-        --bind="ctrl-d:execute(rmd -l {1})"  # Delete with the bundled `rmd` script (optional)
-        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
+          # Optional: delete with the bundled `rmd` script and only reload fzf list on deletion
+          # SEE: _up::fzf_tilde in up_utils.bash for implementation details
+        --bind='ctrl-d:execute(rmd -l {1})+transform([ -d {1} ] || echo "reload(eval \\"\\$_UP_FZF_RELOAD\\")")'
         --preview-window=70%,border-double,top
         --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
         # Catppuccin Mocha theme
@@ -536,13 +538,14 @@ _UP_FZF_HISTOPTS=(
 )
 .sp
 # Skip History Paths
-# WARNING: No glob support
+# WARNING: No glob support, exact paths needed
 _UP_EXCLUDED_PATHS=(
         "/"     # Root
         "$HOME"
 )
 .sp
 # Style Settings: Catppuccin Mocha theme
+# SEE: examples/themes/ in `up` project path
 _UP_NO_STYLES=false
 _UP_DIR_CHANGE_STYLE="\033[38;2;249;226;175m"
 _UP_ERR_STYLE="\033[48;2;243;160;168m\033[38;2;30;30;46m"
@@ -551,7 +554,7 @@ _UP_OLDPWD_STYLE="\033[38;2;88;91;112m"
 _UP_REGEX_STYLE="\033[38;2;116;199;236m"
 .fi
 .sp
-NOTE: Single values set in your shell configuration take precedence over values in the configuration file. Arrays work the other way: an array in the configuration file replaces one of the same name set in your shell. If neither is set, a sensible default is applied (refer to specific variables for default values).
+NOTE: A non-empty single value set in your shell configuration takes precedence over the value in the configuration file. Arrays work the other way: an array in the configuration file replaces one of the same name set in your shell. In the configuration file, put an array's opening NAME=( and closing ) on their own lines, with the elements between them. If a variable is set in neither place, its default applies (refer to specific variables for default values).
 .sp
 .TP
 .SS PWD ENVIRONMENT VARIABLES

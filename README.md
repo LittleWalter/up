@@ -11,13 +11,13 @@ Kiss tedious `cd ..` chains goodbye!
 
 ![vhs animation showing the up script in action](assets/up_vhs_demo_animation.gif "See `up` in action using charmbracelet’s `vhs` tool in Bash!")
 
-*Animated GIF generated programmatically with [`vhs`](https://github.com/charmbracelet/vhs)*
+*Animated GIF generated programmatically with [`vhs`](https://github.com/charmbracelet/vhs).*
 
 ## Zsh Demo
 
 ![Manually recorded animation of the up script in action](assets/up_example_use_animation.gif "See `up` in action with a handcrafted screengrab using Zsh!")
 
-*Animated GIF captured manually with [LICEcap](https://www.cockos.com/licecap/)*
+*Animated GIF captured manually with [LICEcap](https://www.cockos.com/licecap/).*
 
 ## 📜 Table of Contents
 - [Key Features](#-key-features)
@@ -294,15 +294,15 @@ The configuration file uses simple key-value pairs to define environment variabl
 # ┗━┛╹  ╺━╸┗━┛┗━╸ ╹  ╹ ╹╹ ╹┗━┛┗━┛╹┗━╸┗━┛╹ ╹╹
 # TIP: `man up` or `up --help` for info on environment variables
 #
-# NOTE: fzf lists show ~ paths. Use {1} (the full path) in preview and
-# key-binding commands, not {}. For example,
+# NOTE: To display the tilde-abbreviated path w/ fzf use `{1}`; use `{0}` to display
+# full path. For example,
 # --preview="eza --color=always --icons --tree {1}"
 # --bind="ctrl-d:execute(rmd -l {1})"
 
-# General Settings
+# Genenal Settings
 _UP_ALWAYS_VERBOSE=false
 _UP_NO_PAGER=false
-_UP_PAGER_PATH=bat  # Command name or full path, e.g., `/usr/bin/less`; omit to auto-select pager
+_UP_PAGER_PATH=/opt/homebrew/bin/bat  # Command name or full path; omit to auto-detect pager
 
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
@@ -314,10 +314,10 @@ _UP_FZF_PWDOPTS=(
         --header="󰌑 cd   ^P   󱊷 /^C"
         --preview="eza --color=always --icons --tree {1}"
         --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"              # Vim j/k for PGDN/PGUP
         --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
         --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
         --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
-        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
         --preview-window=70%,border-double,top
         --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
         # Catppuccin Mocha theme
@@ -338,11 +338,13 @@ _UP_FZF_HISTOPTS=(
         --preview="eza --color=always --icons --tree {1}"
         --preview-window=hidden # Comment out to toggle display Preview window on launch
         --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"              # Vim j/k for PGDN/PGUP
         --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
         --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
         --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
-        --bind="ctrl-d:execute(rmd -l {1})"  # Delete with the bundled `rmd` script (optional)
-        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
+          # Optional: delete with the bundled `rmd` script and only reload fzf list on deletion
+          # SEE: _up::fzf_tilde in up_utils.bash for implementation details
+        --bind='ctrl-d:execute(rmd -l {1})+transform([ -d {1} ] || echo "reload(eval \"\$_UP_FZF_RELOAD\")")'
         --preview-window=70%,border-double,top
         --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
         # Catppuccin Mocha theme
@@ -352,13 +354,14 @@ _UP_FZF_HISTOPTS=(
 )
 
 # Skip History Paths
-# WARNING: No glob support
+# WARNING: No glob support, exact paths needed
 _UP_EXCLUDED_PATHS=(
         "/"     # Root
         "$HOME"
 )
 
 # Style Settings: Catppuccin Mocha theme
+# SEE: examples/themes/ in `up` project path
 _UP_NO_STYLES=false
 _UP_DIR_CHANGE_STYLE="\033[38;2;249;226;175m"
 _UP_ERR_STYLE="\033[48;2;243;160;168m\033[38;2;30;30;46m"
@@ -615,26 +618,11 @@ Default values represent standard ANSI colors, which work reliably across most t
 
 Some terminal emulators may be flexible displaying basic colors and automatically match your preconfigured terminal theme, depending on the capabilities of your terminal emulator (e.g., [WezTerm](https://wezterm.org/) for advanced color support).
 
-> [!TIP]
-> Refer to [`./examples/themes/`](`examples/themes/`) or [this GitHub Gist](https://gist.github.com/JBlond/2fea43a3049b38287e5e9cefc87b2124) for more styling ideas.
-
-#### Example: Custom Style Theming
-
-If your terminal emulator supports the full RGB spectrum, you may define style variables using a mix-and-match of foreground (`\033[38;2;<r>;<g>;<b>m`) and background (`\033[48;2;<r>;<g>;<b>m`) colors.
-
-```bash
-# `up` style theme: based on Catppuccin Mocha
-# REF: https://github.com/catppuccin/catppuccin
-# NOTE: ANSI escape format
-#       Foreground = "\033[38;2;<r>;<g>;<b>m"
-#       Background = "\033[48;2;<r>;<g>;<b>m"
-export _UP_DIR_CHANGE_STYLE="\033[38;2;249;226;175m" # Yellow
-export _UP_ERR_STYLE="\033[48;2;243;160;168m\033[38;2;30;30;46m" # Red background, "Crust" foreground
-export _UP_OLDPWD_STYLE="\033[38;2;88;91;112m" # "Surface2"
-export _UP_PWD_STYLE="\033[38;2;166;227;161m" # Green
-export _UP_REGEX_STYLE="\033[38;2;116;199;236m" # Sapphire
-```
 ![up example using the Catppuccin Mocha theme for style output](assets/up_catppuccin_mocha_theme_example.jpg "Style example: Catppuccin Mocha theme in WezTerm")
+___Example:___ _The dark pastel tones of Catppuccin Mocha_
+
+> [!TIP]
+> Refer to [`./examples/themes/`](./examples/themes/) or [this GitHub Gist](https://gist.github.com/JBlond/2fea43a3049b38287e5e9cefc87b2124) for more styling ideas.
 
 #### Turning Off Styling
 

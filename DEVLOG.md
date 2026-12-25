@@ -22,6 +22,17 @@ Maybe I’ll get around to learning POSIX-compliant scripting for portability la
 
 Coming back to update the user interface after being annoyed enough.
 
+### __[2026-12-24]__
+
+* __Features:__ Added `_UP_FZF_RELOAD`, set only inside `up`’s `fzf` session, so key bindings can refresh the list after deleting a directory.
+    - Entries that no longer exist are dropped, including subdirectories of a removed directory.
+* __Fixes:__ Deleting the current directory, or one of its parents, from within `fzf` no longer leaves the shell in a removed directory. `up` moves to the nearest remaining parent when `fzf` closes.
+* __Changes:__ `_up::fzf_tilde` now writes the list to a temporary file so it can be reloaded, and removes the file when `fzf` exits.
+    - Added the `_up::leave_deleted_dir` helper.
+* __Documentation:__
+    - Added a “Refreshed After Recursive Path Deletion” note to `examples/README.md`, including an optional `transform` binding (`fzf` 0.45.0+) that skips the reload when a deletion is canceled.
+    - Updated main README and `up.1` man page.
+
 ### __[2026-12-23]__
 
 * __Fixes:__

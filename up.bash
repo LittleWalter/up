@@ -512,6 +512,7 @@ _up::filter_ancestors_with_fzf() {
 
 	# Use fzf for interactive fuzzy selection
 	local -r selected_path=$(printf "%s\n" "${paths[@]}" | _up::fzf_tilde "${FZF_PWDOPTS[@]}")
+	_up::leave_deleted_dir
 
 	# Handle case where no selection is made
 	if [[ -z "$selected_path" ]]; then
