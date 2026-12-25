@@ -230,3 +230,62 @@ add_entry() {
 @test 'up_passthru returns the status of a failed command' {
 	run -1 up_passthru cd /no/such/dir
 }
+
+@test 'clear asks first in every verbose flag order' {
+	local flags
+	for flags in '-vc' '-cv' '-v -c' '-c -v' '--clear --verbose' '-c 1d -v' '-cv 1d'; do
+		echo "2000-01-01 00:00:00 $BATS_TEST_TMPDIR/keep" >"$_UP_HISTFILE"
+
+		run up $flags <<<n
+
+		[[ "$output" == *"Confirm clear"* ]]
+		[ "$(wc -l <"$_UP_HISTFILE" | xargs)" -eq 1 ]
+	done
+}
+
+@test 'ph -cv asks before clearing' {
+	add_entry "$BATS_TEST_TMPDIR/keep"
+
+	run ph -cv <<<n
+
+	[[ "$output" == *"Confirm clear"* ]]
+	[ -s "$_UP_HISTFILE" ]
+}
+
+@test 'clear changes nothing when given an unexpected argument' {
+	add_entry "$BATS_TEST_TMPDIR/keep"
+
+	run up -c 1d extra
+
+	[ "$status" -eq 2 ]
+	[ -s "$_UP_HISTFILE" ]
+}
+
+@test 'list and frequency work with a space in the history path' {
+	LOG_FILE="$BATS_TEST_TMPDIR/with space/history.log"
+	echo "2000-01-01 00:00:00 $BATS_TEST_TMPDIR/keep" >"$LOG_FILE"
+
+	run up -l
+	[[ "$output" == *"/keep"* ]]
+
+	run up -L
+	[[ "$output" == *"/keep"* ]]
+}
+
+@test 'jump reaches a directory whose name ends in a space' {
+	mkdir "$BATS_TEST_TMPDIR/trail "
+	add_entry "$BATS_TEST_TMPDIR/trail "
+
+	up -j 1
+
+	[ "$PWD" = "$BATS_TEST_TMPDIR/trail " ]
+}
+
+@test 'jump accepts an index with a leading zero' {
+	add_entry "$BATS_TEST_TMPDIR/keep"
+
+	run up -j 08
+
+	[[ "$output" != *"too great for base"* ]]
+	[[ "$output" == *"out of range"* ]]
+}

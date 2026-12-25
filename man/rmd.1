@@ -1,5 +1,5 @@
 .\" Man page for rmd(1): recursive path deletion with confirmation.
-.TH rmd 1 "December 20, 2026" "rmd v1.0.0" "rmd \(em safe & interactive `rm -rf` w/ confirmation"
+.TH rmd 1 "December 24, 2026" "rmd v1.0.0" "rmd \(em safe & interactive `rm -rf` w/ confirmation"
 .SH NAME
 rmd \(em safely remove a directory recursively, with confirmation
 .SH SYNOPSIS
@@ -101,11 +101,12 @@ Remove a symbolic link without touching its target:
 .PP
 Delete from an
 .BR fzf (1)
-list with a key binding (for example, Ctrl-D):
+list with a key binding (for example, Ctrl-D).
+This one is for \fBup\fR(1) lists, which it reloads afterward:
 .PP
 .RS 4
 .nf
-\fB\-\-bind="ctrl\-d:execute(rmd \-l {}; eval up \-F)"\fR
+\fB\-\-bind=\(aqctrl\-d:execute(rmd \-l {1})+reload(eval "$_UP_FZF_RELOAD")\(aq\fR
 .fi
 .RE
 .SH SAFETY

@@ -462,7 +462,7 @@ _up::cd_by_dir_name() {
 		fi
 		# Verbose mode output on successful dir change
 		if [[ "$verbose_mode" == true ]]; then
-			local -r msg="changed to HOME: ${PWD_STYLE}$PWD${RESET}"
+			local msg="changed to HOME: ${PWD_STYLE}$PWD${RESET}"
 			if [[ "$prejump_path" == "$HOME"* ]]; then
 				local -r dir_string=$(_up::get_dirs_changed_string)
 				msg="jumped ${DIR_CHANGE_STYLE}$dir_string${RESET} to HOME: ${PWD_STYLE}$PWD${RESET}"
@@ -572,6 +572,7 @@ up() {
 
 	# Process flags
 	local flag_type="$FLAG_DEFAULT"
+	local hist_action=""
 	if ! [[ "$1" =~ /$ ]]; then # directory args always end in slash
 		local prejump_path="$PWD"
 		if [[ "$1" == "-" ]] && cd -; then
@@ -600,14 +601,13 @@ up() {
 					;;
 				-c|--clear)
 					_up::print_history_disabled_warning || return 0
+					hist_action=clear # Runs after all flags are read
 					shift
-					_up::clear_history "$1"
-					return 0
 					;;
 				-p|--prune-hist)
 					_up::print_history_disabled_warning || return 0
-					_up::prune_history
-					return $?
+					hist_action=prune
+					shift
 					;;
 				-S|--size)
 					_up::print_history_disabled_warning || return 0
@@ -701,14 +701,11 @@ up() {
 								;;
 							c)
 								_up::print_history_disabled_warning || return 0
-								shift
-								_up::clear_history "$1"
-								return 0
+								hist_action=clear
 								;;
 							p)
 								_up::print_history_disabled_warning || return 0
-								_up::prune_history
-								return $?
+								hist_action=prune
 								;;
 							j)
 								_up::print_history_disabled_warning || return 0
@@ -771,6 +768,10 @@ up() {
 				;;
 			esac
 		done
+		if [[ -n "$hist_action" ]]; then
+			_up::run_hist_action "$hist_action" "$@"
+			return $?
+		fi
 	fi
 
 	# Directory change happens here: where the action's actually at!

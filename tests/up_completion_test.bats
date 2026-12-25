@@ -302,3 +302,21 @@ assert_contains() {
 		assert_contains "dir$i/" "${COMPREPLY[@]}"
 	done
 }
+
+@test 'completion forgets directories from earlier completions' {
+	mkdir -p "$BATS_TEST_TMPDIR/alpha/x" "$BATS_TEST_TMPDIR/beta/x"
+	source "$BATS_TEST_DIRNAME/../up.bash"
+	source "$BATS_TEST_DIRNAME/../up_completion.bash"
+	COMP_WORDS=(up "")
+	COMP_CWORD=1
+
+	cd "$BATS_TEST_TMPDIR/alpha/x"
+	COMPREPLY=()
+	_up
+	cd "$BATS_TEST_TMPDIR/beta/x"
+	COMPREPLY=()
+	_up
+
+	[[ " ${COMPREPLY[*]} " == *" beta/ "* ]]
+	[[ " ${COMPREPLY[*]} " != *" alpha/ "* ]]
+}

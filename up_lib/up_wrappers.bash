@@ -184,6 +184,7 @@ ph() {
 	local verbose_mode=${_UP_ALWAYS_VERBOSE:-false}
 	# Process flags
 	local flag_type=FLAG_DEFAULT
+	local hist_action=""
 	while [[ "$1" =~ ^- ]]; do
 		case "$1" in
 			-h|--help)
@@ -204,13 +205,12 @@ ph() {
 				return 0
 				;;
 			-c|--clear)
+				hist_action=clear # Runs after all flags are read
 				shift
-				_up::clear_history "$1"
-				return 0
 				;;
 			-p|--prune)
-				_up::prune_history
-				return $?
+				hist_action=prune
+				shift
 				;;
 			-s|--size)
 				_up::print_history_size
@@ -260,13 +260,10 @@ ph() {
 							return 0
 							;;
 						c)
-							shift
-							_up::clear_history "$1"
-							return 0
+							hist_action=clear
 							;;
 						p)
-							_up::prune_history
-							return $?
+							hist_action=prune
 							;;
 						j)
 							flag_type=HIST_JUMP
@@ -302,6 +299,11 @@ ph() {
 			;;
 		esac
 	done
+
+	if [[ -n "$hist_action" ]]; then
+		_up::run_hist_action "$hist_action" "$@"
+		return $?
+	fi
 
 	if [[ "$flag_type" -ne $FLAG_DEFAULT ]]; then
 		_up::secondary_processing_flags "$1"

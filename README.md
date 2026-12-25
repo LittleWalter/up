@@ -342,9 +342,10 @@ _UP_FZF_HISTOPTS=(
         --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
         --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
         --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
-          # Optional: delete with the bundled `rmd` script and only reload fzf list on deletion
+          # Optional: delete with the bundled `rmd` script, then reload the fzf list
+          # TIP: fzf 0.45.0+ can skip the reload on cancel, see examples/README.md
           # SEE: _up::fzf_tilde in up_utils.bash for implementation details
-        --bind='ctrl-d:execute(rmd -l {1})+transform([ -d {1} ] || echo "reload(eval \"\$_UP_FZF_RELOAD\")")'
+        --bind='ctrl-d:execute(rmd -l {1})+reload(eval "$_UP_FZF_RELOAD")'
         --preview-window=70%,border-double,top
         --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
         # Catppuccin Mocha theme
@@ -726,7 +727,7 @@ $ up -c
 up: history file cleared: /home/mrpink/.cache/up_history.log
 ```
 
-Use the verbose flag (`-v`) before `-c` / `--clear` to display and confirm the removed paths.
+Add the verbose flag (`-v`) to `-c` / `--clear` to display and confirm the removed paths. The order doesn’t matter: `-vc`, `-cv` and `--clear --verbose` all ask first.
 
 ```sh
 $ up -vc 12h

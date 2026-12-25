@@ -6,9 +6,10 @@
 
 | File | Tests | Covers |
 | --- | --- | --- |
-| [`up_test.bats`](./up_test.bats) | 37 | Jumping by index and name, edge-case directory names, `HOME` and root, verbose and help output |
-| [`up_completion_test.bats`](./up_completion_test.bats) | 16 | Tab completion, including whitespace, special characters, Unicode, and deep paths |
-| [`up_history_test.bats`](./up_history_test.bats) | 23 | Logging, exclusions, size limit, list, jump, clear, prune, locking, `ph`, `up_passthru`, and `fzf` history |
+| [`up_test.bats`](./up_test.bats) | 38 | Jumping by index and name, edge-case directory names, `HOME` and root, verbose and help output |
+| [`up_completion_test.bats`](./up_completion_test.bats) | 17 | Tab completion, including whitespace, special characters, Unicode, and deep paths |
+| [`up_history_test.bats`](./up_history_test.bats) | 29 | Logging, exclusions, size limit, list, jump, clear, prune, locking, `ph`, `up_passthru`, and `fzf` history |
+| [`up_fzf_test.bats`](./up_fzf_test.bats) | 5 | Reloading the `fzf` list, temporary file cleanup, and leaving a deleted directory |
 
 ## Requirements
 
@@ -16,7 +17,7 @@
 * `perl`, used by the timeframe option of `--clear`
 * The `en_US.UTF-8` locale for the Unicode tests
 
-`fzf` isn't needed: the history tests replace it with a small stand-in function.
+`fzf` isn't needed: the history and `fzf` tests replace it with a small stand-in function.
 
 Install `bats-core` with Homebrew:
 

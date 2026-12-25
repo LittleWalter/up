@@ -88,8 +88,10 @@ _up() {
 	local -r previous_word="${COMP_WORDS[COMP_CWORD-1]}"
 	local -r pwd_without_leading_slash=$(__up::normalize_pwd)
 
+	local basenames=() dir flag basename candidate
+
 	# List of flags (and combos) that should not trigger completions
-	local no_completion_flags=(-h --help -f -vf -fv --fzf -F -vF -Fv --fzf-hist -H --hist-status -L --list-freq -R -vR -Rv --fzf-recent -S --size -c -vc --clear -j --jump-hist -l --list-hist -m -vm -mv --fzf-freq -p -vp --prune-hist -vc)
+	local no_completion_flags=(-h --help -f -vf -fv --fzf -F -vF -Fv --fzf-hist -H --hist-status -L --list-freq -R -vR -Rv --fzf-recent -S --size -c -vc --clear -j --jump-hist -l --list-hist -m -vm -mv --fzf-freq -p -vp -pv --prune-hist -cv)
 
 	# If the previous word is a flag from the no_completion_flags list, skip completions
 	for flag in "${no_completion_flags[@]}"; do

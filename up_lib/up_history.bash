@@ -202,6 +202,32 @@ _up::clear_history() {
 	_up::print_msg "cleared ${DIR_CHANGE_STYLE}$removed_count history $(_up::pluralize "entry" "$removed_count")${RESET}$older_than: $(_up::tildify_path "$LOG_FILE")"
 }
 
+# Runs `clear` or `prune` once all flags are read, so flag order doesn't matter.
+# Sets the caller's `verbose_mode`. Anything unexpected stops the action
+# $1=<clear|prune> $2..=<args left after flag processing>
+_up::run_hist_action() {
+	local -r action="$1"
+	shift
+	local arg timeframe=""
+
+	for arg in "$@"; do
+		if [[ "$arg" == "-v" || "$arg" == "--verbose" ]]; then
+			verbose_mode=true
+		elif [[ "$action" == clear && "$arg" != -* && -z "$timeframe" ]]; then
+			timeframe="$arg"
+		else
+			_up::print_msg "unexpected argument, nothing changed: ${ERR_STYLE}'$arg'${RESET}"
+			return "$ERR_BAD_ARG"
+		fi
+	done
+
+	if [[ "$action" == clear ]]; then
+		_up::clear_history "$timeframe"
+	else
+		_up::prune_history
+	fi
+}
+
 # Number of entries (lines) in the history log file
 _up::history_count() {
 	[[ -f "$LOG_FILE" ]] && wc -l < "$LOG_FILE" | xargs && return 0
@@ -226,7 +252,7 @@ _up::print_history_size() {
 # Print the paths visited by frequency w/ pagination
 _up::print_paths_by_frequency() {
 	if [[ -f "$LOG_FILE" ]] && [[ "$(_up::history_count)" -ne 0 ]]; then
-		local -r most_freq_command="_up::print_help_label 'PATHS BY FREQUENCY'; awk '{print substr(\$0, index(\$0, \$3))}' $LOG_FILE | sort | uniq -c | sort -nr"
+		local -r most_freq_command="_up::print_help_label 'PATHS BY FREQUENCY'; awk '{print substr(\$0, index(\$0, \$3))}' \"\$LOG_FILE\" | sort | uniq -c | sort -nr"
 		_up::run_with_pagination "$most_freq_command"
 	elif [[ "$(_up::history_count)" -eq 0 ]]; then
 		_up::print_msg "history file is empty…"
@@ -251,7 +277,7 @@ _up::show_history() {
 		[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
 	elif [[ -f "$LOG_FILE" ]]; then
 		# Display a numbered list of history entries in reverse order
-		local -r base_history_command="_up::print_help_label 'PATH HISTORY'; nl -b a <(tac $LOG_FILE)"
+		local -r base_history_command="_up::print_help_label 'PATH HISTORY'; nl -b a <(tac \"\$LOG_FILE\")"
 		_up::run_with_pagination "$base_history_command"
 	else
 		_up::print_msg "no history file available…"
@@ -284,7 +310,7 @@ _up::jump_from_history() {
 	local -r total_lines=$(_up::history_count)
 
 	# Check if the index is within the valid range
-	if (( index < 1 || index > total_lines )); then
+	if (( 10#$index < 1 || 10#$index > total_lines )); then # 10#: "08" isn't octal
 		_up::print_msg "history index is out of range: ${ERR_STYLE}$index${RESET}"
 		return "$ERR_BAD_ARG"
 	fi
@@ -293,9 +319,6 @@ _up::jump_from_history() {
 
 	# Extract the directory path from the history file
 	local dir="$(sed "${reversed_index}q;d" "$LOG_FILE" | cut -d' ' -f3-)" # log is space delimited
-
-	# Ensure that only valid directory paths are handled
-	dir=$(echo "$dir" | sed -e 's/^ *//;s/ *$//') # Trim extra whitespace
 
 	if [[ "$dir" == "$PWD" ]]; then
 		_up::print_msg "already in: ${PWD_STYLE}$(_up::tildify_path "$dir")${RESET}"

@@ -11,7 +11,7 @@ unset CDPATH # Otherwise `cd` may search CDPATH and print the directory
 
 SCRIPT_NAME="${0##*/}"
 RMD_VERSION="1.0.0"
-RMD_CHANGED_DATE="December 20, 2026"
+RMD_CHANGED_DATE="December 24, 2026"
 list_and_sleep=false
 
 # Pre-scan for -c/--no-color. Styles are defined below, before the main argument
@@ -97,8 +97,8 @@ ${BOLD}${UNDERLINE}EXAMPLES${RESET}
   Remove a symbolic link without touching its target:
     $SCRIPT_NAME current_link
 
-  Delete from an fzf list with a key binding (e.g., Ctrl-D):
-    --bind="ctrl-d:execute($SCRIPT_NAME -l {}; eval up -F)"
+  Delete from an fzf history list in up with a key binding (e.g., Ctrl-D):
+    --bind='ctrl-d:execute($SCRIPT_NAME -l {1})+reload(eval "\$_UP_FZF_RELOAD")'
 
 ${BOLD}${UNDERLINE}DESCRIPTION${RESET}
   This POSIX-compliant script recursively deletes a specified path,
@@ -127,7 +127,7 @@ usage_error() {
 }
 
 # Exit with status $1. In --list mode, pause briefly first so an fzf binding
-# such as --bind="ctrl-d:execute(rmd -l {}; eval up -F)" leaves time to read.
+# such as --bind="ctrl-d:execute(rmd -l {1})" leaves time to read.
 finish() {
         if [ "$list_and_sleep" = "true" ]; then
                 sleep 2

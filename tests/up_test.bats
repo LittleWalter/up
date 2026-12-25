@@ -517,3 +517,15 @@ teardown() {
 	# Assert that grep succeeded
 	[ "$?" -eq 0 ]
 }
+
+@test 'up -v ~ should describe the jump when starting under HOME' {
+	export HOME="$BATS_TEST_TMPDIR/home"
+	mkdir -p "$HOME/a/b"
+	cd "$HOME/a/b"
+
+	run up -v "$HOME"
+
+	[ "$status" -eq 0 ]
+	[[ "$output" == *"to HOME"* ]]
+	[[ "$output" != *"read"*"only"* ]]
+}

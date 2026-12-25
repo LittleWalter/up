@@ -11,7 +11,7 @@
 ### Non-environment constants: avoid magic values in logic ######################
 
 _UP_VERSION="1.1.0"
-_UP_CHANGED_DATE="December 22, 2026"
+_UP_CHANGED_DATE="December 24, 2026"
 
 EXIT_SUCCESS=0
 EXIT_FAILURE=1

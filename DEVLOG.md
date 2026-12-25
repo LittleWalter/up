@@ -27,11 +27,20 @@ Coming back to update the user interface after being annoyed enough.
 * __Features:__ Added `_UP_FZF_RELOAD`, set only inside `up`’s `fzf` session, so key bindings can refresh the list after deleting a directory.
     - Entries that no longer exist are dropped, including subdirectories of a removed directory.
 * __Fixes:__ Deleting the current directory, or one of its parents, from within `fzf` no longer leaves the shell in a removed directory. `up` moves to the nearest remaining parent when `fzf` closes.
+* __Fixes:__ `up -v ~` failed with a read-only variable error when run from inside `$HOME`.
+* __Fixes:__
+    - `up -cv` and `ph -cv` cleared history without asking. `clear` and `prune` now run after all flags are read, so flag order doesn’t matter, and an unexpected argument stops them.
+    - Tab completion no longer offers directories left over from earlier completions.
+    - `up -l` and `up -L` work when the history file path contains a space.
+    - `up -j` can reach directories whose names end in a space, and accepts indexes like `08` in Bash.
 * __Changes:__ `_up::fzf_tilde` now writes the list to a temporary file so it can be reloaded, and removes the file when `fzf` exits.
     - Added the `_up::leave_deleted_dir` helper.
 * __Documentation:__
     - Added a “Refreshed After Recursive Path Deletion” note to `examples/README.md`, including an optional `transform` binding (`fzf` 0.45.0+) that skips the reload when a deletion is canceled.
     - Updated main README and `up.1` man page.
+    - Sample configs now use the plain `reload` binding, which also works with `fzf` older than 0.45.0.
+    - Replaced the outdated `rmd` binding example in `rmd.1` and the `rmd` script.
+* __Tests:__ Added `tests/up_fzf_test.bats` for list reloading and leaving a deleted directory.
 
 ### __[2026-12-23]__
 
@@ -39,8 +48,8 @@ Coming back to update the user interface after being annoyed enough.
     - `up -p` / `--prune-hist` could run commands embedded in a directory name. Paths are now only tested, never executed.
     - Pruning failed when every history entry was stale.
     - `up -vc` deleted a single matching entry without asking, then reported that nothing was cleared.
-    - The history file lock never actually locked. It's now one shared `mkdir` lock, reclaimed if left behind for over a minute.
-    - `up_passthru` now returns the wrapped command's exit status instead of the history logger's.
+    - The history file lock never actually locked. It’s now one shared `mkdir` lock, reclaimed if left behind for over a minute.
+    - `up_passthru` now returns the wrapped command’s exit status instead of the history logger’s.
     - `-i` no longer overrides an earlier `-e` or `-s`, and `-ei`, `-ie`, and `-eiv` now behave the same in Bash and Zsh.
     - The `bats` test for not jumping up directories with `$HOME` unset.
 * __Changes:__
