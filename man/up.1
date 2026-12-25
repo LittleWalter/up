@@ -28,7 +28,6 @@ Also accepted by \fBph\fR, and by \fBup_passthru\fR as its first argument.
 .TP
 .B \-v, --verbose
 Print additional information about directory changes, etc.
-.P
 .SS PWD NAVIGATION OPTIONS
 .TP
 .B \-e, --ends-with <regex>
@@ -59,7 +58,6 @@ Jump to the nearest directory that exactly matches the specified \fI<ancestor di
 .sp
 This is the default behavior when passing a string argument, provided \fB_UP_REGEX_DEFAULT\fR is not enabled. This option is particularly useful when regex matching is set as the default behavior, allowing you to override it for exact matches.
 .sp
-.P
 .SS PATH HISTORY MANAGEMENT OPTIONS
 .TP
 .B \-F, --fzf-hist
@@ -134,7 +132,6 @@ The history log file is a plain text file that tracks recently accessed paths an
 \fBYYYY-MM-DD HH:MM:SS /absolute/path/to/resource\fR
 .PP
 The purpose of history logging is to track recently accessed paths, enabling efficient navigation and recall of frequently or recently visited locations.
-.PP
 .SS Why Plain Text?
 The primary benefits of using a plain text file is to prioritize simplicity, portability, and accessibility:
 .IP \(bu 2
@@ -147,7 +144,6 @@ The primary benefits of using a plain text file is to prioritize simplicity, por
 \fBInteroperability\fR: Works seamlessly with standard command-line tools like \fBgrep\fR, \fBawk\fR, and \fBsed\fR for advanced processing and analysis.
 .IP \(bu 2
 \fBDisposability\fR: Plain text logs are lightweight and easy to clear or reset, aligning with the transient nature of directory navigation. Most users do not need to preserve long-term path usage history.
-.PP
 .SS Environment Variables
 The following environment variables control how the history log behaves:
 .IP \(bu 2
@@ -166,7 +162,6 @@ The history logging feature enhances usability by integrating `fzf` with options
 For further details on managing the history log, refer to the relevant option and environment variable descriptions.
 .sp
 .SH EXAMPLES
-.TP
 .SS PWD NAVIGATION
 .TP
 .B up
@@ -192,7 +187,6 @@ Jump to nearest directory ending with 'logs' (ignore case).
 .TP
 .B up -eiv logs
 Equivalent to previous example but with verbose output.
-.TP
 .sp
 .SS PATH HISTORY MANAGEMENT
 .TP
@@ -290,7 +284,6 @@ Tools used for paginated outputs when viewing history listings, such as those ge
 \fBmost\fR: Pager with multiple windows and horizontal scrolling.
 .PD
 .RE
-.TP
 .sp
 .B ANSI-compatible terminal with Nerd Fonts
 Recommended for styled output and icon rendering of default \fBfzf\fR options, specifically for previews and headings.
@@ -557,7 +550,6 @@ _UP_REGEX_STYLE="\033[38;2;116;199;236m"
 .sp
 NOTE: A non-empty single value set in your shell configuration takes precedence over the value in the configuration file. Arrays work the other way: an array in the configuration file replaces one of the same name set in your shell. In the configuration file, put an array's opening NAME=( and closing ) on their own lines, with the elements between them. If a variable is set in neither place, its default applies (refer to specific variables for default values).
 .sp
-.TP
 .SS PWD ENVIRONMENT VARIABLES
 .TP
 .B _UP_ALWAYS_IGNORE_CASE
@@ -607,13 +599,12 @@ Export the variable to make the changes effective:
 .IP
 export _UP_FZF_PWDOPTS
 .IP
-NOTE: A compatible terminal emulator with Nerd Fonts is required to render icons (see DEPENDENCIES).
+NOTE: A compatible terminal emulator with Nerd Fonts is required to render icons (SEE: DEPENDENCIES).
 .TP
 .B _UP_REGEX_DEFAULT
 Use regex as default instead of exact matches (Default: \fBfalse\fR).
 .sp
 To enable regex searches for ancestor directory names, use: export _UP_REGEX_DEFAULT=true
-.TP
 .SS PATH HISTORY ENVIRONMENT VARIABLES
 .TP
 .B _UP_ENABLE_HIST
@@ -689,14 +680,13 @@ Export the variable to make the changes effective:
 .sp
 export _UP_FZF_HISTOPTS
 .IP
-NOTE: A compatible terminal emulator with Nerd Fonts is required to render icons (see DEPENDENCIES).
+NOTE: A compatible terminal emulator with Nerd Fonts is required to render icons (SEE: DEPENDENCIES).
 .TP
 .B _UP_HISTFILE
 Path to the history file (Default: \fB$HOME/.cache/up_history.log\fR).
 .TP
 .B _UP_HISTSIZE
 Maximum number of history entries (Default: \fB250\fR)
-.TP
 .SS OUTPUT ENVIRONMENT VARIABLES
 .TP
 .B _UP_DIR_CHANGE_STYLE
@@ -726,7 +716,7 @@ A wrapper function for \fBup\fR, designed specifically for navigating path histo
 .sp
 This function provides a more intuitive interface than using \fBup\fR directly, enabling efficient directory jumps by leveraging global path tracking with \fBup_passthru\fR.
 .sp
-For detailed usage information, see \fBph --help\fR.
+For detailed usage information, run \fBph --help\fR.
 .TP
 .B up_passthru
 A background helper function that captures directory changes triggered by commands like `cd`, `zoxide`, `jump`, etc.
@@ -839,7 +829,7 @@ Control-G normally aborts the current line, which Control-C also does, so little
 .TP
 .B Tab Completion
 .IP \(bu 2
-Enable tab completion for faster navigation. Source the provided \fBup_completion.bash\fR script in your shell configuration file (see TAB COMPLETION SETUP).
+Enable tab completion for faster navigation. Source the provided \fBup_completion.bash\fR script in your shell configuration file (SEE: TAB COMPLETION SETUP).
 .sp
 .SH EXIT STATUS
 .TP
@@ -854,16 +844,34 @@ No directory change.
 .TP
 .B 127
 A directory or command could not be accessed.
+.sp
+.SH TLDR PAGES
+Short, example-based pages for \fBup\fR and \fBph\fR are in the
+.B tldr/
+directory of the source repository. To view them, run these from the repository root:
+.PP
+.RS 4
+.nf
+tldr \-\-render tldr/up.page.md
+tldr \-\-render tldr/ph.page.md
+.fi
+.RE
+.PP
+This works with the Node.js \fBtldr\fR client, \fBtlrc\fR, and \fBtealdeer\fR. Only \fBtealdeer\fR has been set up to show them by name, through its custom pages directory. SEE:
+.B tldr/README.md
+for details.
+.sp
 .SH FILES
 .TP
 .B ~/.config/up/up_settings.conf
-Optional configuration file (see \fB_UP_CONFIG_FILE\fR).
+Optional configuration file (SEE: \fB_UP_CONFIG_FILE\fR).
 .TP
 .B ~/.cache/up_history.log
-Path history log (see \fB_UP_HISTFILE\fR).
+Path history log (SEE: \fB_UP_HISTFILE\fR).
 .TP
-.B /tmp/up_history.lock
-Temporary lock file used while the history log is updated.
+.B ~/.cache/up_history.log.lock
+Temporary lock directory held while the history log is updated. It sits next to the history log, so it follows \fB_UP_HISTFILE\fR. A lock more than a minute old is treated as stale and removed.
+.sp
 .SH SEE ALSO
 \fBcd(1)\fR, \fBeza(1)\fR, \fBfzf(1)\fR, \fBstat(1)\fR, \fBtree(1)\fR, \fBzoxide(1)\fR, \fBrmd(1)\fR
 .sp
@@ -890,7 +898,6 @@ Detailed licensing information can be found in the LICENSE file included in the 
 .UE
 .sp
 .SH BUGS AND KNOWN ISSUES
-.sp
 The accompanying tab completion script lacks support for color formatting and consistent ordering due to limitations in shell completion frameworks.
 .sp
 Report issues or suggestions for improvement at:

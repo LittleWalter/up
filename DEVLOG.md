@@ -24,6 +24,8 @@ Coming back to update the user interface after being annoyed enough.
 
 ### __[2026-12-24]__
 
+Christmas Eve revisions were supposed to fix `fzf` not refreshing after path deletion via `Ctrl-D`. Apparently, there were lots of edge case bugs to resolve too…
+
 * __Features:__
     - Added `_UP_FZF_RELOAD`, set only inside `up`’s `fzf` session, so key bindings can refresh the list after deleting a directory.
 * __Fixes:__
