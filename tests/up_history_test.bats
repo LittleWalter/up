@@ -73,7 +73,7 @@ add_entry() {
 	run up -c 1d
 
 	[[ "$output" == *"cleared 1 history entry"* ]]
-	! grep -q /old "$_UP_HISTFILE"
+	! grep -q /old "$_UP_HISTFILE" || false
 	grep -q /new "$_UP_HISTFILE"
 }
 
@@ -185,7 +185,7 @@ add_entry() {
 
 		up -c "2$unit"
 
-		! grep -q /old "$_UP_HISTFILE"
+		! grep -q /old "$_UP_HISTFILE" || false
 		grep -q /new "$_UP_HISTFILE"
 	done
 }

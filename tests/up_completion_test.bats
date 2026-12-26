@@ -99,7 +99,7 @@ assert_contains() {
 	mkdir -p "$path"
 	cd "$path"
 
-	COMP_WORD=(up kah)
+	COMP_WORDS=(up kah)
 	COMP_CWORD=1
 	_up
 
@@ -113,7 +113,7 @@ assert_contains() {
 	mkdir -p "$path"
 	cd "$path"
 
-	COMP_WORD=(up burg)
+	COMP_WORDS=(up burg)
 	COMP_CWORD=1
 	_up
 
@@ -125,7 +125,7 @@ assert_contains() {
 	mkdir -p "$path"
 	cd "$path"
 
-	COMP_WORD=(up \[burg)
+	COMP_WORDS=(up \[burg)
 	COMP_CWORD=1
 	_up
 
@@ -246,7 +246,7 @@ assert_contains() {
 	mkdir -p "$path"
 	cd "$path"
 
-	COMP_WORD=(up .h)
+	COMP_WORDS=(up .h)
 	COMP_CWORD=1
 	_up
 
@@ -273,7 +273,7 @@ assert_contains() {
 	mkdir -p "$path"
 	cd "$path"
 
-	COMP_WORD=(up \!)
+	COMP_WORDS=(up \!)
 	COMP_CWORD=1
 	_up
 
