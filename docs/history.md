@@ -1,0 +1,232 @@
+[← Back to the main README](../README.md)
+
+# Path History (Optional)
+
+To track path history with `up`, add to `.bashrc`, `.zshrc`, or `.zshenv`:
+
+```bash
+export _UP_ENABLE_HIST=true
+```
+
+By default, the path history file is located at `~/.cache/up_history.log` with a maximum size (in lines) of 250.
+
+Export the `_UP_HISTFILE` and `_UP_HISTSIZE` to your preferred path and maximum size in `.bashrc`, `.zshrc`, or `.zshenv`.
+
+```bash
+export _UP_HISTFILE="$XDG_CACHE_HOME/up/up_path_history.log"
+export _UP_HISTSIZE=1000
+```
+
+Exclude paths from history logging with the `_UP_EXCLUDED_PATHS` environment variable in `.bashrc`, `.zshrc`, or `.zshenv`:
+
+```bash
+_UP_EXCLUDED_PATHS=(
+  "$HOME"
+  "$HOME/.Trash"
+  "$HOME/.ssh"
+  "/tmp"
+  "/var/log"
+)
+export _UP_EXCLUDED_PATHS
+```
+
+## List All History Entries
+
+While the history file is ordered by oldest to newest, path histories are indexed by most recent.
+
+```sh
+$ up -l
+$ up --list-hist
+```
+
+To show the list of most frequently visited paths, use `-L`, `--list-freq` flags:
+
+```sh
+$ up -L
+$ up --list-freq
+```
+
+## Jump to a Specific History Index
+
+To jump to an index, use the `-j` / `--jump-hist` flags:
+
+```sh
+$ up -j 34 # jump to the 34th most recent tracked path
+```
+
+## Show the Current History Size
+
+Display the size of the history with `-S` / `--size`:
+
+```sh
+$ up --size
+up: history size: [=================...] 88% (221/250)
+```
+
+## Clear and Prune History Entries
+
+Clear history entries with `-c` / `--clear` and passing a timeframe argument in the form `<integer>(min|h|d|m)`, where `min` represents minutes, `h` for hours, `d` for days, and `m` for months.
+
+For example, to remove history entries older than 5 days:
+
+```sh
+$ up --clear 5d
+up: cleared 31 history entries older than 5d: ~/.cache/up_history.log
+```
+
+To clear all history, pass no timeframe argument:
+
+```sh
+$ up -c
+up: history file cleared: /home/mrpink/.cache/up_history.log
+```
+
+Add the verbose flag (`-v`) to `-c` / `--clear` to display and confirm the removed paths. The order doesn’t matter: `-vc`, `-cv` and `--clear --verbose` all ask first.
+
+```sh
+$ up -vc 12h
+Removing 14 Entries:
+  2025-04-13 22:58:09 ~
+  2025-04-13 23:34:30 ~/.cache
+  2025-04-13 23:36:25 ~
+  2025-04-14 01:51:14 ~/.local
+  2025-04-14 01:51:19 ~/.local/share
+  2025-04-14 01:51:24 ~/.local/share/bin
+  2025-04-14 01:51:36 ~
+  2025-04-14 01:52:39 ~/bin
+  2025-04-14 01:54:11 ~
+  2025-04-14 01:59:55 ~/.local/share/bin
+  2025-04-14 02:00:06 ~/.local/share/bin/.fzf
+  2025-04-14 02:00:14 ~/.local/share/bin/.fzf/bin
+  2025-04-14 02:00:38 ~
+  2025-04-14 02:07:08 ~/.config
+  2025-04-14 02:07:15 ~
+Confirm clear of path history entries older than 12h (y/N): y
+up: cleared 14 history entries older than 12h: ~/.cache/up_history.log
+```
+
+Prune missing paths in history file with `-p` / `--prune-hist`:
+
+```sh
+$ up --prune-hist
+up: pruned history: removed 28 invalid paths (24 remaining, max: 250)
+```
+
+## Use `fzf` (Fuzzy Finder) to Inspect and Jump Path History
+
+```sh
+$ up -F
+$ up --fzf-hist
+```
+
+To filter by most recent paths, use `-R`, `--fzf-recent` flags passing `<integer>[min|h|d|m]` argument:
+
+```sh
+$ up -R                 # Paths accessed in the last hour
+$ up --fzf-recent 15min # Paths accessed in the last 15 minutes
+$ up -R 5h              # Paths accessed in the last 5 hours
+$ up -R 2d              # Paths accessed in the last 2 days
+$ up -R 1m              # Paths accessed in the last month
+```
+
+To filter by the most frequently visited paths, use `-m`, `--fzf-freq` flags:
+
+```sh
+$ up -m
+$ up --fzf-freq
+```
+
+### Customizing `fzf` Options for Paths in History
+
+When [`eza`](https://github.com/eza-community/eza) is not installed, the default `fzf` options for listing historic paths are:
+
+```sh
+FZF_HISTOPTS_DEFAULT=(
+        --height=50%
+        --layout=reverse
+        --prompt="󰜊 Path: "
+        --header="󰌑 cd   ^P   Missing Paths Omitted"
+        --preview-window=hidden
+        --preview="tree -C {1}"
+        --bind="ctrl-l:change-preview(ls --color=always -lAh {1})"
+        --bind="ctrl-t:change-preview(tree -C {1})"
+        --bind="ctrl-i:change-preview(echo '\`stat\` Information:'; stat {1})"
+        --bind="ctrl-p:toggle-preview"
+        --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"
+        --preview-window=70%,border-double,top
+        --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
+)
+```
+
+The preview window is hidden by default; `Ctrl-P` to toggle the preview window.
+
+In the header, "Missing Paths Omitted" denotes non-jumpable paths in history are skipped.
+
+### Example: `fzf` Options for Paths in History
+
+To customize the display of `fzf`, export `_UP_FZF_HISTOPTS` within `.bashrc`, `.zshrc`, or `.zshenv`.
+
+```sh
+# Example: Define array-based fzf options w/ `ls -A` preview
+_UP_FZF_HISTOPTS=(
+    --height=50%
+    --layout=reverse
+    --prompt="Select: "
+    --preview="ls -A {1}"
+    --bind="ctrl-p:toggle-preview"
+)
+export _UP_FZF_HISTOPTS
+```
+
+## `up` Wrapper Functions
+
+To access the following wrapper functions, set the `_UP_ENABLE_HIST` environment variable within `.bashrc`, `.zshrc`, or `.zshenv`:
+
+```bash
+export _UP_ENABLE_HIST=true
+```
+
+### `up_passthru` Helper Function
+
+By default, `up` only tracks its own path history when `_UP_ENABLE_HIST=true` is exported.
+
+To capture and track global path histories, use the `up_passthru` helper function by adding aliases to `.bashrc` and `.zshrc`.
+
+```bash
+# up: Global history logging
+alias cd='up_passthru cd' # cd: Use `builtin cd -- <path>` to a skip logging
+alias z='up_passthru z'   # zoxide
+```
+
+### `ph` (Path History) Wrapper Function
+
+`ph` is a wrapper for `up` that focuses on path history navigation.
+
+If you are tracking path history of `cd`, `zoxide`, `jump`, etc., using `up_passthru`, this is a more intuitive interface.
+
+![ph --help screenshot](../assets/ph_help_screenshot.jpg "`ph --help` is an `up` wrapper for path history")
+
+### Keybind for `ph` (Optional)
+
+To launch `ph` with a shortut, add a widget to your shell configuration. This example uses `Ctrl-G`, which normally only aborts the current line (`Ctrl-C` does the same).
+
+Zsh (`.zshrc`):
+
+```zsh
+ph-widget() {
+  zle push-line         # stash whatever you were typing
+  BUFFER=" ph"          # leading space: skipped by HIST_IGNORE_SPACE, if set
+  zle accept-line
+}
+zle -N ph-widget
+bindkey '^G' ph-widget  # Ctrl+G
+```
+
+Bash (`.bashrc`):
+
+```bash
+bind '"\C-g": "\C-a\C-k ph\n"' # Ctrl+G; clears the current line first
+```
+
+> [!TIP]
+> Avoid `Ctrl-P` (previous history) and `Ctrl-H` (Backspace in some terminals). Before binding any key, check for conflicts with `bindkey` in Zsh or `bind -P` in Bash. With a Zsh vi-mode plugin, the binding applies to insert mode only; bind it again in command mode with `bindkey -M vicmd '^G' ph-widget` if you want it there.

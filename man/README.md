@@ -17,6 +17,21 @@ bash install_man_pages.bash
 
 The script lets you install the man page system-wide or for your user account only.
 
+### Script Options
+
+The install script also accepts options, so it can run without prompts:
+
+| Option | Description |
+| --- | --- |
+| `--user` | Install for your account only (`~/.local/share/man`); skips the prompt |
+| `--system` | Install system-wide (`/usr/share/man`); requires `sudo`; skips the prompt |
+| `-r`, `--with-rmd` | Also install the optional `rmd` man page (without this flag, you are asked when running interactively) |
+| `-u`, `--uninstall` | Remove the installed man pages, including `rmd`’s (both locations, unless `--user` or `--system` is given) |
+| `-c`, `--no-color` | Disable colored output (the `NO_COLOR` environment variable is also respected) |
+| `-h`, `--help` | Show usage and exit |
+
+For a user install, `man` must be able to find `~/.local/share/man`. The script checks your `manpath` and prints the `export MANPATH=...` line only if it is needed.
+
 ### Manual Installation
 
 For your user account only:

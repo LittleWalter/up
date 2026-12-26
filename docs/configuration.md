@@ -1,0 +1,102 @@
+[← Back to the main README](../README.md)
+
+# Configuration
+
+`up` offers two straightforward methods to configure environment variables: directly in your shell configuration or through an optional configuration file.
+
+For a complete list of available environment variables and their default values, refer to `up --help` or consult the optional man page.
+
+## **Option 1:** Add to Your Shell Configuration
+
+Define environment variables directly in your shell configuration file (`.bashrc`, `.zshrc`, or `.zshenv`). This approach integrates seamlessly into your existing shell setup:
+
+```bash
+export _UP_NO_STYLES=true
+export _UP_HISTFILE=$HOME/.cache/up/up_history.log
+export _UP_HISTSIZE=1000
+export _UP_ALWAYS_VERBOSE=true
+...
+```
+
+## **Option 2:** Specify a Configuration File
+
+You can centralize your environment variable definitions in a dedicated configuration file. By default, `up` looks for `~/.config/up/up_settings.conf`. To use a custom path, set the `_UP_CONFIG_FILE` environment variable:
+
+```bash
+export _UP_CONFIG_FILE=$HOME/.config/up/my_custom_config.conf
+```
+
+A sample file is included at [`examples/up_settings.conf`](../examples/up_settings.conf). To use it:
+
+```sh
+mkdir -p ~/.config/up
+cp ~/.local/share/shell/up/examples/up_settings.conf ~/.config/up/
+```
+
+### Configuration File Format
+
+The configuration file sets `up`’s options using shell syntax:
+
+```sh
+_UP_NO_PAGER=false
+_UP_EXCLUDED_PATHS=(
+    "/"
+    "$HOME"
+)
+_UP_DIR_CHANGE_STYLE="\033[38;2;249;226;175m"
+```
+
+Arrays need `(` and `)` on separate lines, with one option per line. Other values must fit on one line.
+
+Variables are expanded automatically (e.g., `$HOME` becomes `/home/user`). If a setting is defined in both your shell configuration and this file, the shell’s value wins.
+
+> [!IMPORTANT]
+> The samples in [`./examples/`](../examples/) include the author’s personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [GNU Coreutils](https://www.gnu.org/software/coreutils/) version of `stat` (installed as `gstat`), and the bundled [`rmd`](../bin/README.md) script for the `ctrl-d` delete binding. Without Coreutils, replace `gstat` with `stat`; without `rmd`, remove the `ctrl-d` binding.
+
+## Output Style Environment Variables
+
+![up example using the Catppuccin Mocha theme for style output](../assets/up_catppuccin_mocha_theme_example.jpg "Style example: Catppuccin Mocha theme in WezTerm")
+___Example:___ _The dark pastel tones of Catppuccin Mocha_
+
+Define output styles to tailor how directory changes, errors, and other terminal messages appear. Setting environment variables allows you to enhance readability and match colors to your terminal theme.
+
+Set ANSI escape sequences in your shell configuration file (i.e., `.bashrc`, `.zshrc`, or `.zshenv`) to avoid editing `up.bash` manually.
+
+* `_UP_DIR_CHANGE_STYLE` for the number of parent directories jumped.
+    - Default: Orange (`\033[0;33m`)
+* `_UP_ERR_STYLE` for error messages.
+    - Default: Red (`\033[0;31m`)
+* `_UP_OLDPWD_STYLE` for the previous directory.
+    - Default: Light Gray (`\033[0;37m`)
+* `_UP_PWD_STYLE` for your current working directory.
+    - Default: Light Green (`\033[0;32m`)
+* `_UP_REGEX_STYLE` for regular expression patterns, e.g., `'^big_kahuna_.urger$'`.
+    - Default: Cyan (`\033[0;36m`)
+
+Default values represent standard ANSI colors, which work reliably across most terminal emulators.
+
+Some terminal emulators may be flexible displaying basic colors and automatically match your preconfigured terminal theme, depending on the capabilities of your terminal emulator (e.g., [WezTerm](https://wezterm.org/) for advanced color support).
+
+> [!TIP]
+> Refer to [`./examples/themes/`](../examples/themes/) or [this GitHub Gist](https://gist.github.com/JBlond/2fea43a3049b38287e5e9cefc87b2124) for more styling ideas.
+
+### Turning Off Styling
+
+To turn off styling and display plaintext only, add the following line to `.bashrc`, `.zshrc`, or `.zshenv`:
+
+```bash
+export _UP_NO_STYLES=true
+```
+
+## Paging
+
+Help text (`up`, `ph`, and `up_passthru`) and history lists (`-l`, `-L`) use the first available of `bat`, `less`, `most`, or `more`. To pick your own, set `_UP_PAGER_PATH` to a command name or full path (without options). To always print directly, set `_UP_NO_PAGER`:
+
+```bash
+export _UP_PAGER_PATH="/usr/bin/less"
+export _UP_NO_PAGER=true
+```
+
+To skip the pager just once, pass `-n` or `--no-pager` in any position, e.g., `up -l -n`, `up -ln`, or `ph --list --no-pager`. For `up_passthru`, it must be the first argument.
+
+Output that is piped or redirected is never paged.
