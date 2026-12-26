@@ -5,7 +5,11 @@
 </h1>
 -->
 
-![`up` Penrose stairs](assets/up_penrose_stairs.svg)
+![Penrose stairs showing `up` and `ph` commands](assets/up_penrose_stairs.svg)
+
+# `up`: Navigate the Directory Tree with Ease
+
+`up` is a Bash and Zsh script for jumping to parent and ancestor directories by number or name, with autocomplete and regex support. Browse them with `fzf`, and optionally track your path history.
 
 ## Bash Demo
 
