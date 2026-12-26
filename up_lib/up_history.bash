@@ -27,7 +27,6 @@ _up::log_history() {
 		# For example, "*\.git*". Works for exact matches, though.
 		if [[ "$log_entry" == $excluded ]]; then
 			if [[ "$verbose_mode" == true ]]; then
-				echo ""
 				_up::print_msg "path excluded from history log…"
 			fi
 		# Skip logging if the entry matches an excluded pattern

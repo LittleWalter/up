@@ -212,19 +212,18 @@ For quick examples of `up` and `ph`, see the [`tldr` pages](./tldr/README.md), w
 > [!TIP]
 > **`HOME` Directory Organization**
 >
-> Following best practices, I recommend using the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/) to reduce `HOME` directory clutter.
+> To reduce clutter in `HOME`, I recommend following the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/) and installing `up` somewhere under `XDG_DATA_HOME`.
 >
-> By default, `XDG_CONFIG_HOME` is `$HOME/.config` and `XDG_DATA_HOME` is `$HOME/.local/share`. However, these paths might not be explicitly defined in your shell configuration by default; verify by running `echo $XDG_CONFIG_HOME`, etc.
->
-> I suggest installing `up` somewhere within `XDG_DATA_HOME`.
->
-> You can define these in `.bashrc` for Bash, or in `.zshenv` (preferred) or `.zshrc` for Zsh:
+> These variables are often unset, in which case the spec’s defaults apply. To use them in your own paths, define them in `.bashrc` for Bash, or `.zshenv` (preferred) or `.zshrc` for Zsh:
 >
 > ```sh
-> export XDG_CONFIG_HOME="$HOME/.config" # Configuration files
-> export XDG_DATA_HOME="$HOME/.local/share" # Persistent data storage
-> export XDG_CACHE_HOME="$HOME/.cache" # Non-essential files such as shell command history, log files, etc.
+> export XDG_CONFIG_HOME="$HOME/.config"      # Configuration files
+> export XDG_DATA_HOME="$HOME/.local/share"   # Persistent application data
+> export XDG_STATE_HOME="$HOME/.local/state"  # History, logs, and other state
+> export XDG_CACHE_HOME="$HOME/.cache"        # Data that's safe to delete
 > ```
+>
+> See [XDG Base Directory on the ArchWiki](https://wiki.archlinux.org/title/XDG_Base_Directory) for more.
 
 ---
 
@@ -289,7 +288,7 @@ cp ~/.local/share/shell/up/examples/up_settings.conf ~/.config/up/
 
 #### Configuration File Format
 
-The configuration file sets `up`'s options using shell syntax:
+The configuration file sets `up`’s options using shell syntax:
 
 ```sh
 _UP_NO_PAGER=false
@@ -403,7 +402,7 @@ $ pwd
 > [!TIP]
 > **Aliases**
 >
-> Short aliases save typing and leave `up`'s default behavior unchanged. Check that a name is free with `command -v <name>`, then add it to `.bashrc` or `.zshrc`:
+> Short aliases save typing and leave `up`’s default behavior unchanged. Check that a name is free with `command -v <name>`, then add it to `.bashrc` or `.zshrc`:
 >
 > ```sh
 > alias u='up -i'        # Jump to the nearest regex match, ignoring case
@@ -789,7 +788,7 @@ If you are tracking path history of `cd`, `zoxide`, `jump`, etc., using `up_pass
 
 ##### Keybind for `ph` (Optional)
 
-To launch `ph` with a single key, add a widget to your shell configuration. This example uses `Ctrl-G`, which normally only aborts the current line (`Ctrl-C` does the same).
+To launch `ph` with a shortut, add a widget to your shell configuration. This example uses `Ctrl-G`, which normally only aborts the current line (`Ctrl-C` does the same).
 
 Zsh (`.zshrc`):
 
