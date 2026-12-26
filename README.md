@@ -1,11 +1,11 @@
+<!--
 <h1>
     <img src="assets/up_folder_icon.svg" alt="Icon representing directory navigation with up script" width="35px">
     Navigate <code>up</code> the Directory Tree with Ease | Bash & Zsh Navigation Script
 </h1>
+-->
 
-`up` is a Bash and Zsh script that takes the hassle out of navigating parent and ancestor directories. Effortlessly jump multiple levels by index or directory name with autocomplete and regex support. Inspect and dive into directories interactively with [`fzf`](https://junegunn.github.io/fzf/getting-started/)—and optionally track your path history for seamless recall.
-
-Kiss tedious `cd ..` chains goodbye!
+![`up` Penrose stairs](assets/up_penrose_stairs.svg)
 
 ## Bash Demo
 
