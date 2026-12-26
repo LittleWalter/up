@@ -7,7 +7,11 @@
 
 ![Penrose stairs showing `up` and `ph` commands](assets/up_penrose_stairs.svg)
 
-# `up`: Navigate the Directory Tree with Ease
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Devlog](https://img.shields.io/badge/Devlog-View-blue)](DEVLOG.md)
+<!-- [![Tests](https://github.com/LittleWalter/up/actions/workflows/test.yml/badge.svg)](https://github.com/LittleWalter/up/actions/workflows/test.yml) -->
+[![Bash lines of code](https://api.octocounts.com/badge/LittleWalter/up?lang=Bash)](https://octocounts.com/github/LittleWalter/up)
+[![Shell lines of code](https://api.octocounts.com/badge/LittleWalter/up?lang=Shell)](https://octocounts.com/github/LittleWalter/up)
 
 `up` is a Bash and Zsh script for jumping to parent and ancestor directories by number or name, with autocomplete and regex support. Browse them with `fzf`, and optionally track your path history.
 
