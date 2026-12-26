@@ -66,3 +66,91 @@ If you delete the current directory, or one of its parents, `up` moves you to th
 * The file’s values are evaluated by the shell, so only use config files you trust.
 
 See `man up` or `up --help` for every setting.
+
+## Theme Previews
+
+Each preview shows the five style colors on the theme's background. See [`themes/`](./themes/) to install one, including optional `fzf` colors.
+
+### Ayu Dark
+
+![Ayu Dark colors](./themes/previews/ayu_dark.svg)
+
+### Catppuccin Latte (light)
+
+![Catppuccin Latte (light) colors](./themes/previews/catppuccin_latte.svg)
+
+### Catppuccin Macchiato
+
+![Catppuccin Macchiato colors](./themes/previews/catppuccin_macchiato.svg)
+
+### Catppuccin Mocha
+
+![Catppuccin Mocha colors](./themes/previews/catppuccin_mocha.svg)
+
+### Dracula
+
+![Dracula colors](./themes/previews/dracula.svg)
+
+### Dracula Soft
+
+![Dracula Soft colors](./themes/previews/dracula_soft.svg)
+
+### Everforest Dark
+
+![Everforest Dark colors](./themes/previews/everforest_dark.svg)
+
+### GitHub Dark
+
+![GitHub Dark colors](./themes/previews/github_dark.svg)
+
+### Gruvbox Dark
+
+![Gruvbox Dark colors](./themes/previews/gruvbox_dark.svg)
+
+### Gruvbox Light
+
+![Gruvbox Light colors](./themes/previews/gruvbox_light.svg)
+
+### Kanagawa Wave
+
+![Kanagawa Wave colors](./themes/previews/kanagawa_wave.svg)
+
+### Monokai
+
+![Monokai colors](./themes/previews/monokai.svg)
+
+### Night Owl
+
+![Night Owl colors](./themes/previews/night_owl.svg)
+
+### Nord
+
+![Nord colors](./themes/previews/nord.svg)
+
+### One Dark
+
+![One Dark colors](./themes/previews/one_dark.svg)
+
+### Rose Pine
+
+![Rose Pine colors](./themes/previews/rose_pine.svg)
+
+### Rose Pine Dawn (light)
+
+![Rose Pine Dawn (light) colors](./themes/previews/rose_pine_dawn.svg)
+
+### Solarized Dark
+
+![Solarized Dark colors](./themes/previews/solarized_dark.svg)
+
+### Solarized Light
+
+![Solarized Light colors](./themes/previews/solarized_light.svg)
+
+### Tokyo Night
+
+![Tokyo Night colors](./themes/previews/tokyo_night.svg)
+
+### Tokyo Night Storm
+
+![Tokyo Night Storm colors](./themes/previews/tokyo_night_storm.svg)

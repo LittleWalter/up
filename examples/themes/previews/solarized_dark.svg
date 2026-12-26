@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="196" viewBox="0 0 560 196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+<rect width="560" height="196" rx="8" fill="#002B36"/>
+<g fill="#DDDDDD" font-weight="bold"><text x="16" y="26">Style</text><text x="150" y="26">Sample</text><text x="372" y="26">Hex</text></g>
+<path d="M16 38H544" stroke="#DDDDDD" stroke-opacity=".3"/>
+<text x="16" y="62" fill="#DDDDDD">DIR_CHANGE</text>
+<text x="150" y="62" fill="#B58900">~/projects/up</text>
+<rect x="372" y="50" width="14" height="14" rx="3" fill="#B58900"/><text x="394" y="62" fill="#DDDDDD">#B58900</text>
+<text x="16" y="91" fill="#DDDDDD">PWD</text>
+<text x="150" y="91" fill="#859900">/usr/local/share</text>
+<rect x="372" y="79" width="14" height="14" rx="3" fill="#859900"/><text x="394" y="91" fill="#DDDDDD">#859900</text>
+<text x="16" y="120" fill="#DDDDDD">OLDPWD</text>
+<text x="150" y="120" fill="#586E75">/var/log</text>
+<rect x="372" y="108" width="14" height="14" rx="3" fill="#586E75"/><text x="394" y="120" fill="#DDDDDD">#586E75</text>
+<text x="16" y="149" fill="#DDDDDD">REGEX</text>
+<text x="150" y="149" fill="#2AA198">shar.*</text>
+<rect x="372" y="137" width="14" height="14" rx="3" fill="#2AA198"/><text x="394" y="149" fill="#DDDDDD">#2AA198</text>
+<text x="16" y="178" fill="#DDDDDD">ERR</text>
+<rect x="146" y="163" width="192" height="21" fill="#DC322F"/><text x="150" y="178" fill="#002B36">up: no such directory</text>
+<rect x="372" y="166" width="14" height="14" rx="3" fill="#DC322F"/><text x="394" y="178" fill="#DDDDDD">#DC322F bg</text>
+</svg>
