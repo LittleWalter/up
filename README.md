@@ -406,8 +406,8 @@ $ pwd
 >
 > ```sh
 > alias u='up -i'        # Jump to the nearest regex match, ignoring case
-> alias m='up -m'        # Open most frequently visited paths in `fzf`
-> alias qtr='up -R 3m'   # List paths accessed in the last 3 months
+> alias m='up -m'        # Pick paths sorted by frequency in `fzf`
+> alias qtr='up -R 3m'   # Pick paths accessed in the last 3 months in `fzf`
 > ```
 >
 > To keep things manageable, you can put your aliases in a separate file and `source` it from your shell config.
@@ -534,6 +534,9 @@ $ pwd
 
 ### Output Style Environment Variables
 
+![up example using the Catppuccin Mocha theme for style output](assets/up_catppuccin_mocha_theme_example.jpg "Style example: Catppuccin Mocha theme in WezTerm")
+___Example:___ _The dark pastel tones of Catppuccin Mocha_
+
 Define output styles to tailor how directory changes, errors, and other terminal messages appear. Setting environment variables allows you to enhance readability and match colors to your terminal theme.
 
 Set ANSI escape sequences in your shell configuration file (i.e., `.bashrc`, `.zshrc`, or `.zshenv`) to avoid editing `up.bash` manually.
@@ -552,9 +555,6 @@ Set ANSI escape sequences in your shell configuration file (i.e., `.bashrc`, `.z
 Default values represent standard ANSI colors, which work reliably across most terminal emulators.
 
 Some terminal emulators may be flexible displaying basic colors and automatically match your preconfigured terminal theme, depending on the capabilities of your terminal emulator (e.g., [WezTerm](https://wezterm.org/) for advanced color support).
-
-![up example using the Catppuccin Mocha theme for style output](assets/up_catppuccin_mocha_theme_example.jpg "Style example: Catppuccin Mocha theme in WezTerm")
-___Example:___ _The dark pastel tones of Catppuccin Mocha_
 
 > [!TIP]
 > Refer to [`./examples/themes/`](./examples/themes/) or [this GitHub Gist](https://gist.github.com/JBlond/2fea43a3049b38287e5e9cefc87b2124) for more styling ideas.

@@ -529,7 +529,9 @@ _up::filter_ancestors_with_fzf() {
 				local -r msg="fzf: jumped ${DIR_CHANGE_STYLE}$dir_string${RESET}"
 				_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "$msg"
 			fi
-			[[ "$HIST_ENABLED" == true ]] && _up::validate_and_log_history "$prejump_path"
+			if [[ "$HIST_ENABLED" == true ]]; then
+				_up::validate_and_log_history "$prejump_path"
+			fi
 		else
 			_up::print_msg "fzf: did not jump up tree"
 			return "$ERR_NO_CHANGE"

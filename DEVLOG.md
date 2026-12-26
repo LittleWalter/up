@@ -24,12 +24,16 @@ Coming back to update the user interface after being annoyed enough.
 
 ### __[2026-12-25]__
 
-Merry Xmas! My 🎁 to myself: finding out that my own `fzf` note told people to use `{0}`, which only hands the preview a literal `{0}`.
+Merry Xmas! My 🎁 to myself: finding out that my own `fzf` note told people to use `{0}`, which only hands the preview a literal `{0}`. And more 🐞🪲 found.
 
 * __New:__ Added a [Dracula Soft](./examples/themes/dracula_soft.conf) theme to go with Dracula, using the [dracula.nvim](https://github.com/Mofiqul/dracula.nvim) palette.
 * __Fixes:__
     - Config file arrays now load with an indented `)` or a trailing comment after `(` or `)`.
     - Cleaned up `up.1` formatting after checking it with `mandoc` and `groff`.
+    - `up -f` / `--fzf` returned exit status 1 after a successful jump when history logging and verbose mode were both off.
+* __Tests:__
+    - Added `tests/up_zsh_test.bats` with 28 Zsh tests covering jumps, regex flags, history, config arrays, and the `fzf` pickers (using a fake `fzf`). Bats only speaks Bash, so each test launches its own `zsh`. It caught the `up -f` bug noted below.
+    - Fixed negated (`! …`) checks that could never fail because they weren’t the last line of their test.
 * __Documentation:__
     - Corrected the `fzf` placeholder note and examples: use `{1}`, not `{0}` or `{}`.
     - Revised the “Configuration File Format” section of main `README.md`, covering array layout and precedence.
