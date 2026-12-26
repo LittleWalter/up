@@ -22,9 +22,22 @@ Maybe I’ll get around to learning POSIX-compliant scripting for portability la
 
 Coming back to update the user interface after being annoyed enough.
 
+### __[2026-12-26]__
+
+Mostly polish: making `up` look more professional-ish.
+
+* __Documentation:__
+    - Added a Penrose stairs banner with `up` and `ph` commands to the main `README.md`, then gave it more margin, prompt chevrons, and an `fzf`-inspired outlined title set in [Jost](https://github.com/indestructible-type/Jost).
+    - Replaced the old top heading with a short description under the banner, and added centered badges.
+    - Added an RGB column to the theme previews and source links to the themes [`README.md`](./examples/themes/README.md).
+    - Tightened up [`man/README.md`](./man/README.md).
+
+* __Tests:__
+    - Fixed a `COMP_WORD` → `COMP_WORDS` typo, so the tab completion tests now actually test typed prefixes.
+
 ### __[2026-12-25]__
 
-Merry Xmas! My 🎁 to myself: finding out that my own `fzf` note told people to use `{0}`, which only hands the preview a literal `{0}`. And more 🐞🪲 found.
+🎄 Merry Xmas! My 🎁 to myself: finding out that my own `fzf` note told people to use `{0}`, which only hands the preview a literal `{0}`. And more 🐞🪲 found.
 
 * __New:__ Added a [Dracula Soft](./examples/themes/dracula_soft.conf) theme to go with Dracula, using the [dracula.nvim](https://github.com/Mofiqul/dracula.nvim) palette.
 * __Fixes:__

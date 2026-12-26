@@ -91,9 +91,9 @@
 
 ## 🧭 Why use `up`?
 
-Sometimes you just want to get back up the tree. `up` moves you to an ancestor of your current directory, without counting `../`s. Pick a directory above you with an index, tab completion, or a simple regex.
+Sometimes you just want to get back up the tree. `up` moves you to an ancestor of your current directory, without counting `../`s. Pick a directory above you with an index, tab completion, a simple regex, or interactively with[`fzf`](https://github.com/junegunn/fzf).
 
-It also works well with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends. They’re great for hopping between projects, and `up` handles the climb once you’re there. With optional path history enabled, [`up_passthru`](#up_passthru-helper-function) can log the jumps you make with them, so you can return to an exact path later with [`fzf`](https://github.com/junegunn/fzf) or by its history index (listed by `up -l` or `ph -l`).
+It also works well with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends. They’re great for hopping between projects, and `up` handles the climb once you’re there. With optional path history enabled, [`up_passthru`](#up_passthru-helper-function) can log the jumps you make with them, so you can return to an exact path later with `fzf` or by its history index (listed by `up -l` or `ph -l`).
 
 It’s all shell script (Bash, with a few Zsh-specific lines), so there’s nothing to compile and it’s easy to bend to your liking.
 
