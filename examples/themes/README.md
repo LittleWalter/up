@@ -18,28 +18,30 @@ Themes need a terminal with 24-bit color. Light themes are meant for light termi
 
 ## Themes
 
+These are unofficial adaptations of each palette for `up`. The Source column links to the original project, except for Dracula Soft, which links to the port its colors came from.
+
 To compare all themes on one page, see [Theme Previews](../README.md#theme-previews).
 
-| Theme | File | Preview |
-| --- | --- | --- |
-| Ayu Dark | [`ayu_dark.conf`](ayu_dark.conf) | [View](previews/ayu_dark.svg) |
-| Catppuccin Latte (light) | [`catppuccin_latte.conf`](catppuccin_latte.conf) | [View](previews/catppuccin_latte.svg) |
-| Catppuccin Macchiato | [`catppuccin_macchiato.conf`](catppuccin_macchiato.conf) | [View](previews/catppuccin_macchiato.svg) |
-| Catppuccin Mocha | [`catppuccin_mocha.conf`](catppuccin_mocha.conf) | [View](previews/catppuccin_mocha.svg) |
-| Dracula | [`dracula.conf`](dracula.conf) | [View](previews/dracula.svg) |
-| Dracula Soft | [`dracula_soft.conf`](dracula_soft.conf) | [View](previews/dracula_soft.svg) |
-| Everforest Dark | [`everforest_dark.conf`](everforest_dark.conf) | [View](previews/everforest_dark.svg) |
-| GitHub Dark | [`github_dark.conf`](github_dark.conf) | [View](previews/github_dark.svg) |
-| Gruvbox Dark | [`gruvbox_dark.conf`](gruvbox_dark.conf) | [View](previews/gruvbox_dark.svg) |
-| Gruvbox Light | [`gruvbox_light.conf`](gruvbox_light.conf) | [View](previews/gruvbox_light.svg) |
-| Kanagawa Wave | [`kanagawa_wave.conf`](kanagawa_wave.conf) | [View](previews/kanagawa_wave.svg) |
-| Monokai | [`monokai.conf`](monokai.conf) | [View](previews/monokai.svg) |
-| Night Owl | [`night_owl.conf`](night_owl.conf) | [View](previews/night_owl.svg) |
-| Nord | [`nord.conf`](nord.conf) | [View](previews/nord.svg) |
-| One Dark | [`one_dark.conf`](one_dark.conf) | [View](previews/one_dark.svg) |
-| Rose Pine | [`rose_pine.conf`](rose_pine.conf) | [View](previews/rose_pine.svg) |
-| Rose Pine Dawn (light) | [`rose_pine_dawn.conf`](rose_pine_dawn.conf) | [View](previews/rose_pine_dawn.svg) |
-| Solarized Dark | [`solarized_dark.conf`](solarized_dark.conf) | [View](previews/solarized_dark.svg) |
-| Solarized Light | [`solarized_light.conf`](solarized_light.conf) | [View](previews/solarized_light.svg) |
-| Tokyo Night | [`tokyo_night.conf`](tokyo_night.conf) | [View](previews/tokyo_night.svg) |
-| Tokyo Night Storm | [`tokyo_night_storm.conf`](tokyo_night_storm.conf) | [View](previews/tokyo_night_storm.svg) |
+| Theme | File | Preview | Source |
+| --- | --- | --- | --- |
+| Ayu Dark | [`ayu_dark.conf`](ayu_dark.conf) | [View](previews/ayu_dark.svg) | [Ayu](https://github.com/ayu-theme/ayu-colors) |
+| Catppuccin Latte (light) | [`catppuccin_latte.conf`](catppuccin_latte.conf) | [View](previews/catppuccin_latte.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
+| Catppuccin Macchiato | [`catppuccin_macchiato.conf`](catppuccin_macchiato.conf) | [View](previews/catppuccin_macchiato.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
+| Catppuccin Mocha | [`catppuccin_mocha.conf`](catppuccin_mocha.conf) | [View](previews/catppuccin_mocha.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
+| Dracula | [`dracula.conf`](dracula.conf) | [View](previews/dracula.svg) | [Dracula](https://github.com/dracula/dracula-theme) |
+| Dracula Soft | [`dracula_soft.conf`](dracula_soft.conf) | [View](previews/dracula_soft.svg) | [dracula.nvim (port)](https://github.com/Mofiqul/dracula.nvim) |
+| Everforest Dark | [`everforest_dark.conf`](everforest_dark.conf) | [View](previews/everforest_dark.svg) | [Everforest](https://github.com/sainnhe/everforest) |
+| GitHub Dark | [`github_dark.conf`](github_dark.conf) | [View](previews/github_dark.svg) | [GitHub](https://github.com/primer/github-vscode-theme) |
+| Gruvbox Dark | [`gruvbox_dark.conf`](gruvbox_dark.conf) | [View](previews/gruvbox_dark.svg) | [Gruvbox](https://github.com/morhetz/gruvbox) |
+| Gruvbox Light | [`gruvbox_light.conf`](gruvbox_light.conf) | [View](previews/gruvbox_light.svg) | [Gruvbox](https://github.com/morhetz/gruvbox) |
+| Kanagawa Wave | [`kanagawa_wave.conf`](kanagawa_wave.conf) | [View](previews/kanagawa_wave.svg) | [Kanagawa](https://github.com/rebelot/kanagawa.nvim) |
+| Monokai | [`monokai.conf`](monokai.conf) | [View](previews/monokai.svg) | [Monokai](https://monokai.com/) |
+| Night Owl | [`night_owl.conf`](night_owl.conf) | [View](previews/night_owl.svg) | [Night Owl](https://github.com/sdras/night-owl-vscode-theme) |
+| Nord | [`nord.conf`](nord.conf) | [View](previews/nord.svg) | [Nord](https://github.com/nordtheme/nord) |
+| One Dark | [`one_dark.conf`](one_dark.conf) | [View](previews/one_dark.svg) | [One Dark](https://github.com/atom/one-dark-syntax) |
+| Rose Pine | [`rose_pine.conf`](rose_pine.conf) | [View](previews/rose_pine.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
+| Rose Pine Dawn (light) | [`rose_pine_dawn.conf`](rose_pine_dawn.conf) | [View](previews/rose_pine_dawn.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
+| Solarized Dark | [`solarized_dark.conf`](solarized_dark.conf) | [View](previews/solarized_dark.svg) | [Solarized](https://github.com/altercation/solarized) |
+| Solarized Light | [`solarized_light.conf`](solarized_light.conf) | [View](previews/solarized_light.svg) | [Solarized](https://github.com/altercation/solarized) |
+| Tokyo Night | [`tokyo_night.conf`](tokyo_night.conf) | [View](previews/tokyo_night.svg) | [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) |
+| Tokyo Night Storm | [`tokyo_night_storm.conf`](tokyo_night_storm.conf) | [View](previews/tokyo_night_storm.svg) | [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) |

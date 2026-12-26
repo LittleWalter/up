@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="196" viewBox="0 0 560 196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
-<rect width="560" height="196" rx="8" fill="#0D1117"/>
-<g fill="#DDDDDD" font-weight="bold"><text x="16" y="26">Style</text><text x="150" y="26">Sample</text><text x="372" y="26">Hex</text></g>
-<path d="M16 38H544" stroke="#DDDDDD" stroke-opacity=".3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="196" viewBox="0 0 620 196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+<rect width="620" height="196" rx="8" fill="#0D1117"/>
+<g fill="#DDDDDD" font-weight="bold"><text x="16" y="26">Style</text><text x="150" y="26">Sample</text><text x="372" y="26">Hex</text><text x="500" y="26">RGB</text></g>
+<path d="M16 38H604" stroke="#DDDDDD" stroke-opacity=".3"/>
 <text x="16" y="62" fill="#DDDDDD">DIR_CHANGE</text>
 <text x="150" y="62" fill="#D29922">~/projects/up</text>
-<rect x="372" y="50" width="14" height="14" rx="3" fill="#D29922"/><text x="394" y="62" fill="#DDDDDD">#D29922</text>
+<rect x="372" y="50" width="14" height="14" rx="3" fill="#D29922"/><text x="394" y="62" fill="#DDDDDD">#D29922</text><text x="500" y="62" fill="#DDDDDD">210, 153, 34</text>
 <text x="16" y="91" fill="#DDDDDD">PWD</text>
 <text x="150" y="91" fill="#7EE787">/usr/local/share</text>
-<rect x="372" y="79" width="14" height="14" rx="3" fill="#7EE787"/><text x="394" y="91" fill="#DDDDDD">#7EE787</text>
+<rect x="372" y="79" width="14" height="14" rx="3" fill="#7EE787"/><text x="394" y="91" fill="#DDDDDD">#7EE787</text><text x="500" y="91" fill="#DDDDDD">126, 231, 135</text>
 <text x="16" y="120" fill="#DDDDDD">OLDPWD</text>
 <text x="150" y="120" fill="#6E7681">/var/log</text>
-<rect x="372" y="108" width="14" height="14" rx="3" fill="#6E7681"/><text x="394" y="120" fill="#DDDDDD">#6E7681</text>
+<rect x="372" y="108" width="14" height="14" rx="3" fill="#6E7681"/><text x="394" y="120" fill="#DDDDDD">#6E7681</text><text x="500" y="120" fill="#DDDDDD">110, 118, 129</text>
 <text x="16" y="149" fill="#DDDDDD">REGEX</text>
 <text x="150" y="149" fill="#A5D6FF">shar.*</text>
-<rect x="372" y="137" width="14" height="14" rx="3" fill="#A5D6FF"/><text x="394" y="149" fill="#DDDDDD">#A5D6FF</text>
+<rect x="372" y="137" width="14" height="14" rx="3" fill="#A5D6FF"/><text x="394" y="149" fill="#DDDDDD">#A5D6FF</text><text x="500" y="149" fill="#DDDDDD">165, 214, 255</text>
 <text x="16" y="178" fill="#DDDDDD">ERR</text>
 <rect x="146" y="163" width="192" height="21" fill="#FF7B72"/><text x="150" y="178" fill="#0D1117">up: no such directory</text>
-<rect x="372" y="166" width="14" height="14" rx="3" fill="#FF7B72"/><text x="394" y="178" fill="#DDDDDD">#FF7B72 bg</text>
+<rect x="372" y="166" width="14" height="14" rx="3" fill="#FF7B72"/><text x="394" y="178" fill="#DDDDDD">#FF7B72 bg</text><text x="500" y="178" fill="#DDDDDD">255, 123, 114</text>
 </svg>

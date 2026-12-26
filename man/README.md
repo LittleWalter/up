@@ -1,65 +1,52 @@
 # `up` Man Page
 
-## Purpose
-
-The `up` man page serves as a comprehensive and accessible manual for using `up`. It provides detailed usage instructions and options, offering more in-depth information than a README or the `up --help` command.
+The optional `up` man page covers usage and options in more depth than the main README or `up --help`.
 
 ## Installation
 
-To install the optional `up` man page, you can either manually move the `up.1` file to your preferred location or use the provided installation script for convenience.
+Use the installation script, or copy `up.1` into place yourself.
 
 ### Using the Installation Script
 
-1. Navigate to the directory containing the man page and script:
+From the directory containing the man page and script, run:
 
 ```sh
-cd ~/.config/shell/up/man # Or the directory where you placed these files
+cd ~/.config/shell/up/man # Or wherever you placed these files
+bash install_man_pages.bash
 ```
 
-2. Ensure the installation script is executable:
+The script lets you install the man page system-wide or for your user account only.
+
+### Manual Installation
+
+For your user account only:
 
 ```sh
-chmod +x install_up_man_page.bash
+mkdir -p ~/.local/share/man/man1
+cp up.1 ~/.local/share/man/man1/
 ```
 
-3. Run the installation script:
+System-wide:
 
 ```sh
-./install_up_man_page.bash
+sudo mkdir -p /usr/local/share/man/man1
+sudo cp up.1 /usr/local/share/man/man1/
 ```
 
-The script gives you the option to install the man page either system-wide or for your user account only.
+On Linux, you can also update the search index used by `apropos` and `whatis`:
 
-### Verifying Installation
+```sh
+sudo mandb    # After a system-wide installation
+```
 
-To check if the man page is available, run:
+## Verifying Installation
+
 ```sh
 man up
 ```
 
-If the man page is not found, confirm your man page paths using:
+If the page isn't found, run `manpath` and check that the directory above `man1` is listed. If your user directory is missing, add this to your shell config:
 
 ```sh
-manpath
+export MANPATH="$HOME/.local/share/man:$MANPATH" # An empty entry, such as a trailing colon, keeps the system paths
 ```
-
-### Manual Installation
-
-If you prefer, you can manually move the up.1 man page to the appropriate location. For example:
-
-```sh
-mv up.1 /usr/local/share/man/man1/ # For a system-wide installation
-mv up.1 ~/.local/share/man/man1/  # For a user-specific installation
-```
-
-After moving the file, update your man database (if required):
-
-```sh
-mandb # for system-wide installation
-```
-
-## Notes
-
-* The `man` page provides advanced usage information for up and complements the `up --help` command.
-* Ensure your `MANPATH` is correctly configured to include the directory where the `up.1` file is installed.
-  - On Apple macOS, both system-wide and user-specific paths may already be defined within the `manpath` output.
