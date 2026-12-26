@@ -471,8 +471,8 @@ For example,
 # ┗━┛╹  ╺━╸┗━┛┗━╸ ╹  ╹ ╹╹ ╹┗━┛┗━┛╹┗━╸┗━┛╹ ╹╹
 # TIP: `man up` or `up --help` for info on environment variables
 #
-# NOTE: To display the tilde-abbreviated path w/ fzf use `{1}`; use `{0}` to display
-# full path. For example,
+# NOTE: In fzf preview and key-binding commands, use `{1}` (the full path).
+# The list still displays the `~` form. Don't use `{}`, which holds both forms.
 # --preview="eza --color=always --icons --tree {1}"
 # --bind="ctrl-d:execute(rmd -l {1})"
 .sp
@@ -488,12 +488,12 @@ _UP_FZF_PWDOPTS=(
         --height=50%
         --layout=reverse
         --prompt=" Path: "
-        --header="󰌑 cd   ^P   󱊷 /^C"
+        --header="󰌑 cd   ^P   󱊷 󰿟^C"
         --preview="eza --color=always --icons --tree {1}"
         --bind="ctrl-p:toggle-preview"
         --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"              # Vim j/k for PGDN/PGUP
         --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
-        --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
+        --bind="ctrl-i:change-preview(echo '\\`gstat\\`:'; gstat {1})"          # GNU Coreutils version
         --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
         --preview-window=70%,border-double,top
         --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
@@ -505,24 +505,24 @@ _UP_FZF_PWDOPTS=(
 .sp
 # History Settings
 _UP_ENABLE_HIST=true
-_UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
+_UP_HISTFILE=$XDG_CACHE_HOME/up_history.logn
 _UP_HISTSIZE=10000
 _UP_FZF_HISTOPTS=(
         --height=50%
         --layout=reverse
         --prompt="󰜊 Path: "
-        --header="󰌑 cd   ^P   󱊷 /^C  󰮉 ^D   Missing Paths Omitted"
+        --header="󰌑 cd   ^P   󱊷 󰿟^C  󰮉 ^D   Missing Paths Omitted"
         --preview="eza --color=always --icons --tree {1}"
         --preview-window=hidden # Comment out to toggle display Preview window on launch
         --bind="ctrl-p:toggle-preview"
         --bind="ctrl-j:preview-page-down,ctrl-k:preview-page-up"              # Vim j/k for PGDN/PGUP
         --bind="ctrl-l:change-preview(eza --color=always --icons -laah {1})"  # Use `eza` for long list
-        --bind="ctrl-i:change-preview(echo '\`stat\`:'; stat {1})"
+        --bind="ctrl-i:change-preview(echo '\\`gstat\\`:'; gstat {1})"          # GNU Coreutils version
         --bind="ctrl-t:change-preview(eza --color=always --icons --tree {1})" # Use `eza` instead of `tree`
           # Optional: delete with the bundled `rmd` script, then reload the fzf list
           # TIP: fzf 0.45.0+ can skip the reload on cancel, see examples/README.md
           # SEE: _up::fzf_tilde in up_utils.bash for implementation details
-        --bind='ctrl-d:execute(rmd -l {1})+reload(eval "$_UP_FZF_RELOAD")'
+        --bind='ctrl-d:execute(rmd -l {1})+transform([ -d {1} ] || echo "reload(eval \\"\\$_UP_FZF_RELOAD\\")")'
         --preview-window=70%,border-double,top
         --preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
         # Catppuccin Mocha theme
@@ -541,11 +541,11 @@ _UP_EXCLUDED_PATHS=(
 # Style Settings: Catppuccin Mocha theme
 # SEE: examples/themes/ in `up` project path
 _UP_NO_STYLES=false
-_UP_DIR_CHANGE_STYLE="\033[38;2;249;226;175m"
-_UP_ERR_STYLE="\033[48;2;243;160;168m\033[38;2;30;30;46m"
-_UP_PWD_STYLE="\033[38;2;166;227;161m"
-_UP_OLDPWD_STYLE="\033[38;2;88;91;112m"
-_UP_REGEX_STYLE="\033[38;2;116;199;236m"
+_UP_DIR_CHANGE_STYLE="\\033[38;2;249;226;175m"
+_UP_ERR_STYLE="\\033[48;2;243;160;168m\\033[38;2;30;30;46m"
+_UP_PWD_STYLE="\\033[38;2;166;227;161m"
+_UP_OLDPWD_STYLE="\\033[38;2;88;91;112m"
+_UP_REGEX_STYLE="\\033[38;2;116;199;236m"
 .fi
 .sp
 NOTE: A non-empty single value set in your shell configuration takes precedence over the value in the configuration file. Arrays work the other way: an array in the configuration file replaces one of the same name set in your shell. In the configuration file, put an array's opening NAME=( and closing ) on their own lines, with the elements between them. If a variable is set in neither place, its default applies (refer to specific variables for default values).
@@ -762,11 +762,23 @@ Use the \fB\-v\fR option with any navigation command to print additional path in
 .IP \(bu 2
 Simplify navigation by adding aliases to your shell configuration file. Examples:
 .IP
-\fBalias u="up -i"\fR             # Jump to the nearest regex match, ignore case
+\fBalias u="up -i"\fR            # Jump to the nearest regex match, ignore case
 .br
-\fBalias m="up -m"\fR             # Open most frequently visited paths in `fzf`
+\fBalias m="up -m"\fR            # Open most frequently visited paths in `fzf`
 .br
-\fBalias recent="up -R 1d"\fR     # List paths accessed in the last day
+\fBalias hour='up -R 1h'\fR      # List paths accessed within the last hour in `fzf`
+.br
+\fBalias today='up -R 1d'\fR     # List paths accessed within the last 24 hours in `fzf`
+.br
+\fBalias day=today\fR            # Synonym for `today`
+.br
+\fBalias week='up -R 7d'\fR      # List paths accessed within the last week in `fzf`
+.br
+\fBalias month='up -R 1m'\fR     # List paths accessed within the last month in `fzf`
+.br
+\fBalias year='up -R 12m'\fR     # List paths accessed within the last year in `fzf`
+.br
+\fBalias recent=month\fR         # Synonym for `month`
 .sp
 Check for conflicts using \fBcommand -v <alias>\fR.
 .sp

@@ -209,7 +209,7 @@ For a user install, `man` must be able to find `~/.local/share/man`. The script 
 
 For quick examples of `up` and `ph`, see the [`tldr` pages](./tldr/README.md), with notes for the Node.js `tldr`, `tlrc`, and `tealdeer` clients.
 
-> [!NOTE]
+> [!TIP]
 > **`HOME` Directory Organization**
 >
 > Following best practices, I recommend using the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/) to reduce `HOME` directory clutter.
@@ -400,17 +400,18 @@ $ pwd
 /Volumes
 ```
 
-##### Alias Tip
-
-Simplify your workflow by setting up aliases while preserving default behavior. Add to `.bashrc` or `.zshrc`:
-
-```sh
-alias u='up -i'         # Jump to the nearest regex match, ignore case
-alias m='up -m'         # Open most frequently visited paths in `fzf`
-alias recent='up -R 1d' # List paths accessed in the last day
-```
-
-Check for conflicts using `command -v <alias>`.
+> [!TIP]
+> **Aliases**
+>
+> Short aliases save typing and leave `up`'s default behavior unchanged. Check that a name is free with `command -v <name>`, then add it to `.bashrc` or `.zshrc`:
+>
+> ```sh
+> alias u='up -i'        # Jump to the nearest regex match, ignoring case
+> alias m='up -m'        # Open most frequently visited paths in `fzf`
+> alias qtr='up -R 3m'   # List paths accessed in the last 3 months
+> ```
+>
+> To keep things manageable, you can put your aliases in a separate file and `source` it from your shell config.
 
 ### Jump by [`fzf` (Fuzzy Finder)](https://github.com/junegunn/fzf)
 
