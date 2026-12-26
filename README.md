@@ -3,13 +3,13 @@
     <img src="assets/up_folder_icon.svg" alt="Icon representing directory navigation with up script" width="35px">
     Navigate <code>up</code> the Directory Tree with Ease | Bash & Zsh Navigation Script
 </h1>
+[![Tests](https://github.com/LittleWalter/up/actions/workflows/test.yml/badge.svg)](https://github.com/LittleWalter/up/actions/workflows/test.yml) -->
 -->
 
 ![Penrose stairs showing `up` and `ph` commands](assets/up_penrose_stairs.svg)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Devlog](https://img.shields.io/badge/Devlog-View-blue)](DEVLOG.md)
-<!-- [![Tests](https://github.com/LittleWalter/up/actions/workflows/test.yml/badge.svg)](https://github.com/LittleWalter/up/actions/workflows/test.yml) -->
 [![Bash lines of code](https://api.octocounts.com/badge/LittleWalter/up?lang=Bash)](https://octocounts.com/github/LittleWalter/up)
 [![Shell lines of code](https://api.octocounts.com/badge/LittleWalter/up?lang=Shell)](https://octocounts.com/github/LittleWalter/up)
 
