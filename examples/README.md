@@ -247,17 +247,17 @@ The light half, bundled with `bat`. Source: [One Half](https://github.com/sonph/
 
 ![OneHalf Light colors](./themes/previews/onehalf_light.svg)
 
-### Rose Pine
+### Rosé Pine
 
 Muted gold, rose, and pine on a dark plum background. Source: [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)
 
-![Rose Pine colors](./themes/previews/rose_pine.svg)
+![Rosé Pine colors](./themes/previews/rose_pine.svg)
 
-### Rose Pine Dawn (light)
+### Rosé Pine Dawn (light)
 
 The light Rosé Pine variant, on a warm off-white. Source: [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)
 
-![Rose Pine Dawn (light) colors](./themes/previews/rose_pine_dawn.svg)
+![Rosé Pine Dawn (light) colors](./themes/previews/rose_pine_dawn.svg)
 
 ### Snazzy
 

@@ -36,13 +36,13 @@ To compare all themes on one page, see [Theme Previews](../README.md#theme-previ
 | Dracula Soft | [`dracula_soft.conf`](dracula_soft.conf) | [![Dracula Soft colors](previews/swatches/dracula_soft.svg)](previews/dracula_soft.svg) | [dracula.nvim (port)](https://github.com/Mofiqul/dracula.nvim) |
 | Everforest Dark | [`everforest_dark.conf`](everforest_dark.conf) | [![Everforest Dark colors](previews/swatches/everforest_dark.svg)](previews/everforest_dark.svg) | [Everforest](https://github.com/sainnhe/everforest) |
 | GitHub Dark | [`github_dark.conf`](github_dark.conf) | [![GitHub Dark colors](previews/swatches/github_dark.svg)](previews/github_dark.svg) | [GitHub](https://github.com/primer/github-vscode-theme) |
-| GitHub Light | [`github_light.conf`](github_light.conf) | [![GitHub Light (light) colors](previews/swatches/github_light.svg)](previews/github_light.svg) | [GitHub](https://github.com/primer/github-vscode-theme) |
+| GitHub Light | [`github_light.conf`](github_light.conf) | [![GitHub Light colors](previews/swatches/github_light.svg)](previews/github_light.svg) | [GitHub](https://github.com/primer/github-vscode-theme) |
 | Gruvbox Dark | [`gruvbox_dark.conf`](gruvbox_dark.conf) | [![Gruvbox Dark colors](previews/swatches/gruvbox_dark.svg)](previews/gruvbox_dark.svg) | [Gruvbox](https://github.com/morhetz/gruvbox) |
 | Gruvbox Light | [`gruvbox_light.conf`](gruvbox_light.conf) | [![Gruvbox Light colors](previews/swatches/gruvbox_light.svg)](previews/gruvbox_light.svg) | [Gruvbox](https://github.com/morhetz/gruvbox) |
 | Kanagawa Wave | [`kanagawa_wave.conf`](kanagawa_wave.conf) | [![Kanagawa Wave colors](previews/swatches/kanagawa_wave.svg)](previews/kanagawa_wave.svg) | [Kanagawa](https://github.com/rebelot/kanagawa.nvim) |
 | Material | [`material.conf`](material.conf) | [![Material colors](previews/swatches/material.svg)](previews/material.svg) | [material.vim](https://github.com/kaicataldo/material.vim) |
 | Material Darker | [`material_darker.conf`](material_darker.conf) | [![Material Darker colors](previews/swatches/material_darker.svg)](previews/material_darker.svg) | [material.vim](https://github.com/kaicataldo/material.vim) |
-| Material Lighter | [`material_lighter.conf`](material_lighter.conf) | [![Material Lighter (light) colors](previews/swatches/material_lighter.svg)](previews/material_lighter.svg) | [material.vim](https://github.com/kaicataldo/material.vim) |
+| Material Lighter | [`material_lighter.conf`](material_lighter.conf) | [![Material Lighter colors](previews/swatches/material_lighter.svg)](previews/material_lighter.svg) | [material.vim](https://github.com/kaicataldo/material.vim) |
 | Material Ocean | [`material_ocean.conf`](material_ocean.conf) | [![Material Ocean colors](previews/swatches/material_ocean.svg)](previews/material_ocean.svg) | [material.vim](https://github.com/kaicataldo/material.vim) |
 | Material Palenight | [`material_palenight.conf`](material_palenight.conf) | [![Material Palenight colors](previews/swatches/material_palenight.svg)](previews/material_palenight.svg) | [material.vim](https://github.com/kaicataldo/material.vim) |
 | Monokai | [`monokai.conf`](monokai.conf) | [![Monokai colors](previews/swatches/monokai.svg)](previews/monokai.svg) | [Monokai](https://monokai.com/) |
@@ -50,11 +50,11 @@ To compare all themes on one page, see [Theme Previews](../README.md#theme-previ
 | Nord | [`nord.conf`](nord.conf) | [![Nord colors](previews/swatches/nord.svg)](previews/nord.svg) | [Nord](https://github.com/nordtheme/nord) |
 | Nordic | [`nordic.conf`](nordic.conf) | [![Nordic colors](previews/swatches/nordic.svg)](previews/nordic.svg) | [nordic.nvim](https://github.com/AlexvZyl/nordic.nvim) |
 | One Dark | [`one_dark.conf`](one_dark.conf) | [![One Dark colors](previews/swatches/one_dark.svg)](previews/one_dark.svg) | [One Dark](https://github.com/atom/one-dark-syntax) |
-| One Light | [`one_light.conf`](one_light.conf) | [![One Light (light) colors](previews/swatches/one_light.svg)](previews/one_light.svg) | [One Light](https://github.com/atom/one-light-syntax) |
+| One Light | [`one_light.conf`](one_light.conf) | [![One Light colors](previews/swatches/one_light.svg)](previews/one_light.svg) | [One Light](https://github.com/atom/one-light-syntax) |
 | OneHalf Dark | [`onehalf_dark.conf`](onehalf_dark.conf) | [![OneHalf Dark colors](previews/swatches/onehalf_dark.svg)](previews/onehalf_dark.svg) | [One Half](https://github.com/sonph/onehalf) |
-| OneHalf Light | [`onehalf_light.conf`](onehalf_light.conf) | [![OneHalf Light (light) colors](previews/swatches/onehalf_light.svg)](previews/onehalf_light.svg) | [One Half](https://github.com/sonph/onehalf) |
-| Rose Pine | [`rose_pine.conf`](rose_pine.conf) | [![Rose Pine colors](previews/swatches/rose_pine.svg)](previews/rose_pine.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
-| Rose Pine Dawn (light) | [`rose_pine_dawn.conf`](rose_pine_dawn.conf) | [![Rose Pine Dawn (light) colors](previews/swatches/rose_pine_dawn.svg)](previews/rose_pine_dawn.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
+| OneHalf Light | [`onehalf_light.conf`](onehalf_light.conf) | [![OneHalf Light colors](previews/swatches/onehalf_light.svg)](previews/onehalf_light.svg) | [One Half](https://github.com/sonph/onehalf) |
+| Rose Piné | [`rose_pine.conf`](rose_pine.conf) | [![Rosé Pine colors](previews/swatches/rose_pine.svg)](previews/rose_pine.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
+| Rose Piné Dawn (light) | [`rose_pine_dawn.conf`](rose_pine_dawn.conf) | [![Rosé Pine Dawn (light) colors](previews/swatches/rose_pine_dawn.svg)](previews/rose_pine_dawn.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
 | Snazzy | [`snazzy.conf`](snazzy.conf) | [![Snazzy colors](previews/swatches/snazzy.svg)](previews/snazzy.svg) | [hyper-snazzy](https://github.com/sindresorhus/hyper-snazzy) |
 | Solarized Dark | [`solarized_dark.conf`](solarized_dark.conf) | [![Solarized Dark colors](previews/swatches/solarized_dark.svg)](previews/solarized_dark.svg) | [Solarized](https://github.com/altercation/solarized) |
 | Solarized Light | [`solarized_light.conf`](solarized_light.conf) | [![Solarized Light colors](previews/swatches/solarized_light.svg)](previews/solarized_light.svg) | [Solarized](https://github.com/altercation/solarized) |
