@@ -225,27 +225,15 @@ A darker, warmer spin on Nord. Source: [nordic.nvim](https://github.com/AlexvZyl
 
 ### One Dark
 
-The well-known, balanced slate-gray palette from the [Atom text editor](https://en.wikipedia.org/wiki/Atom_(text_editor)) (now discontinued). Source: [One Dark](https://github.com/atom/one-dark-syntax)
+The well-known, balanced slate-gray palette from the [Atom text editor](https://en.wikipedia.org/wiki/Atom_(text_editor)) (now discontinued). Source: [One Dark](https://github.com/atom/one-dark-syntax). Also matches the colors of `bat`’s OneHalfDark.
 
 ![One Dark colors](./themes/previews/one_dark.svg)
 
 ### One Light
 
-The light companion to One Dark, on a soft off-white. Source: [One Light](https://github.com/atom/one-light-syntax)
+The light companion to One Dark, on a soft off-white. Source: [One Light](https://github.com/atom/one-light-syntax). Close to `bat`’s OneHalfLight.
 
 ![One Light (light) colors](./themes/previews/one_light.svg)
-
-### OneHalf Dark
-
-A clean take on the One palette, bundled with `bat`. Source: [One Half](https://github.com/sonph/onehalf)
-
-![OneHalf Dark colors](./themes/previews/onehalf_dark.svg)
-
-### OneHalf Light
-
-The light half, bundled with `bat`. Source: [One Half](https://github.com/sonph/onehalf)
-
-![OneHalf Light colors](./themes/previews/onehalf_light.svg)
 
 ### Rosé Pine
 
