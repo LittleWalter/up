@@ -12,7 +12,8 @@
 CORE_PAGES=("up.1")
 OPTIONAL_PAGES=("rmd.1") # Only installed with -r/--with-rmd (or when you answer yes)
 MANPAGES=("${CORE_PAGES[@]}" "${OPTIONAL_PAGES[@]}") # Everything uninstall looks for
-SYSTEM_MAN_DIR="/usr/share/man/man1/"
+SYSTEM_MAN_DIR="/usr/local/share/man/man1/"
+LEGACY_MAN_DIR="/usr/share/man/man1/" # Old system location, still cleaned up on uninstall
 USER_MAN_ROOT="$HOME/.local/share/man"
 USER_MAN_DIR="$USER_MAN_ROOT/man1/"
 
@@ -120,6 +121,8 @@ fi
 
 # Rebuild the man database (directly if root, otherwise via sudo)
 run_mandb() {
+	command -v mandb &>/dev/null || return 0 # macOS has no `mandb`, and `man` works without it
+
 	if [[ $EUID -eq 0 ]]; then
 		mandb
 	else
@@ -192,7 +195,7 @@ uninstall_manpages() {
 		target="$target_dir$page"
 		[[ -f "$target" ]] || continue
 
-		if [[ "$target_dir" == "$SYSTEM_MAN_DIR" && $EUID -ne 0 ]]; then
+		if [[ "$target_dir" != "$USER_MAN_DIR" && $EUID -ne 0 ]]; then
 			error "Removing $target requires \`sudo\`. Please run this script with \`sudo\`."
 			return 2
 		fi
@@ -205,7 +208,7 @@ uninstall_manpages() {
 	((removed)) || return 1
 
 	# Rebuild man database if removing system-wide
-	if [[ "$target_dir" == "$SYSTEM_MAN_DIR" ]]; then
+	if [[ "$target_dir" != "$USER_MAN_DIR" ]]; then
 		info "Updating man database..."
 		run_mandb || { error "Failed to update man database"; return 2; }
 	fi
@@ -219,8 +222,8 @@ run_uninstall() {
 
 	case "$SCOPE" in
 		user) dirs=("$USER_MAN_DIR") ;;
-		system) dirs=("$SYSTEM_MAN_DIR") ;;
-		*) dirs=("$USER_MAN_DIR" "$SYSTEM_MAN_DIR") ;;
+		system) dirs=("$SYSTEM_MAN_DIR" "$LEGACY_MAN_DIR") ;;
+		*) dirs=("$USER_MAN_DIR" "$SYSTEM_MAN_DIR" "$LEGACY_MAN_DIR") ;;
 	esac
 
 	for dir in "${dirs[@]}"; do

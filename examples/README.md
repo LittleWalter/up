@@ -87,7 +87,7 @@ Bright, saturated blue, green, and gold on slate gray. Source: [bluloco.nvim](ht
 
 ### Catppuccin Frappé
 
-Soft, muted pastels, the lightest of Catppuccin's three dark flavors. Source: [Catppuccin](https://github.com/catppuccin/catppuccin)
+Soft, muted pastels, the lightest of Catppuccin’s three dark flavors. Source: [Catppuccin](https://github.com/catppuccin/catppuccin)
 
 ![Catppuccin Frappé colors](./themes/previews/catppuccin_frappe.svg)
 
@@ -108,6 +108,18 @@ Soft pastels on a deep blue-gray, a bit lighter than Mocha. Source: [Catppuccin]
 Soft pastels on the darkest Catppuccin background. The sample config uses this one. Source: [Catppuccin](https://github.com/catppuccin/catppuccin)
 
 ![Catppuccin Mocha colors](./themes/previews/catppuccin_mocha.svg)
+
+### Coldark Cold (light)
+
+The pale blue-grey light half of Coldark. Source: [coldark-bat](https://github.com/ArmandPhilippot/coldark-bat)
+
+![Coldark Cold colors](./themes/previews/coldark_cold.svg)
+
+### Coldark Dark
+
+Cool, readable colors on deep navy. Source: [coldark-bat](https://github.com/ArmandPhilippot/coldark-bat)
+
+![Coldark Dark colors](./themes/previews/coldark_dark.svg)
 
 ### Dracula
 
@@ -157,6 +169,36 @@ Muted colors inspired by [Katsushika Hokusai’s *The Great Wave off Kanagawa*](
 
 ![Kanagawa Wave colors](./themes/previews/kanagawa_wave.svg)
 
+### Material
+
+The default blue-grey Material look. Source: [material.vim](https://github.com/kaicataldo/material.vim)
+
+![Material colors](./themes/previews/material.svg)
+
+### Material Darker
+
+Material accents on a neutral charcoal. Source: [material.vim](https://github.com/kaicataldo/material.vim)
+
+![Material Darker colors](./themes/previews/material_darker.svg)
+
+### Material Lighter
+
+Material for light terminals. Source: [material.vim](https://github.com/kaicataldo/material.vim)
+
+![Material Lighter colors](./themes/previews/material_lighter.svg)
+
+### Material Ocean
+
+The deepest blue-black of the Material set. Source: [material.vim](https://github.com/kaicataldo/material.vim)
+
+![Material Ocean colors](./themes/previews/material_ocean.svg)
+
+### Material Palenight
+
+Material with a purple-tinted background. Source: [material.vim](https://github.com/kaicataldo/material.vim)
+
+![Material Palenight colors](./themes/previews/material_palenight.svg)
+
 ### Monokai
 
 The classic editor look: punchy pink, green, and yellow on dark olive-gray. Source: [Monokai](https://monokai.com/)
@@ -193,6 +235,18 @@ The light companion to One Dark, on a soft off-white. Source: [One Light](https:
 
 ![One Light (light) colors](./themes/previews/one_light.svg)
 
+### OneHalf Dark
+
+A clean take on the One palette, bundled with `bat`. Source: [One Half](https://github.com/sonph/onehalf)
+
+![OneHalf Dark colors](./themes/previews/onehalf_dark.svg)
+
+### OneHalf Light
+
+The light half, bundled with `bat`. Source: [One Half](https://github.com/sonph/onehalf)
+
+![OneHalf Light colors](./themes/previews/onehalf_light.svg)
+
 ### Rose Pine
 
 Muted gold, rose, and pine on a dark plum background. Source: [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)
@@ -204,6 +258,12 @@ Muted gold, rose, and pine on a dark plum background. Source: [Rosé Pine](https
 The light Rosé Pine variant, on a warm off-white. Source: [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)
 
 ![Rose Pine Dawn (light) colors](./themes/previews/rose_pine_dawn.svg)
+
+### Snazzy
+
+Bright and cheerful, known to `bat` users as Sublime Snazzy. Source: [hyper-snazzy](https://github.com/sindresorhus/hyper-snazzy)
+
+![Snazzy colors](./themes/previews/snazzy.svg)
 
 ### Solarized Dark
 
@@ -217,6 +277,12 @@ The same Solarized accents on a warm cream background. Source: [Solarized](https
 
 ![Solarized Light colors](./themes/previews/solarized_light.svg)
 
+### Synthwave '84
+
+Neon pinks, yellows, and cyan, straight from the 80s. Source: [Synthwave '84](https://github.com/robb0wen/synthwave-vscode)
+
+![Synthwave '84 colors](./themes/previews/synthwave_84.svg)
+
 ### Tokyo Night
 
 Cool blues and soft accents on deep indigo, inspired by city lights. Source: [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme)
@@ -228,3 +294,15 @@ Cool blues and soft accents on deep indigo, inspired by city lights. Source: [To
 Tokyo Night on a lighter, stormier blue-gray. Source: [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme)
 
 ![Tokyo Night Storm colors](./themes/previews/tokyo_night_storm.svg)
+
+### Visual Studio Dark+
+
+The familiar VS Code default dark colors. Source: [VS Code](https://github.com/microsoft/vscode)
+
+![Visual Studio Dark+ colors](./themes/previews/vscode_dark_plus.svg)
+
+### Zenburn
+
+Soft, low-contrast colors that are easy on the eyes. Source: [Zenburn](https://github.com/jnurmine/Zenburn)
+
+![Zenburn colors](./themes/previews/zenburn.svg)

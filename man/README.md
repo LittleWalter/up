@@ -29,7 +29,7 @@ The install script also accepts options, so it can run without prompts:
 | Option | Description |
 | --- | --- |
 | `--user` | Install for your account only (`~/.local/share/man`); skips the prompt |
-| `--system` | Install system-wide (`/usr/share/man`); requires `sudo`; skips the prompt |
+| `--system` | Install system-wide (`/usr/local/share/man`); requires `sudo`; skips the prompt |
 | `-r`, `--with-rmd` | Also install the optional `rmd` man page (without this flag, you are asked when running interactively) |
 | `-u`, `--uninstall` | Remove the installed man pages, including `rmd`’s (both locations, unless `--user` or `--system` is given) |
 | `-c`, `--no-color` | Disable colored output (the `NO_COLOR` environment variable is also respected) |

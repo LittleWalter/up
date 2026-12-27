@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="196" viewBox="0 0 620 196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+<rect width="620" height="196" rx="8" fill="#E3EAF2"/>
+<g fill="#333333" font-weight="bold"><text x="16" y="26">Style</text><text x="150" y="26">Sample</text><text x="372" y="26">Hex</text><text x="500" y="26">RGB</text></g>
+<path d="M16 38H604" stroke="#333333" stroke-opacity=".3"/>
+<text x="16" y="62" fill="#333333">DIR_CHANGE</text>
+<text x="150" y="62" fill="#755F00">~/projects/up</text>
+<rect x="372" y="50" width="14" height="14" rx="3" fill="#755F00"/><text x="394" y="62" fill="#333333">#755F00</text><text x="500" y="62" fill="#333333">117, 95, 0</text>
+<text x="16" y="91" fill="#333333">PWD</text>
+<text x="150" y="91" fill="#116B00">/usr/local/share</text>
+<rect x="372" y="79" width="14" height="14" rx="3" fill="#116B00"/><text x="394" y="91" fill="#333333">#116B00</text><text x="500" y="91" fill="#333333">17, 107, 0</text>
+<text x="16" y="120" fill="#333333">OLDPWD</text>
+<text x="150" y="120" fill="#3C526D">/var/log</text>
+<rect x="372" y="108" width="14" height="14" rx="3" fill="#3C526D"/><text x="394" y="120" fill="#333333">#3C526D</text><text x="500" y="120" fill="#333333">60, 82, 109</text>
+<text x="16" y="149" fill="#333333">REGEX</text>
+<text x="150" y="149" fill="#006D6D">shar.*</text>
+<rect x="372" y="137" width="14" height="14" rx="3" fill="#006D6D"/><text x="394" y="149" fill="#333333">#006D6D</text><text x="500" y="149" fill="#333333">0, 109, 109</text>
+<text x="16" y="178" fill="#333333">ERR</text>
+<rect x="146" y="163" width="192" height="21" fill="#C22F2E"/><text x="150" y="178" fill="#E3EAF2">up: no such directory</text>
+<rect x="372" y="166" width="14" height="14" rx="3" fill="#C22F2E"/><text x="394" y="178" fill="#333333">#C22F2E bg</text><text x="500" y="178" fill="#333333">194, 47, 46</text>
+</svg>
