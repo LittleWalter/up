@@ -71,7 +71,7 @@ See `man up` or `up --help` for every setting.
 
 ## Theme Previews
 
-Each preview shows the five style colors on the theme's background. See [`themes/`](./themes/) to install one, including optional `fzf` colors.
+Each preview shows the five style colors on the theme’s background. See [`themes/`](./themes/) to install one, including optional `fzf` colors.
 
 ### Ayu Dark
 
@@ -84,6 +84,12 @@ Warm orange and lime accents on a near-black background. Source: [Ayu](https://g
 Bright, saturated blue, green, and gold on slate gray. Source: [bluloco.nvim](https://github.com/uloco/bluloco.nvim)
 
 ![Bluloco Dark colors](./themes/previews/bluloco_dark.svg)
+
+### Catppuccin Frappé (light)
+
+Soft, muted pastels, the lightest of Catppuccin's three dark flavors. Source: [Catppuccin](https://github.com/catppuccin/catppuccin)
+
+![Catppuccin Frappé colors](./themes/previews/catppuccin_frappe.svg)
 
 ### Catppuccin Latte (light)
 
@@ -123,9 +129,15 @@ Earthy, forest-inspired greens and tans that are easy on the eyes. Source: [Ever
 
 ### GitHub Dark
 
-Crisp accents on near-black, like GitHub's dark mode. Source: [GitHub](https://github.com/primer/github-vscode-theme)
+Crisp accents on near-black, like GitHub’s dark mode. Source: [GitHub](https://github.com/primer/github-vscode-theme)
 
 ![GitHub Dark colors](./themes/previews/github_dark.svg)
+
+### GitHub Light
+
+Crisp, high-contrast accents on pure white, like GitHub’s light mode. Source: [GitHub](https://github.com/primer/github-vscode-theme)
+
+![GitHub Light (light) colors](./themes/previews/github_light.svg)
 
 ### Gruvbox Dark
 
@@ -135,13 +147,13 @@ Retro, warm yellows and olive greens on charcoal. Source: [Gruvbox](https://gith
 
 ### Gruvbox Light
 
-Gruvbox's deeper earth tones on a cream background. Source: [Gruvbox](https://github.com/morhetz/gruvbox)
+Gruvbox’s deeper earth tones on a cream background. Source: [Gruvbox](https://github.com/morhetz/gruvbox)
 
 ![Gruvbox Light colors](./themes/previews/gruvbox_light.svg)
 
 ### Kanagawa Wave
 
-Muted colors inspired by Hokusai's *The Great Wave off Kanagawa*. Source: [Kanagawa](https://github.com/rebelot/kanagawa.nvim)
+Muted colors inspired by [Katsushika Hokusai’s *The Great Wave off Kanagawa*](https://en.wikipedia.org/wiki/The_Great_Wave_off_Kanagawa) (c. 1831). Source: [Kanagawa](https://github.com/rebelot/kanagawa.nvim)
 
 ![Kanagawa Wave colors](./themes/previews/kanagawa_wave.svg)
 
@@ -171,9 +183,15 @@ A darker, warmer spin on Nord. Source: [nordic.nvim](https://github.com/AlexvZyl
 
 ### One Dark
 
-Atom's well-known balanced palette on slate gray. Source: [One Dark](https://github.com/atom/one-dark-syntax)
+The well-known, balanced slate-gray palette from the [Atom text editor](https://en.wikipedia.org/wiki/Atom_(text_editor)) (now discontinued). Source: [One Dark](https://github.com/atom/one-dark-syntax)
 
 ![One Dark colors](./themes/previews/one_dark.svg)
+
+### One Light
+
+The light companion to One Dark, on a soft off-white. Source: [One Light](https://github.com/atom/one-light-syntax)
+
+![One Light (light) colors](./themes/previews/one_light.svg)
 
 ### Rose Pine
 

@@ -109,8 +109,6 @@ Sleep 1s
 Enter
 Sleep 2s
 Down
-Sleep 1s
-Down
 Sleep 2s
 Ctrl+j
 Sleep 2s

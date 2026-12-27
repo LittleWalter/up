@@ -1,5 +1,3 @@
-[← Back to `up` Configuration Examples](../README.md)
-
 # `up` Color Themes
 
 Each `.conf` file sets the five `_UP_*_STYLE` variables for one theme.
@@ -28,6 +26,7 @@ To compare all themes on one page, see [Theme Previews](../README.md#theme-previ
 | --- | --- | --- | --- |
 | Ayu Dark | [`ayu_dark.conf`](ayu_dark.conf) | [View](previews/ayu_dark.svg) | [Ayu](https://github.com/ayu-theme/ayu-colors) |
 | Bluloco Dark | [`bluloco_dark.conf`](bluloco_dark.conf) | [View](previews/bluloco_dark.svg) | [bluloco.nvim](https://github.com/uloco/bluloco.nvim) |
+| Catppuccin Frappe | [`catppuccin_frappe.conf`](catppuccin_frappe.conf) | [View](previews/catppuccin_frappe.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
 | Catppuccin Latte (light) | [`catppuccin_latte.conf`](catppuccin_latte.conf) | [View](previews/catppuccin_latte.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
 | Catppuccin Macchiato | [`catppuccin_macchiato.conf`](catppuccin_macchiato.conf) | [View](previews/catppuccin_macchiato.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
 | Catppuccin Mocha | [`catppuccin_mocha.conf`](catppuccin_mocha.conf) | [View](previews/catppuccin_mocha.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
@@ -35,6 +34,7 @@ To compare all themes on one page, see [Theme Previews](../README.md#theme-previ
 | Dracula Soft | [`dracula_soft.conf`](dracula_soft.conf) | [View](previews/dracula_soft.svg) | [dracula.nvim (port)](https://github.com/Mofiqul/dracula.nvim) |
 | Everforest Dark | [`everforest_dark.conf`](everforest_dark.conf) | [View](previews/everforest_dark.svg) | [Everforest](https://github.com/sainnhe/everforest) |
 | GitHub Dark | [`github_dark.conf`](github_dark.conf) | [View](previews/github_dark.svg) | [GitHub](https://github.com/primer/github-vscode-theme) |
+| GitHub Light (light) | [`github_light.conf`](github_light.conf) | [View](previews/github_light.svg) | [GitHub](https://github.com/primer/github-vscode-theme) |
 | Gruvbox Dark | [`gruvbox_dark.conf`](gruvbox_dark.conf) | [View](previews/gruvbox_dark.svg) | [Gruvbox](https://github.com/morhetz/gruvbox) |
 | Gruvbox Light | [`gruvbox_light.conf`](gruvbox_light.conf) | [View](previews/gruvbox_light.svg) | [Gruvbox](https://github.com/morhetz/gruvbox) |
 | Kanagawa Wave | [`kanagawa_wave.conf`](kanagawa_wave.conf) | [View](previews/kanagawa_wave.svg) | [Kanagawa](https://github.com/rebelot/kanagawa.nvim) |
@@ -43,6 +43,7 @@ To compare all themes on one page, see [Theme Previews](../README.md#theme-previ
 | Nord | [`nord.conf`](nord.conf) | [View](previews/nord.svg) | [Nord](https://github.com/nordtheme/nord) |
 | Nordic | [`nordic.conf`](nordic.conf) | [View](previews/nordic.svg) | [nordic.nvim](https://github.com/AlexvZyl/nordic.nvim) |
 | One Dark | [`one_dark.conf`](one_dark.conf) | [View](previews/one_dark.svg) | [One Dark](https://github.com/atom/one-dark-syntax) |
+| One Light (light) | [`one_light.conf`](one_light.conf) | [View](previews/one_light.svg) | [One Light](https://github.com/atom/one-light-syntax) |
 | Rose Pine | [`rose_pine.conf`](rose_pine.conf) | [View](previews/rose_pine.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
 | Rose Pine Dawn (light) | [`rose_pine_dawn.conf`](rose_pine_dawn.conf) | [View](previews/rose_pine_dawn.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
 | Solarized Dark | [`solarized_dark.conf`](solarized_dark.conf) | [View](previews/solarized_dark.svg) | [Solarized](https://github.com/altercation/solarized) |
