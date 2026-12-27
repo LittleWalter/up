@@ -1,6 +1,11 @@
+[← Back to the main README](../README.md)
+
 # `tldr` Pages
 
 Short, example-based companions to `man up`, in the style of [tldr pages](https://tldr.sh) ([GitHub](https://github.com/tldr-pages/tldr)): [`up`](./up.page.md) and [`ph`](./ph.page.md).
+
+> [!NOTE]
+> These pages cover common examples only. For every option, see the [`up` man page](../man/).
 
 ## View the Pages
 

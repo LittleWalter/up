@@ -1,6 +1,11 @@
+[← Back to the main README](../README.md)
+
 # `up` Man Page
 
 The optional `up` man page covers usage and options in more depth than the main README or `up --help`.
+
+> [!NOTE]
+> The `up` man page is meant to be exhaustive. For the short version, see the [`tldr` pages](../tldr/).
 
 ## Installation
 

@@ -123,7 +123,7 @@ More examples, aliases, and `fzf` options: **[Usage guide](docs/usage.md)**
 Turn it on in your shell config:
 
 ```sh
-export _UP_ENABLE_HIST=true  # Use `alias <command_name>=up_passthru <command_name>` to capture
+export _UP_ENABLE_HIST=true  # Use `alias <command_name>=up_passthru <command_name>` to capture `cd`, `zoxide`, etc.
 ```
 
 ```sh

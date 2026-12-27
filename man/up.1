@@ -721,11 +721,36 @@ For detailed usage information, run \fBph --help\fR.
 .B up_passthru
 A background helper function that captures directory changes triggered by commands like `cd`, `zoxide`, `jump`, etc.
 .IP
+Only wrap commands that change the current shell's directory, meaning builtins and shell functions. A standalone program runs in a child process and cannot move your shell. Key bindings that call \fBcd\fR directly, such as \fBfzf\fR's \fBAlt-C\fR, may bypass these aliases.
+.IP
 To use this function, alias the desired commands:
 .IP
-alias cd='up_passthru cd' # cd support
-.br
-alias z='up_passthru z'   # zoxide support
+.nf
+# Shell builtins
+alias cd='up_passthru cd'
+alias pushd='up_passthru pushd'
+alias popd='up_passthru popd'
+
+# zoxide
+alias z='up_passthru z'
+alias zi='up_passthru zi'     # interactive picker
+
+# jump or autojump (both commonly use `j`)
+alias j='up_passthru j'
+
+# File managers, via their "cd on quit" shell functions
+alias y='up_passthru y'       # yazi
+alias br='up_passthru br'     # broot
+alias n='up_passthru n'       # nnn
+alias lf='up_passthru lfcd'   # lf
+
+# Your own functions (define them before the alias)
+mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
+alias mkcd='up_passthru mkcd'
+
+cdg() { cd "$(git rev-parse --show-toplevel)"; }   # jump to Git repo root
+alias cdg='up_passthru cdg'
+.fi
 .IP
 NOTE: To skip history logging with \fBcd\fR, use the command:
 .IP

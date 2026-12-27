@@ -1,3 +1,5 @@
+[← Back to `up` Configuration Examples](../README.md)
+
 # `up` Color Themes
 
 Each `.conf` file sets the five `_UP_*_STYLE` variables for one theme.

@@ -1,3 +1,5 @@
+[← Back to the main README](../README.md)
+
 # `up` Configuration Examples
 
 Sample configuration for `up`.
@@ -73,92 +75,138 @@ Each preview shows the five style colors on the theme's background. See [`themes
 
 ### Ayu Dark
 
+Warm orange and lime accents on a near-black background. Source: [Ayu](https://github.com/ayu-theme/ayu-colors)
+
 ![Ayu Dark colors](./themes/previews/ayu_dark.svg)
 
 ### Bluloco Dark
+
+Bright, saturated blue, green, and gold on slate gray. Source: [bluloco.nvim](https://github.com/uloco/bluloco.nvim)
 
 ![Bluloco Dark colors](./themes/previews/bluloco_dark.svg)
 
 ### Catppuccin Latte (light)
 
+The light Catppuccin flavor, with rich accents on an off-white background. Source: [Catppuccin](https://github.com/catppuccin/catppuccin)
+
 ![Catppuccin Latte (light) colors](./themes/previews/catppuccin_latte.svg)
 
 ### Catppuccin Macchiato
+
+Soft pastels on a deep blue-gray, a bit lighter than Mocha. Source: [Catppuccin](https://github.com/catppuccin/catppuccin)
 
 ![Catppuccin Macchiato colors](./themes/previews/catppuccin_macchiato.svg)
 
 ### Catppuccin Mocha
 
+Soft pastels on the darkest Catppuccin background. The sample config uses this one. Source: [Catppuccin](https://github.com/catppuccin/catppuccin)
+
 ![Catppuccin Mocha colors](./themes/previews/catppuccin_mocha.svg)
 
 ### Dracula
+
+Vivid yellow, green, and cyan on a dark purple-gray. Source: [Dracula](https://github.com/dracula/dracula-theme)
 
 ![Dracula colors](./themes/previews/dracula.svg)
 
 ### Dracula Soft
 
+A gentler, muted take on Dracula. Source: [dracula.nvim (port)](https://github.com/Mofiqul/dracula.nvim)
+
 ![Dracula Soft colors](./themes/previews/dracula_soft.svg)
 
 ### Everforest Dark
+
+Earthy, forest-inspired greens and tans that are easy on the eyes. Source: [Everforest](https://github.com/sainnhe/everforest)
 
 ![Everforest Dark colors](./themes/previews/everforest_dark.svg)
 
 ### GitHub Dark
 
+Crisp accents on near-black, like GitHub's dark mode. Source: [GitHub](https://github.com/primer/github-vscode-theme)
+
 ![GitHub Dark colors](./themes/previews/github_dark.svg)
 
 ### Gruvbox Dark
+
+Retro, warm yellows and olive greens on charcoal. Source: [Gruvbox](https://github.com/morhetz/gruvbox)
 
 ![Gruvbox Dark colors](./themes/previews/gruvbox_dark.svg)
 
 ### Gruvbox Light
 
+Gruvbox's deeper earth tones on a cream background. Source: [Gruvbox](https://github.com/morhetz/gruvbox)
+
 ![Gruvbox Light colors](./themes/previews/gruvbox_light.svg)
 
 ### Kanagawa Wave
+
+Muted colors inspired by Hokusai's *The Great Wave off Kanagawa*. Source: [Kanagawa](https://github.com/rebelot/kanagawa.nvim)
 
 ![Kanagawa Wave colors](./themes/previews/kanagawa_wave.svg)
 
 ### Monokai
 
+The classic editor look: punchy pink, green, and yellow on dark olive-gray. Source: [Monokai](https://monokai.com/)
+
 ![Monokai colors](./themes/previews/monokai.svg)
 
 ### Night Owl
+
+High-contrast greens and teal on deep navy, made with late nights in mind. Source: [Night Owl](https://github.com/sdras/night-owl-vscode-theme)
 
 ![Night Owl colors](./themes/previews/night_owl.svg)
 
 ### Nord
 
+Cool, understated arctic blues and soft accents. Source: [Nord](https://github.com/nordtheme/nord)
+
 ![Nord colors](./themes/previews/nord.svg)
 
 ### Nordic
+
+A darker, warmer spin on Nord. Source: [nordic.nvim](https://github.com/AlexvZyl/nordic.nvim)
 
 ![Nordic colors](./themes/previews/nordic.svg)
 
 ### One Dark
 
+Atom's well-known balanced palette on slate gray. Source: [One Dark](https://github.com/atom/one-dark-syntax)
+
 ![One Dark colors](./themes/previews/one_dark.svg)
 
 ### Rose Pine
+
+Muted gold, rose, and pine on a dark plum background. Source: [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)
 
 ![Rose Pine colors](./themes/previews/rose_pine.svg)
 
 ### Rose Pine Dawn (light)
 
+The light Rosé Pine variant, on a warm off-white. Source: [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)
+
 ![Rose Pine Dawn (light) colors](./themes/previews/rose_pine_dawn.svg)
 
 ### Solarized Dark
+
+A carefully balanced, lower-contrast palette on deep teal. Source: [Solarized](https://github.com/altercation/solarized)
 
 ![Solarized Dark colors](./themes/previews/solarized_dark.svg)
 
 ### Solarized Light
 
+The same Solarized accents on a warm cream background. Source: [Solarized](https://github.com/altercation/solarized)
+
 ![Solarized Light colors](./themes/previews/solarized_light.svg)
 
 ### Tokyo Night
 
+Cool blues and soft accents on deep indigo, inspired by city lights. Source: [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme)
+
 ![Tokyo Night colors](./themes/previews/tokyo_night.svg)
 
 ### Tokyo Night Storm
+
+Tokyo Night on a lighter, stormier blue-gray. Source: [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme)
 
 ![Tokyo Night Storm colors](./themes/previews/tokyo_night_storm.svg)

@@ -193,9 +193,33 @@ By default, `up` only tracks its own path history when `_UP_ENABLE_HIST=true` is
 To capture and track global path histories, use the `up_passthru` helper function by adding aliases to `.bashrc` and `.zshrc`.
 
 ```bash
-# up: Global history logging
-alias cd='up_passthru cd' # cd: Use `builtin cd -- <path>` to a skip logging
-alias z='up_passthru z'   # zoxide
+# Record directory changes made by other commands in up's history.
+# Put these AFTER sourcing up.bash and initializing the tools they wrap.
+
+# Shell builtins
+alias cd='up_passthru cd'
+alias pushd='up_passthru pushd'
+alias popd='up_passthru popd'
+
+# zoxide
+alias z='up_passthru z'
+alias zi='up_passthru zi'     # interactive picker
+
+# jump or autojump (both commonly use `j`)
+alias j='up_passthru j'
+
+# File managers, via their "cd on quit" shell functions
+alias y='up_passthru y'       # yazi
+alias br='up_passthru br'     # broot
+alias n='up_passthru n'       # nnn
+alias lf='up_passthru lfcd'   # lf
+
+# Your own functions (define them before the alias)
+mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
+alias mkcd='up_passthru mkcd'
+
+cdg() { cd "$(git rev-parse --show-toplevel)"; }   # jump to Git repo root
+alias cdg='up_passthru cdg'
 ```
 
 ### `ph` (Path History) Wrapper Function
