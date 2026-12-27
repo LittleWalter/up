@@ -26,7 +26,7 @@
 *Animated GIF generated programmatically with [`vhs`](https://github.com/charmbracelet/vhs).*
 
 <details>
-<summary><b>Zsh demo</b></summary>
+<summary><b>Zsh Demo</b></summary>
 
 ![Manually recorded animation of the up script in action](assets/up_example_use_animation.gif "See `up` in action with a handcrafted screengrab using Zsh!")
 
@@ -123,7 +123,7 @@ More examples, aliases, and `fzf` options: **[Usage guide](docs/usage.md)**
 Turn it on in your shell config:
 
 ```sh
-export _UP_ENABLE_HIST=true
+export _UP_ENABLE_HIST=true  # Use `alias <command_name>=up_passthru <command_name>` to capture
 ```
 
 ```sh
@@ -134,7 +134,7 @@ up -m           # Most frequently visited paths
 up -p           # Prune paths that no longer exist
 ```
 
-To log jumps made with other commands too, and for everything else: **[Path history guide](docs/history.md)**
+To log jumps made with other commands too, and history-related usage: **[Path History guide](docs/history.md)**
 
 ## 🎨 Configuration
 

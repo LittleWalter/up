@@ -1,5 +1,5 @@
 .\" Man page for up(1): change to ancestor directories and track path history.
-.TH up 1 "December 24, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
+.TH up 1 "December 25, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
 .SH NAME
 up \(em navigate ancestor directories and path histories with ease: a versatile companion to the built-in cd command
 .sp
@@ -766,6 +766,8 @@ Simplify navigation by adding aliases to your shell configuration file. Examples
 .br
 \fBalias m="up -m"\fR            # Open most frequently visited paths in `fzf`
 .br
+\fBalias ph-clean='up -vp'\fR    # Prune missing history paths and show what was removed
+.br
 \fBalias hour='up -R 1h'\fR      # Pick paths accessed within the last hour in `fzf`
 .br
 \fBalias today='up -R 1d'\fR     # Pick paths accessed within the last 24 hours in `fzf`
@@ -779,6 +781,8 @@ Simplify navigation by adding aliases to your shell configuration file. Examples
 \fBalias year='up -R 12m'\fR     # Pick paths accessed within the last year in `fzf`
 .br
 \fBalias recent=month\fR         # Synonym for `month`
+.br
+\fBalias tpwd='_up::tildify_path "$PWD"'\fR # Prefix PWD with `~` if in HOME
 .sp
 Check for conflicts using \fBcommand -v <alias>\fR.
 .sp

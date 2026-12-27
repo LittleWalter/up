@@ -25,6 +25,7 @@ To compare all themes on one page, see [Theme Previews](../README.md#theme-previ
 | Theme | File | Preview | Source |
 | --- | --- | --- | --- |
 | Ayu Dark | [`ayu_dark.conf`](ayu_dark.conf) | [View](previews/ayu_dark.svg) | [Ayu](https://github.com/ayu-theme/ayu-colors) |
+| Bluloco Dark | [`bluloco_dark.conf`](bluloco_dark.conf) | [View](previews/bluloco_dark.svg) | [bluloco.nvim](https://github.com/uloco/bluloco.nvim) |
 | Catppuccin Latte (light) | [`catppuccin_latte.conf`](catppuccin_latte.conf) | [View](previews/catppuccin_latte.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
 | Catppuccin Macchiato | [`catppuccin_macchiato.conf`](catppuccin_macchiato.conf) | [View](previews/catppuccin_macchiato.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
 | Catppuccin Mocha | [`catppuccin_mocha.conf`](catppuccin_mocha.conf) | [View](previews/catppuccin_mocha.svg) | [Catppuccin](https://github.com/catppuccin/catppuccin) |
@@ -38,6 +39,7 @@ To compare all themes on one page, see [Theme Previews](../README.md#theme-previ
 | Monokai | [`monokai.conf`](monokai.conf) | [View](previews/monokai.svg) | [Monokai](https://monokai.com/) |
 | Night Owl | [`night_owl.conf`](night_owl.conf) | [View](previews/night_owl.svg) | [Night Owl](https://github.com/sdras/night-owl-vscode-theme) |
 | Nord | [`nord.conf`](nord.conf) | [View](previews/nord.svg) | [Nord](https://github.com/nordtheme/nord) |
+| Nordic | [`nordic.conf`](nordic.conf) | [View](previews/nordic.svg) | [nordic.nvim](https://github.com/AlexvZyl/nordic.nvim) |
 | One Dark | [`one_dark.conf`](one_dark.conf) | [View](previews/one_dark.svg) | [One Dark](https://github.com/atom/one-dark-syntax) |
 | Rose Pine | [`rose_pine.conf`](rose_pine.conf) | [View](previews/rose_pine.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
 | Rose Pine Dawn (light) | [`rose_pine_dawn.conf`](rose_pine_dawn.conf) | [View](previews/rose_pine_dawn.svg) | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |

@@ -75,6 +75,10 @@ Each preview shows the five style colors on the theme's background. See [`themes
 
 ![Ayu Dark colors](./themes/previews/ayu_dark.svg)
 
+### Bluloco Dark
+
+![Bluloco Dark colors](./themes/previews/bluloco_dark.svg)
+
 ### Catppuccin Latte (light)
 
 ![Catppuccin Latte (light) colors](./themes/previews/catppuccin_latte.svg)
@@ -126,6 +130,10 @@ Each preview shows the five style colors on the theme's background. See [`themes
 ### Nord
 
 ![Nord colors](./themes/previews/nord.svg)
+
+### Nordic
+
+![Nordic colors](./themes/previews/nordic.svg)
 
 ### One Dark
 

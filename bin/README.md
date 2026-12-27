@@ -92,7 +92,7 @@ The man page lives in [`man/rmd.1`](../man/rmd.1). The installer in
 
 ```sh
 cd man
-./install-man-page.sh --user    # or --system
+./install_man_pages.sh --user    # or --system
 ```
 
 Then run `man rmd`.

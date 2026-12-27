@@ -104,7 +104,7 @@ Type "cd -"
 Enter
 Sleep 1s
 
-Type "up -fv  # pick an ancestor with fzf"
+Type "up -fv  # pick an ancestor w/ fzf"
 Sleep 1s
 Enter
 Sleep 2s
@@ -112,6 +112,20 @@ Down
 Sleep 1s
 Down
 Sleep 2s
+Ctrl+j
+Sleep 2s
+Ctrl+j
+Sleep 2s
+Ctrl+j
+Sleep 2s
+Ctrl+j
+Sleep 4s
+Ctrl+l
+Sleep 4s
+Ctrl+i
+Sleep 4s
+Ctrl+t
+Sleep 4s
 Enter
 Sleep 2s
 

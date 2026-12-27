@@ -24,14 +24,15 @@ Coming back to update the user interface after being annoyed enough.
 
 ### __[2026-12-26]__
 
-Mostly polish: making `up` look more professional-ish.
+🧹 Mostly polish: making `up` look more professional-ish.
 
+* __New:__ Added [Nordic](./examples/themes/nordic.conf) and [Bluloco Dark](./examples/themes/bluloco_dark.conf) themes, using the palettes from [nordic.nvim](https://github.com/AlexvZyl/nordic.nvim) and [bluloco.nvim](https://github.com/uloco/bluloco.nvim).
 * __Documentation:__
-    - Added a Penrose stairs banner with `up` and `ph` commands to the main `README.md`, then gave it more margin, prompt chevrons, and an `fzf`-inspired outlined title set in [Jost](https://github.com/indestructible-type/Jost).
+    - Added a [Penrose stairs](https://en.wikipedia.org/wiki/Penrose_stairs) banner with `up` and `ph` commands to the main `README.md`, then gave it more margin, prompt chevrons, and an `fzf`-inspired outlined title set in [Jost](https://github.com/indestructible-type/Jost).
     - Replaced the old top heading with a short description under the banner, and added centered badges.
     - Added an RGB column to the theme previews and source links to the themes [`README.md`](./examples/themes/README.md).
+    - Reorganized the main [`README.md`](README.md) into multiple Markdown files in [`./docs/`](./docs/) for readability.
     - Tightened up [`man/README.md`](./man/README.md).
-
 * __Tests:__
     - Fixed a `COMP_WORD` → `COMP_WORDS` typo, so the tab completion tests now actually test typed prefixes.
 
