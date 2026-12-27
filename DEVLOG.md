@@ -22,6 +22,18 @@ Maybe I’ll get around to learning POSIX-compliant scripting for portability la
 
 Coming back to update the user interface after being annoyed enough.
 
+
+### __[2026-12-27]__
+
+🌜 Late-night `<Tab>` mashing, plus a few more colors.
+
+* __New:__
+    - Added [Catppuccin Frappé](./examples/themes/catppuccin_frappe.conf), [GitHub Light](./examples/themes/github_light.conf), and [One Light](./examples/themes/one_light.conf) themes, bringing the total to 26. I noticed that the majority the color schemes were dark.
+    - Added flag completion for `up` and `ph`, with descriptions in Zsh.
+    - Added completion for `up_passthru` that hands off to the wrapped command's own completion.
+* __Documentation:__
+    - Added a short description and source link under each theme preview in [`examples/README.md`](./examples/README.md).
+
 ### __[2026-12-26]__
 
 🧹 Mostly polish: making `up` look more professional-ish.
@@ -33,6 +45,10 @@ Coming back to update the user interface after being annoyed enough.
     - Added an RGB column to the theme previews and source links to the themes [`README.md`](./examples/themes/README.md).
     - Reorganized the main [`README.md`](README.md) into multiple Markdown files in [`./docs/`](./docs/) for readability.
     - Tightened up [`man/README.md`](./man/README.md).
+    - Expanded the `up_passthru` alias examples in [`docs/history.md`](./docs/history.md) and `up.1`, and noted which commands are worth wrapping.
+    - Added "Back to the main README" links to the subdirectory READMEs.
+    - Cross-linked the man page and `tldr` pages: one is exhaustive, the other is the short version.
+    - Refreshed the help screenshots and demo GIF.
 * __Tests:__
     - Fixed a `COMP_WORD` → `COMP_WORDS` typo, so the tab completion tests now actually test typed prefixes.
 

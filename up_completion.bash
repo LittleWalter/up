@@ -81,6 +81,18 @@ __up::parse_basename_dirs() {
 
 # The completion function for `up`
 _up() {
+	# Flag completion (Bash; Zsh handles flags in `_up_zsh`)
+	if [[ "${COMP_WORDS[COMP_CWORD]}" == -* ]]; then
+		local f
+		for f in $(compgen -W "--clear --ends-with --exact --fzf --fzf-freq --fzf-hist
+			--fzf-recent --help --hist-status --ignore-case --jump-hist --list-freq
+			--list-hist --no-pager --prune-hist --regex --size --starts-with --verbose
+			--version -c -e -f -F -h -H -i -j -l -L -m -n -p -r -R -s -S -v -V -x" -- "${COMP_WORDS[COMP_CWORD]}"); do
+			COMPREPLY+=("$f ") # Trailing space, since `up` completes with `nospace`
+		done
+		((${#COMPREPLY[@]})) && return 0
+	fi
+
 	# Edge case: root directory
 	[[ "$PWD" == "/" ]] && { COMPREPLY=("/"); return 0; }
 
@@ -123,10 +135,112 @@ _up() {
 # Attach completion function to `up` w/o space
 complete -o nospace -F _up up
 
-# Hide sub-functions, i.e., anything that starts with `_up::` and `__up::`,
-# from autocomplete
-# NOTE: Only able to remove these from Zsh, couldn't figure out how to do this
-# in Bash 3.2.
+# Flag completions for `up`, `ph` and `up_passthru`: descriptions in Zsh, flags only in Bash
 if [[ -n "$ZSH_VERSION" ]]; then
+	# Hide sub-functions, i.e., anything that starts with `_up::` and `__up::`,
+	# from autocomplete since these functions aren't expected to be called directly
+	# NOTE: Only able to remove these from Zsh, couldn't figure out how to do this
+	# in Bash 3.2.
 	zstyle ':completion:*' ignored-patterns '_up::*|__up::*'
+
+	_up_zsh() {
+		if [[ "$PREFIX" == -* ]]; then
+			local -a flags
+			flags=(
+				{-e,--ends-with}':Jump to a directory ending with a string'
+				{-f,--fzf}':Pick an ancestor in fzf'
+				{-i,--ignore-case}':Case-insensitive regex match'
+				{-r,--regex}':Jump to a directory matching a regex'
+				{-s,--starts-with}':Jump to a directory starting with a string'
+				{-x,--exact}':Jump to an exact directory name'
+				{-c,--clear}':Clear history, all or by timeframe'
+				{-F,--fzf-hist}':Pick from all valid history in fzf'
+				{-H,--hist-status}':Show history logging status'
+				{-j,--jump-hist}':Jump to a path by history index'
+				{-l,--list-hist}':List history by recency'
+				{-L,--list-freq}':List history by frequency'
+				{-m,--fzf-freq}':Pick from most frequent paths in fzf'
+				{-p,--prune-hist}':Remove missing paths from history'
+				{-R,--fzf-recent}':Pick from recent paths in fzf'
+				{-S,--size}':Show history size'
+				{-h,--help}':Print help'
+				{-n,--no-pager}':Print without a pager'
+				{-v,--verbose}':Show more detail'
+				{-V,--version}':Print version'
+			)
+			_describe 'flag' flags
+		else
+			_bash_complete -o nospace -F _up
+		fi
+	}
+	compdef _up_zsh up
+
+	_ph_zsh() {
+		local -a flags
+		flags=(
+			{-c,--clear}':Clear history, all or by timeframe'
+			{-f,--fzf}':Pick from all valid history in fzf'
+			{-m,--fzf-freq}':Pick from most frequent paths in fzf'
+			{-h,--help}':Print help'
+			{-H,--hist-status}':Show history logging status'
+			{-j,--jump}':Jump to a path by history index'
+			{-l,--list}':List history by recency'
+			{-L,--list-freq}':List history by frequency'
+			{-n,--no-pager}':Print without a pager'
+			{-p,--prune}':Remove missing paths from history'
+			{-r,--recent}':Pick from recent paths in fzf'
+			{-s,--size}':Show history size'
+			{-v,--verbose}':Show more detail'
+			{-V,--version}':Print version'
+		)
+		_describe 'flag' flags
+	}
+	compdef _ph_zsh ph
+
+	_up_passthru_zsh() {
+		# Skip a leading no-pager flag
+		if (( CURRENT > 2 )) && [[ "${words[2]}" == "-n" || "${words[2]}" == "--no-pager" ]]; then
+			shift words
+			(( CURRENT-- ))
+		fi
+
+		if (( CURRENT > 2 )); then
+			shift words
+			(( CURRENT-- ))
+			_normal # Complete as if `up_passthru` weren't there
+		elif [[ "$PREFIX" == -* ]]; then
+			local -a flags
+			flags=(
+				{-h,--help}':Print help'
+				{-H,--hist-status}':Show history logging status'
+				{-n,--no-pager}':Print without a pager'
+				{-V,--version}':Print version'
+			)
+			_describe 'flag' flags
+		else
+			_command_names
+		fi
+	}
+	compdef _up_passthru_zsh up_passthru
+else
+	complete -W "--clear --fzf --fzf-freq --help --hist-status --jump --list
+		--list-freq --no-pager --prune --recent --size --verbose --version" ph
+
+	_up_passthru_bash() {
+		local cur="${COMP_WORDS[COMP_CWORD]}" start=1
+		[[ "${COMP_WORDS[1]}" == "-n" || "${COMP_WORDS[1]}" == "--no-pager" ]] && (( COMP_CWORD > 1 )) && start=2
+
+		if (( COMP_CWORD == start )); then
+			if [[ "$cur" == -* ]]; then
+				COMPREPLY=($(compgen -W "--help --hist-status --no-pager --version" -- "$cur"))
+			else
+				COMPREPLY=($(compgen -c -- "$cur"))
+			fi
+		elif declare -F _comp_command_offset >/dev/null; then
+			_comp_command_offset "$start" # bash-completion 2.12+
+		elif declare -F _command_offset >/dev/null; then
+			_command_offset "$start" # Older bash-completion
+		fi
+	}
+	complete -o bashdefault -o default -F _up_passthru_bash up_passthru
 fi

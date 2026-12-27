@@ -85,7 +85,7 @@ Bright, saturated blue, green, and gold on slate gray. Source: [bluloco.nvim](ht
 
 ![Bluloco Dark colors](./themes/previews/bluloco_dark.svg)
 
-### Catppuccin Frappé (light)
+### Catppuccin Frappé
 
 Soft, muted pastels, the lightest of Catppuccin's three dark flavors. Source: [Catppuccin](https://github.com/catppuccin/catppuccin)
 

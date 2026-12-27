@@ -1,5 +1,5 @@
 .\" Man page for up(1): change to ancestor directories and track path history.
-.TH up 1 "December 25, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
+.TH up 1 "December 27, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
 .SH NAME
 up \(em navigate ancestor directories and path histories with ease: a versatile companion to the built-in cd command
 .sp
@@ -415,22 +415,26 @@ source ~/.local/share/shell/up/up.bash
 .TP
 Reload your shell configuration by sourcing your shell configuration file, e.g., \fBsource ~/.bashrc\fR, or relaunch terminal.
 .SS TAB COMPLETION SETUP
-To enable tab completion for \fBup\fR, source the \fBup_completion.bash\fR script in your shell configuration file.
-.TP
-Add the following line to your \fB.bashrc\fR or \fB.zshrc\fR file:
-.sp
+To enable tab completion, source the \fBup_completion.bash\fR script after \fBup.bash\fR in your \fB.bashrc\fR or \fB.zshrc\fR file:
+.PP
+.RS
 .nf
 source ~/.local/share/shell/up/up_completion.bash
 .fi
-.TP
+.RE
+.PP
 For Zsh, add the following lines to your \fB.zshrc\fR before sourcing \fBup.bash\fR and \fBup_completion.bash\fR:
-.sp
+.PP
+.RS
 .nf
-autoload -U +X compinit && compinit # Enable Zsh completion
-autoload -U +X bashcompinit && bashcompinit # Enable Bash completion compatibility
+autoload \-U +X compinit && compinit # Enable Zsh completion
+autoload \-U +X bashcompinit && bashcompinit # Enable Bash completion compatibility
 .fi
-.TP
-Reload your shell configuration by sourcing your shell configuration file, e.g., `source ~/.bashrc`, or relaunch terminal.
+.RE
+.PP
+Then reload your shell configuration (e.g., \fBsource ~/.bashrc\fR) or relaunch your terminal.
+.PP
+The script completes ancestor directories for \fBup\fR and flags for \fBup\fR and \fBph\fR, with flag descriptions in Zsh. For \fBup_passthru\fR, it completes its own flags, then hands off to the wrapped command's completion (in Bash, this requires the \fBbash\-completion\fR package).
 .sp
 .SH ENVIRONMENT
 .TP

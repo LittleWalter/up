@@ -6,7 +6,7 @@
 [![Tests](https://github.com/LittleWalter/up/actions/workflows/test.yml/badge.svg)](https://github.com/LittleWalter/up/actions/workflows/test.yml)
 -->
 
-![Penrose stairs showing `up` and `ph` commands](assets/up_penrose_stairs.svg)
+![Penrose stairs showing up and ph commands](assets/up_penrose_stairs.svg "The Penrose stairs, a.k.a. the impossible staircase")
 
 <div align="center">
 
@@ -38,7 +38,7 @@
 
 ## ⭐ Key Features
 
-- **Jump by index or name:** `up 3`, or `up src`, with tab completion (Unicode and special characters included).
+- **Jump by index or name:** `up 3`, or `up src`, with tab completion for directories and flags (Unicode and special characters included).
 - **Regex matching:** starts with, ends with, or anywhere, with optional case-insensitivity.
 - **Interactive picking:** browse ancestors and history with [`fzf`](https://github.com/junegunn/fzf).
 - **Path history (optional):** including jumps made with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends.
