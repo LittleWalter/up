@@ -127,10 +127,10 @@ export _UP_ENABLE_HIST=true  # Use `alias <command_name>=up_passthru <command_na
 ```
 
 ```sh
-ph              # Pick from history with fzf
+ph              # Pick from all history with fzf
 ph 5            # Jump to the 5th most recent path
-up -R 2h        # Paths from the last two hours
-up -m           # Most frequently visited paths
+up -R 2h        # Pick paths from the last two hours
+up -m           # Pick the most frequently visited paths
 up -p           # Prune paths that no longer exist
 ```
 
@@ -141,6 +141,11 @@ To log jumps made with other commands too, and history-related usage: **[Path Hi
 Set `_UP_*` variables in your shell config or in `~/.config/up/up_settings.conf`. See the **[Configuration guide](docs/configuration.md)** for styles and paging, or borrow one of the [color themes](examples/themes/README.md).
 
 ## 🧹 Uninstalling
+
+`up` installs no background services: remove the lines you added to your config and delete the files.
+
+<details>
+<summary><b>Show Uninstall Steps</b></summary>
 
 1. Remove the `source` lines for `up.bash` and `up_completion.bash` from your `.bashrc`, `.bash_profile`, or `.zshrc`, along with any `up_passthru` aliases and `_UP_*` variables you added.
 2. Remove the man pages, if you installed them (do this before deleting the repository, since the script lives there). This removes the `rmd` man page too:
@@ -163,3 +168,5 @@ Set `_UP_*` variables in your shell config or in `~/.config/up/up_settings.conf`
     ```
 
 5. Optionally, delete files `up` created: the settings directory `~/.config/up/` and the history log (`~/.cache/up_history.log` by default, or wherever `_UP_HISTFILE` points).
+
+</details>

@@ -283,11 +283,11 @@ The well-known, balanced slate-gray palette from the [Atom text editor](https://
 
 ### One Light
 
-The light companion to One Dark, on a soft off-white.
+The light companion to One Dark, on a soft off-white. Close to `bat`’s OneHalfLight.
 
 ![One Light (light) colors](./themes/previews/one_light.svg)
 
-📄 [`one_light.conf`](./themes/one_light.conf), [`onehalf_light.conf`](./themes/onehalf_light.conf) · 🔗 Source: [One Light](https://github.com/atom/one-light-syntax). Close to `bat`’s OneHalfLight.
+📄 [`one_light.conf`](./themes/one_light.conf), [`onehalf_light.conf`](./themes/onehalf_light.conf) · 🔗 Source: [One Light](https://github.com/atom/one-light-syntax).
 
 ### Rosé Pine
 
