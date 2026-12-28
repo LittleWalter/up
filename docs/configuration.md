@@ -15,7 +15,7 @@ export _UP_NO_STYLES=true
 export _UP_HISTFILE=$HOME/.cache/up/up_history.log
 export _UP_HISTSIZE=1000
 export _UP_ALWAYS_VERBOSE=true
-...
+…
 ```
 
 ## **Option 2:** Specify a Configuration File

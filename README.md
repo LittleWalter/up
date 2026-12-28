@@ -127,11 +127,13 @@ export _UP_ENABLE_HIST=true  # Use `alias <command_name>=up_passthru <command_na
 ```
 
 ```sh
-ph              # Pick from all history with fzf
-ph 5            # Jump to the 5th most recent path
-up -R 2h        # Pick paths from the last two hours
-up -m           # Pick the most frequently visited paths
-up -p           # Prune paths that no longer exist
+ph           # Pick from all history with fzf
+ph 5         # Jump to the 5th most recent path
+up -l        # List all history sorted by most recent
+up -R 2h     # Pick paths from the last two hours
+up -m        # Pick the most frequently visited paths
+up -p        # Prune paths that no longer exist
+up -vc 6m    # Show and confirm removal of history items over 6 months
 ```
 
 To log jumps made with other commands too, and history-related usage: **[Path History guide](docs/history.md)**
