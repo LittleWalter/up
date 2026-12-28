@@ -2,6 +2,10 @@
 
 # Path History (Optional)
 
+![How up fits with cd, zoxide, and path history](../assets/up_penrose_triangle.svg "The Penrose triangle, a.k.a. the Penrose tribar")
+
+## Enable Path History
+
 To track path history with `up`, add to `.bashrc`, `.zshrc`, or `.zshenv`:
 
 ```bash
@@ -17,6 +21,8 @@ export _UP_HISTFILE="$XDG_CACHE_HOME/up/up_path_history.log"
 export _UP_HISTSIZE=1000
 ```
 
+## Exclude Paths from History
+
 Exclude paths from history logging with the `_UP_EXCLUDED_PATHS` environment variable in `.bashrc`, `.zshrc`, or `.zshenv`:
 
 ```bash
@@ -29,6 +35,11 @@ _UP_EXCLUDED_PATHS=(
 )
 export _UP_EXCLUDED_PATHS
 ```
+
+> [!WARNING]
+> **Path Exclusion Limitations**
+>
+> `_UP_EXCLUDED_PATHS` accepts full paths only; relative paths and [glob patterns](https://en.wikipedia.org/wiki/Glob_(programming)) are not supported. Ensure that all entries are formatted correctly and represent valid directories or files to avoid unexpected behavior.
 
 ## List All History Entries
 

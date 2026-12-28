@@ -20,7 +20,16 @@ Maybe I’ll get around to learning POSIX-compliant scripting for portability la
 
 ## December 2026
 
-I came back to update the user interface after being annoyed enough. This time I built it with [Claude](https://en.wikipedia.org/wiki/Claude_(AI)), in something like [agile](https://en.wikipedia.org/wiki/Agile_software_development) [“pair programming”](https://en.wikipedia.org/wiki/Pair_programming): I described what I wanted, tried the results, and decided what stayed. Claude wrote much of the code, tests, and documentation, and was especially helpful with working out edge cases; I reviewed the code, ran the tests, and [dogfooded](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the scripts on Linux and macOS. The [SVG](https://en.wikipedia.org/wiki/SVG) images were iterated on through chat; I imagined what I wanted and gathered appropriately licensed FOSS and [Creative Commons](https://en.wikipedia.org/wiki/Creative_Commons_license) assets. However, I still wrote some of the Bash and docs manually.
+I came back to update the user interface after being annoyed enough. The plan was to improve its overall “ergonomics” and squash bugs.
+
+This time I built it with [Claude](https://en.wikipedia.org/wiki/Claude_(AI)) during a clean-up sprint, in something like [agile](https://en.wikipedia.org/wiki/Agile_software_development) [“pair programming”](https://en.wikipedia.org/wiki/Pair_programming): I described what I wanted, tried the results, and decided what stayed. Claude wrote much of the code, tests, and documentation, and was especially helpful with working out [edge cases](https://en.wikipedia.org/wiki/Edge_case). I also wrote some of the Bash and docs by hand, edited Claude’s output, reviewed the code, ran the tests, and [dogfooded](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the scripts on Linux and macOS.
+
+The [SVG](https://en.wikipedia.org/wiki/SVG) images were iterated on through chat; I imagined what I wanted and gathered appropriately licensed FOSS and [Creative Commons](https://en.wikipedia.org/wiki/Creative_Commons_license) assets. Generally, I’m not a fan of most generative AI art, but simple, vector-based illustrations seem like a genuinely good use case. That said, it probably helps to have at least some aesthetic sensibility and a basic understanding of graphic design principles to get the desired results.
+
+### __[2026-12-28]__
+
+* __Documentation__:
+    - [`docs/history.md`](./docs/history.md): Added illustration of how history-related tools work together using a [Penrose triangle](https://en.wikipedia.org/wiki/Penrose_triangle).
 
 ### __[2026-12-27]__
 
@@ -46,7 +55,6 @@ I came back to update the user interface after being annoyed enough. This time I
     - Added [alias tests](./tests/up_alias_test.bats) for Bash and Zsh, and updated [`tests/README.md`](./tests/README.md).
 * __Tests:__
     - Added [striping](./tests/up_stripe_test.bats) and [color](./tests/up_color_test.bats) tests.
-
 
 ### __[2026-12-26]__
 
@@ -336,14 +344,39 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 
 ### TODOs
 
+#### December 2026
+
+#### December 2026
+
+- [ ] Add more flags and related environment varibles to control UI
+    - [x] `-n` / `--no-pager`: Skip pagination for this invocation
+    - [x] `-N` / `--no-color`: Skip ANSI color output for this invocation and respect the global [`NO_COLOR`](https://no-color.org) environment variable
+    - [ ] `-X` / `--skip-log`: Skip/eXclude path history logging for this invocation
+    - [ ] `-y` / `--yank`: Copy path to system clipboard
+    - [ ] `-?` / `--find`: Search path history as a convenience for grepping
+    - [ ] `--remove`: Remove path history by index, range, or regex w/ confirmation
+    - [ ] `--force`: Skip confirmation
+    - [ ] `--env`: Display relevant environment variables
+- [ ] Add more color to output
+    - [ ] Lists should stripe path history to increase readability
+    - [ ] Add color to `-h` / `--help` output just like `bat`!
+- [x] Add an `examples/` directory with a complete `_up_settings.conf` sample
+    - [x] Place themes to `examples/themes/` to copy and paste; this avoids the logic needed to theme switching
+    - [x] Add color definitions for the most popular color schemes
+- [x] Add pagination of `-h` / `--help` output.
+- [x] More tests and bug fixes
+- [x] Improve and reorganize the documentation
+- [x] Add optional `rmd` script so that `fzf` can safely delete paths
+- [ ] Add more tab completions for flags — the surface area of script is fairly large!
+
 #### March 2025
 
 - [x] Add pager environment variable.
 - [ ] Clean and refactor `up.bash` to make it more readable and maintainable.
-- [ ] Add `bats` tests for `up.bash` related to:
-    - [ ] Regex flags
+- [x] Add `bats` tests for `up.bash` related to:
+    - [x] Regex flags
     - [x] History tracking and navigation
-- [ ] Add more styling examples in `README.md`, e.g., Dracula, gruvbox.
+- [x] Add more styling examples in `README.md`, e.g., Dracula, gruvbox.
 
 ### Ideas
 

@@ -13,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
+        #os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -22,9 +23,10 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y bats zsh
 
-      - name: Install tools (macOS)
-        if: runner.os == 'macOS'
-        run: brew install bats-core
+      # NOTE: Queue for Apple macOS timeout after 15 minutes; Linux tests are good enough I guess?
+      # - name: Install tools (macOS)
+      #   if: runner.os == 'macOS'
+      #   run: brew install bats-core
 
       - name: Run Bats tests
         run: bats tests

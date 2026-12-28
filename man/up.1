@@ -488,7 +488,7 @@ For example,
 # Genenal Settings
 _UP_ALWAYS_VERBOSE=false
 _UP_NO_PAGER=false
-_UP_PAGER_PATH=/opt/homebrew/bin/bat  # Command name or full path; omit to auto-detect pager
+_UP_PAGER_PATH=bat  # Command name or full path; omit to auto-detect pager
 .sp
 # PWD Settings
 _UP_ALWAYS_IGNORE_CASE=false
@@ -514,7 +514,7 @@ _UP_FZF_PWDOPTS=(
 .sp
 # History Settings
 _UP_ENABLE_HIST=true
-_UP_HISTFILE=$XDG_CACHE_HOME/up_history.logn
+_UP_HISTFILE=$XDG_CACHE_HOME/up_history.log
 _UP_HISTSIZE=10000
 _UP_FZF_HISTOPTS=(
         --height=50%
@@ -551,10 +551,19 @@ _UP_EXCLUDED_PATHS=(
 # SEE: examples/themes/ in `up` project path
 _UP_NO_STYLES=false
 _UP_DIR_CHANGE_STYLE="\\033[38;2;249;226;175m"
-_UP_ERR_STYLE="\\033[48;2;243;160;168m\\033[38;2;30;30;46m"
+_UP_ERR_STYLE="\\033[48;2;243;160;168m\\033[38;2;30;30;46m"  # Dark text on red bg
 _UP_PWD_STYLE="\\033[38;2;166;227;161m"
 _UP_OLDPWD_STYLE="\\033[38;2;88;91;112m"
 _UP_REGEX_STYLE="\\033[38;2;116;199;236m"
+_UP_STRIPE_STYLE="\\033[48;2;51;52;70m"  # Every 2nd row of history lists
+_UP_NO_STRIPES=false
+.sp
+# Set NO_COLOR to any non-empty value (even "false") to turn off color.
+# Uncommenting it here also exports it to your shell, so other programs
+# that support NO_COLOR will drop their color too.
+# To turn off color for a single run of `up`, use `-N` / `--no-color` instead.
+# REF: https://no-color.org
+# NO_COLOR=true
 .fi
 .sp
 NOTE: A non-empty single value set in your shell configuration takes precedence over the value in the configuration file. Arrays work the other way: an array in the configuration file replaces one of the same name set in your shell. In the configuration file, put an array's opening NAME=( and closing ) on their own lines, with the elements between them. If a variable is set in neither place, its default applies (refer to specific variables for default values).
