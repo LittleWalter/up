@@ -8,7 +8,7 @@
 # Source: https://github.com/LittleWalter/up
 
 _up::print_up_passthru_banner() {
-	cat <<EOF
+	command cat <<EOF
 ╻ ╻┏━┓   ┏━┓┏━┓┏━┓┏━┓╺┳╸╻ ╻┏━┓╻ ╻
 ┃ ┃┣━┛   ┣━┛┣━┫┗━┓┗━┓ ┃ ┣━┫┣┳┛┃ ┃
 ┗━┛╹  ╺━╸╹  ╹ ╹┗━┛┗━┛ ╹ ╹ ╹╹┗╸┗━┛ for $(_up::print_version true)
@@ -18,25 +18,25 @@ EOF
 # Display help message for `up_passthru` function
 _up::print_passthru_help() {
 	_up::print_up_passthru_banner
-	cat <<EOF
+	command cat <<EOF
 
 Tracks and captures path changes triggered by directory navigation commands
 (cd, etc.), enhancing history management. By default, path histories are
 only logged by invoking \`up\` directly.
 EOF
 	_up::print_help_label "USAGE"
-	cat <<EOF
+	command cat <<EOF
 up_passthru <FLAGS|command name>
 EOF
 	_up::print_help_label "FLAGS"
-	cat <<EOF
+	command cat <<EOF
   -H, --hist-status  Display the status of history logging
   -V, --version      Print \`up --version\` information
   -h, --help         Print help
   -n, --no-pager     Print help without a pager (must be the first flag)
 EOF
 	_up::print_help_label "EXAMPLES"
-	cat <<EOF
+	command cat <<EOF
   To track directory changes with \`cd\`, add to your Bash/Zsh configuration:
   alias cd='up_passthru cd'
 
@@ -50,7 +50,7 @@ EOF
   alias j='up_passthru j'          # autojump
 EOF
 	_up::print_help_label "RELATED ENVIRONMENT VARIABLES"
-	cat <<EOF
+	command cat <<EOF
   _UP_ENABLE_HIST     Enable history file (Default: false)
   _UP_EXCLUDED_PATHS  List of paths to exclude from history as an array
   _UP_HISTFILE        Path to the history file (Set as: $(_up::tildify_path "$LOG_FILE"))
@@ -114,7 +114,7 @@ up_passthru() {
 }
 
 _up::print_ph_banner() {
-	cat <<EOF
+	command cat <<EOF
 ┏━┓╻ ╻
 ┣━┛┣━┫
 ╹  ╹ ╹ for $(_up::print_version true)
@@ -124,7 +124,7 @@ EOF
 # Display help information for `ph` function
 _up::print_ph_help() {
 	_up::print_ph_banner
-	cat <<EOF
+	command cat <<EOF
 
 \`ph\` acts as a wrapper around \`up\`, focusing on path history navigation.
 Use this function for streamlined directory jumps based on previous paths.
@@ -132,11 +132,11 @@ This function is particularly useful in conjunction with \`up_passthru\` to
 track global path history.
 EOF
 	_up::print_help_label "USAGE"
-	cat <<EOF
+	command cat <<EOF
 ph <FLAGS> [index|timeframe abbrev.]
 EOF
 	_up::print_help_label "FLAGS"
-	cat <<EOF
+	command cat <<EOF
   -H, --hist-status  Display the status of history logging
   -L, --list-freq    List historic paths by frequency w/ pagination, descending
   -V, --version      Print \`up --version\` information
@@ -153,7 +153,7 @@ EOF
   -v, --verbose      Print additional information about directory changes, etc.
 EOF
 	_up::print_help_label "EXAMPLES"
-	cat <<EOF
+	command cat <<EOF
   ph         Opens interactive \`fzf\` for all valid history, if available
   ph --fzf   Same as example above but using optional flag
   ph 5       Jumps to 5th most recent path in history
@@ -163,7 +163,7 @@ EOF
   ph -r      Opens \`fzf\` for valid paths accessed in the last hour (default)
 EOF
 	_up::print_help_label "RELATED ENVIRONMENT VARIABLES"
-	cat <<EOF
+	command cat <<EOF
   _UP_ENABLE_HIST     Enable history file (Default: false)
   _UP_EXCLUDED_PATHS  List of paths to exclude from history as an array
   _UP_FZF_HISTOPTS    Set \`fzf\` options for history as an array
@@ -245,7 +245,7 @@ ph() {
 				local combined_flags="${1:1}" # Remove leading tack "-"
 				local i=0
 				while [ $i -lt ${#combined_flags} ]; do
-					char=$(echo "$combined_flags" | cut -c $((i + 1)))
+					char=$(echo "$combined_flags" | command cut -c $((i + 1)))
 					case "$char" in
 						h) # Help nested in the shortened flags
 							_up::print_ph_help | _up::page

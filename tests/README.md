@@ -12,12 +12,15 @@
 | [`up_completion_test.bats`](./up_completion_test.bats) | 17 | Tab completion, including whitespace, special characters, Unicode, and deep paths |
 | [`up_history_test.bats`](./up_history_test.bats) | 29 | Logging, exclusions, size limit, list, jump, clear, prune, locking, `ph`, `up_passthru`, and `fzf` history |
 | [`up_fzf_test.bats`](./up_fzf_test.bats) | 5 | Reloading the `fzf` list, temporary file cleanup, and leaving a deleted directory |
+| [`up_zsh_test.bats`](./up_zsh_test.bats) | 28 | The same core behavior in Zsh; skipped if `zsh` isn't installed |
+| [`up_alias_test.bats`](./up_alias_test.bats) | 15 | Hostile aliases in Bash and Zsh: jumps, help, history, `fzf` pickers, pager lookup, completion |
 
 ## Requirements
 
 * `bats-core` 1.5.0 or newer
 * `perl`, used by the timeframe option of `--clear`
 * The `en_US.UTF-8` locale for the Unicode tests
+* `zsh`, for the Zsh tests
 
 `fzf` isn't needed: the history and `fzf` tests replace it with a small stand-in function.
 
@@ -41,7 +44,7 @@ bats tests --filter 'prune'           # Tests with matching names
 
 ## Keeping Your History Safe
 
-`up_history_test.bats` uses a temporary `HOME` and history log. The other two files load your own configuration, so if you have history enabled, they may add temporary paths to your real log. To avoid that, run:
+The history, Zsh, and alias tests use a temporary `HOME` and history log. The other files load your own configuration, so if you have history enabled, they may add temporary paths to your real log. To avoid that, run:
 
 ```bash
 HOME="$(mktemp -d)" _UP_ENABLE_HIST=false _UP_CONFIG_FILE=/dev/null bats tests
@@ -53,9 +56,9 @@ HOME="$(mktemp -d)" _UP_ENABLE_HIST=false _UP_CONFIG_FILE=/dev/null bats tests
 * `run` uses a subshell, so call `up` directly when checking `$PWD`.
 * Use `run` when checking `$status` or `$output`. For an expected exit status of 127, use `run -127`.
 * In history tests, set environment variables *before* `up.bash` is sourced in `setup`.
+* In `up` itself, call external programs as `command <name>` so aliases can't change them (`\fzf` is the exception, to allow wrapper functions).
 
 ## Not Covered
 
-* Zsh: Bats runs the tests in Bash, so check Zsh changes by hand.
-* The `-R` (recent) and `-m` (frequent) pickers.
+* How the `-R` (recent) and `-m` (frequent) pickers order and filter paths.
 * Several shells writing history at once.

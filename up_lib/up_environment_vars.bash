@@ -140,7 +140,7 @@ _up::load_config_file() {
 			# NOTE: Use `command grep`, in the event grep is aliased to ripgrep (`rg`)
 			# ripgrep does not have an `-E` flag
 			if echo "$trimmed_line" | command grep -qE '^[a-zA-Z_][a-zA-Z0-9_]*=\([[:space:]]*(#.*)?$'; then
-				var_name=$(echo "$trimmed_line" | cut -d'=' -f1)
+				var_name=$(echo "$trimmed_line" | command cut -d'=' -f1)
 				current_array=()
 				inside_array=true
 				continue
@@ -166,8 +166,8 @@ _up::load_config_file() {
 			fi
 
 			# Process regular key-value pairs
-			var_name=$(echo "$line" | cut -d'=' -f1)
-			var_value=$(echo "$line" | cut -d'=' -f2-)
+			var_name=$(echo "$line" | command cut -d'=' -f1)
+			var_value=$(echo "$line" | command cut -d'=' -f2-)
 			if [[ "$var_value" == ~* ]]; then
 				var_value="${var_value/#\~/$HOME}" # Expand ~ to $HOME
 			fi
@@ -190,8 +190,8 @@ HIST_ENABLED=${_UP_ENABLE_HIST:-false}
 
 # Create the log file if it doesn't exist
 if [[ ! -f "$LOG_FILE" ]] && [[ "$HIST_ENABLED" == true ]]; then
-	mkdir -p "$(dirname "$LOG_FILE")"  # Create the directory if it doesn't exist
-	touch "$LOG_FILE"
+	command mkdir -p "$(command dirname "$LOG_FILE")"  # Create the directory if it doesn't exist
+	command touch "$LOG_FILE"
 fi
 
 LOG_SIZE_DEFAULT=250

@@ -168,6 +168,9 @@ _UP_FZF_PWDOPTS=(
 export _UP_FZF_PWDOPTS
 ```
 
+> [!CAUTION]
+> `up` ignores shell aliases for `fzf`. To change its options, use `FZF_DEFAULT_OPTS` for general settings such as colors, or `_UP_FZF_PWDOPTS` and `_UP_FZF_HISTOPTS`. `up` passes its own options on the command line, so those override `FZF_DEFAULT_OPTS` where they overlap. Setting either `_UP_*` array replaces `up`'s defaults for that picker, including its previews and key bindings.
+
 For inspiration, check out this [detailed `fzf` guide](https://thevaluable.dev/practical-guide-fzf-example/).
 
 ## Verbose Mode

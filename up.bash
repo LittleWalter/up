@@ -24,9 +24,9 @@
 # NOTE: Using `builtin cd -- <path>` to avoid additional line in history
 # if using `up_passthru`
 if [ -n "${BASH_SOURCE[0]}" ]; then
-	UP_ABS_PATH="$(builtin cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+	UP_ABS_PATH="$(builtin cd -- "$(command dirname "${BASH_SOURCE[0]}")" && pwd)"
 else
-	UP_ABS_PATH="$(builtin cd -- "$(dirname "$0")" && pwd)"
+	UP_ABS_PATH="$(builtin cd -- "$(command dirname "$0")" && pwd)"
 fi
 
 # Source dependencies
@@ -66,7 +66,7 @@ _up::print_help_label() {
 # Display a cute little banner for `up`
 # RUN: toilet -f future up
 _up::print_banner() {
-	cat <<EOF
+	command cat <<EOF
 ╻ ╻┏━┓
 ┃ ┃┣━┛
 ┗━┛╹  v$(_up::print_version)
@@ -76,17 +76,17 @@ EOF
 # Display a simple help message for USAGE information
 _up::print_help() {
 	_up::print_banner
-	cat <<EOF
+	command cat <<EOF
 
 Quickly navigate ancestor directories and recall path history to streamline
 your workflow—ditch tedious \`cd ..\` commands! Compatible with Bash and Zsh.
 EOF
 	_up::print_help_label "USAGE"
-	cat <<EOF
+	command cat <<EOF
   up <FLAGS> [index|directory name/regex|\$HOME]
 EOF
 	_up::print_help_label "FLAGS"
-	cat <<EOF
+	command cat <<EOF
   -V, --version  Print version number, last-changed date, and exit
   -h, --help     Print help and exit
   -n, --no-pager Print directly, without a pager
@@ -113,7 +113,7 @@ EOF
       -p, --prune-hist   Remove missing paths from history
 EOF
 	_up::print_help_label "EXAMPLES"
-	cat <<EOF
+	command cat <<EOF
   up             Jump to parent directory
   up 2           Jump two levels up in the directory tree
   up ~           Go to HOME path regardless of PWD
@@ -128,7 +128,7 @@ EOF
   up -vc 2d      List history entries older than 2 days, confirm before clearing
 EOF
 	_up::print_help_label "EDGE CASES"
-	cat <<EOF
+	command cat <<EOF
   If the directory name is an integer or matches a flag, append \`/\`.
   Example: To jump to a directory named \`0\`, use \`up 0/\`.
   Example: To jump to directories named \`-h\` or \`--help\`, use \`-h/\` or \`--help/\`.
@@ -141,7 +141,7 @@ EOF
 		config_path="$HOME/.config/up/up_settings.conf"
 	fi
 	_up::print_help_label "ENVIRONMENT"
-	cat <<EOF
+	command cat <<EOF
   _UP_ALWAYS_VERBOSE  Always print change directory information (Default: false)
   _UP_CONFIG_FILE     Path to the optional \`up\` configuration file
                         (Set as: $(_up::tildify_path "$config_path"))
@@ -169,7 +169,7 @@ EOF
     _UP_REGEX_STYLE         Set ANSI styling for regex patterns
 EOF
 	_up::print_help_label "RELATED COMMANDS"
-	cat <<EOF
+	command cat <<EOF
   \`ph\`: A wrapper function for up, focusing on path history navigation.
 
   \`up_passthru\`: A background helper function that captures directory
@@ -271,9 +271,9 @@ _up::construct_dotted_path() {
 	local -r jump_index="$1"
 	local -r maximum_index=$(($(_up::get_num_of_slashes "$PWD") + 1))
 	if [ "$jump_index" -gt "$maximum_index" ]; then
-		local -r dotted_path=$(printf "../%.0s" $(seq 1 "$maximum_index"))
+		local -r dotted_path=$(printf "../%.0s" $(command seq 1 "$maximum_index"))
 	else
-		local -r dotted_path=$(printf "../%.0s" $(seq 1 "$jump_index"))
+		local -r dotted_path=$(printf "../%.0s" $(command seq 1 "$jump_index"))
 	fi
 	echo "$dotted_path"
 }
@@ -350,7 +350,7 @@ _up::cd_by_dir_regex() {
 			# NOTE: `tr` is a core utility, should be available on most Unix-like systems
 			# Instead of using Perl-style regex patterns of (?i) to ignore case, this
 			# should cover compatibility issues on older versions of Bash.
-			working_regex=$(echo "$working_regex" | tr '[:upper:]' '[:lower:]')
+			working_regex=$(echo "$working_regex" | command tr '[:upper:]' '[:lower:]')
 		else
 			working_regex=${working_regex:l}
 		fi
@@ -377,7 +377,7 @@ _up::cd_by_dir_regex() {
 		# Tranform chars: case insensitivity
 		if $ignore_case; then
 			if [[ -n "$BASH_VERSION" ]]; then
-				current_dir=$(echo "$current_dir" | tr '[:upper:]' '[:lower:]')
+				current_dir=$(echo "$current_dir" | command tr '[:upper:]' '[:lower:]')
 			else
 				current_dir=${current_dir:l}
 			fi
@@ -506,7 +506,7 @@ _up::filter_ancestors_with_fzf() {
 	local paths=()
 	while [[ "$pwd" != "/" ]]; do
 		paths+=("$pwd")
-		pwd=$(dirname "$pwd") # Go up one level
+		pwd=$(command dirname "$pwd") # Go up one level
 	done
 	paths+=("/") # Add root directory
 
@@ -577,7 +577,7 @@ up() {
 	local hist_action=""
 	if ! [[ "$1" =~ /$ ]]; then # directory args always end in slash
 		local prejump_path="$PWD"
-		if [[ "$1" == "-" ]] && cd -; then
+		if [[ "$1" == "-" ]] && builtin cd -; then
 			[[ "$HIST_ENABLED" == true ]] && _up::validate_and_log_history "$prejump_path"
 			return 0
 		fi
@@ -685,7 +685,7 @@ up() {
 					local combined_flags="${1:1}" # Remove leading tack "-"
 					local i=0
 					while [ $i -lt ${#combined_flags} ]; do
-						char=$(echo "$combined_flags" | cut -c $((i + 1)))
+						char=$(echo "$combined_flags" | command cut -c $((i + 1)))
 						case "$char" in
 							h) # Help nested in the shortened flags
 								_up::print_help | _up::page

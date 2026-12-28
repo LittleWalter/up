@@ -17,7 +17,7 @@ _up::print_history_status() {
 # $1=<path to log>
 _up::log_history() {
 	local -r log_entry="$1"
-	local -r timestamp="$(date '+%Y-%m-%d %H:%M:%S')"
+	local -r timestamp="$(command date '+%Y-%m-%d %H:%M:%S')"
 
 	# Process exclusion patterns directly without expanding them prematurely
 	for excluded in "${_UP_EXCLUDED_PATHS[@]}"; do
@@ -38,7 +38,7 @@ _up::log_history() {
 	echo "$timestamp $log_entry" >> "$LOG_FILE"
 
 	# Trim the log file
-	tail -n "$LOG_SIZE" "$LOG_FILE" > "$LOG_FILE.tmp" && mv "$LOG_FILE.tmp" "$LOG_FILE"
+	command tail -n "$LOG_SIZE" "$LOG_FILE" > "$LOG_FILE.tmp" && command mv "$LOG_FILE.tmp" "$LOG_FILE"
 }
 
 # Lock the history log. `mkdir` is atomic, so only one shell can succeed.
@@ -47,22 +47,22 @@ _up::lock_history() {
 	local -r lock_dir="${LOG_FILE}.lock"
 	local attempts=0
 
-	if [[ -n "$(find "$lock_dir" -prune -mmin +1 2>/dev/null)" ]]; then
-		rmdir "$lock_dir" 2>/dev/null
+	if [[ -n "$(command find "$lock_dir" -prune -mmin +1 2>/dev/null)" ]]; then
+		command rmdir "$lock_dir" 2>/dev/null
 	fi
 
-	while ! mkdir "$lock_dir" 2>/dev/null; do
+	while ! command mkdir "$lock_dir" 2>/dev/null; do
 		attempts=$((attempts + 1))
 		if [[ "$attempts" -ge 10 ]]; then
 			_up::print_msg "failed to lock history file; if no other shell is using it, remove: $(_up::tildify_path "$lock_dir")"
 			return "$ERR_ACCESS"
 		fi
-		sleep 0.1
+		command sleep 0.1
 	done
 }
 
 _up::unlock_history() {
-	rmdir "${LOG_FILE}.lock" 2>/dev/null
+	command rmdir "${LOG_FILE}.lock" 2>/dev/null
 }
 
 # Checks to see if path changed before adding line to history
@@ -111,7 +111,7 @@ _up::prune_history() {
 		fi
 	done < "$LOG_FILE" 3>| "$temp_file"
 
-	if ! mv -f "$temp_file" "$LOG_FILE"; then
+	if ! command mv -f "$temp_file" "$LOG_FILE"; then
 		_up::unlock_history
 		_up::print_msg "failed to prune the history file"
 		return "$ERR_ACCESS"
@@ -134,7 +134,7 @@ _up::prune_history() {
 # so they compare correctly as strings
 # $1=<cutoff "YYYY-MM-DD HH:MM:SS"> $2=<old|new>
 _up::split_history() {
-	awk -v cutoff="$1" -v side="$2" '
+	command awk -v cutoff="$1" -v side="$2" '
 		{ is_old = (($1 " " $2) < cutoff) }
 		(side == "old") == is_old
 	' "$LOG_FILE"
@@ -170,12 +170,12 @@ _up::clear_history() {
 			*d) seconds=$((10#${timeframe%d} * 86400)) ;;
 			*m) seconds=$((10#${timeframe%m} * 2592000)) ;; # ~30 days per month
 		esac
-		cutoff=$(perl -MPOSIX -e 'print strftime("%Y-%m-%d %H:%M:%S", localtime(time - $ARGV[0]))' "$seconds")
+		cutoff=$(command perl -MPOSIX -e 'print strftime("%Y-%m-%d %H:%M:%S", localtime(time - $ARGV[0]))' "$seconds")
 		[[ -z "$cutoff" ]] && _up::print_msg "could not compute the cutoff time" && return "$ERR_ACCESS"
 	fi
 	local -r older_than="${timeframe:+ older than $timeframe}"
 
-	local -r removed_count=$(_up::split_history "$cutoff" old | wc -l | xargs)
+	local -r removed_count=$(_up::split_history "$cutoff" old | command wc -l | command xargs)
 	if [[ "$removed_count" -eq 0 ]]; then
 		_up::print_msg "did not clear any history entries$older_than…"
 		return 0
@@ -191,7 +191,7 @@ _up::clear_history() {
 	fi
 
 	_up::lock_history || return "$ERR_ACCESS"
-	if ! { _up::split_history "$cutoff" new >| "${LOG_FILE}.tmp" && mv -f "${LOG_FILE}.tmp" "$LOG_FILE"; }; then
+	if ! { _up::split_history "$cutoff" new >| "${LOG_FILE}.tmp" && command mv -f "${LOG_FILE}.tmp" "$LOG_FILE"; }; then
 		_up::unlock_history
 		_up::print_msg "failed to clear the history file"
 		return "$ERR_ACCESS"
@@ -229,7 +229,7 @@ _up::run_hist_action() {
 
 # Number of entries (lines) in the history log file
 _up::history_count() {
-	[[ -f "$LOG_FILE" ]] && wc -l < "$LOG_FILE" | xargs && return 0
+	[[ -f "$LOG_FILE" ]] && command wc -l < "$LOG_FILE" | command xargs && return 0
 	echo "0" # history file doesn't exist
 }
 
@@ -240,8 +240,8 @@ _up::print_history_size() {
 	local -r scale=20
 	local -r percent=$((current * scale / max))
 	# Construct the bar
-	local -r completed_bar="$(printf '%*s' "$percent" | tr ' ' '=')"
-	local -r incomplete_bar="$(printf '%*s' "$((scale - percent))" | tr ' ' '.')"
+	local -r completed_bar="$(printf '%*s' "$percent" | command tr ' ' '=')"
+	local -r incomplete_bar="$(printf '%*s' "$((scale - percent))" | command tr ' ' '.')"
 	local -r bar="[${DIR_CHANGE_STYLE}$completed_bar${RESET}$incomplete_bar]"
 
 	_up::print_msg "history size: ${bar} $((current * 100 / max))% (${DIR_CHANGE_STYLE}${current}${RESET}/${max})"
@@ -251,7 +251,7 @@ _up::print_history_size() {
 # Print the paths visited by frequency w/ pagination
 _up::print_paths_by_frequency() {
 	if [[ -f "$LOG_FILE" ]] && [[ "$(_up::history_count)" -ne 0 ]]; then
-		local -r most_freq_command="_up::print_help_label 'PATHS BY FREQUENCY'; awk '{print substr(\$0, index(\$0, \$3))}' \"\$LOG_FILE\" | sort | uniq -c | sort -nr"
+		local -r most_freq_command="_up::print_help_label 'PATHS BY FREQUENCY'; command awk '{print substr(\$0, index(\$0, \$3))}' \"\$LOG_FILE\" | command sort | command uniq -c | command sort -nr"
 		_up::run_with_pagination "$most_freq_command"
 	elif [[ "$(_up::history_count)" -eq 0 ]]; then
 		_up::print_msg "history file is empty…"
@@ -276,7 +276,7 @@ _up::show_history() {
 		[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
 	elif [[ -f "$LOG_FILE" ]]; then
 		# Display a numbered list of history entries in reverse order
-		local -r base_history_command="_up::print_help_label 'PATH HISTORY'; nl -b a <(tac \"\$LOG_FILE\")"
+		local -r base_history_command="_up::print_help_label 'PATH HISTORY'; command nl -b a <(command tac \"\$LOG_FILE\")"
 		_up::run_with_pagination "$base_history_command"
 	else
 		_up::print_msg "no history file available…"
@@ -317,7 +317,7 @@ _up::jump_from_history() {
 	local -r reversed_index=$(_up::reverse_history_index "$index")
 
 	# Extract the directory path from the history file
-	local dir="$(sed "${reversed_index}q;d" "$LOG_FILE" | cut -d' ' -f3-)" # log is space delimited
+	local dir="$(command sed "${reversed_index}q;d" "$LOG_FILE" | command cut -d' ' -f3-)" # log is space delimited
 
 	if [[ "$dir" == "$PWD" ]]; then
 		_up::print_msg "already in: ${PWD_STYLE}$(_up::tildify_path "$dir")${RESET}"
@@ -353,7 +353,7 @@ _up::filter_history_with_fzf() {
 	fi
 
 	_up::pick_and_jump "history" "${FZF_HISTOPTS[@]}" \
-		< <(tac "$LOG_FILE" | awk '{print substr($0, index($0, $3))}')
+		< <(command tac "$LOG_FILE" | command awk '{print substr($0, index($0, $3))}')
 }
 
 # Filters history by recency: $1=<time string by hours or days, e.g., "15min", "2h", "3d">
@@ -374,11 +374,11 @@ _up::recent_paths() {
 	esac
 
 	# Current time and cutoff time (in UNIX seconds)
-	local current_time=$(date +%s)
+	local current_time=$(command date +%s)
 	local cutoff_time=$((current_time - seconds))
 
 	# Use Perl to filter paths in the history log
-	perl -e '
+	command perl -e '
 		use strict;
 		use warnings;
 		use Time::Local;
@@ -400,7 +400,7 @@ _up::recent_paths() {
 				}
 			}
 		}
-	' "$cutoff_time" < "$LOG_FILE" | sort -rn
+	' "$cutoff_time" < "$LOG_FILE" | command sort -rn
 }
 
 # Filter existing paths in the history log and given timeframe using fzf, change into the selected directory
@@ -458,7 +458,7 @@ _up::filter_recent_history_with_fzf() {
 	fi
 
 	_up::pick_and_jump "the last $timeframe_arg" "${FZF_RECENT_HISTOPTS[@]}" \
-		< <(awk '{print substr($0, index($0, $3))}' <<< "$recent_paths")
+		< <(command awk '{print substr($0, index($0, $3))}' <<< "$recent_paths")
 }
 
 # Filter and select the most frequent paths from the history log; missing paths removed from list
@@ -477,7 +477,7 @@ _up::filter_most_frequent_paths() {
 	fi
 
 	_up::pick_and_jump "most frequent paths" "${FZF_HISTOPTS[@]}" \
-		< <(awk '{print substr($0, index($0, $3))}' "$LOG_FILE" |
-			sort | uniq -c | sort -nr |
-			awk '{print substr($0, index($0, $2))}')
+		< <(command awk '{print substr($0, index($0, $3))}' "$LOG_FILE" |
+			command sort | command uniq -c | command sort -nr |
+			command awk '{print substr($0, index($0, $2))}')
 }

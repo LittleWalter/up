@@ -44,7 +44,7 @@ __up::escape_dir_name() {
 	if _up::is_command_available "sed"; then
 		# Allow Unicode characters to pass thru unescaped and catch multiple
 		# space characters in a row
-		escaped_dir_name=$(printf '%s' "$dir_name" | sed -E '
+		escaped_dir_name=$(printf '%s' "$dir_name" | command sed -E '
 			s/([][{}()<>*?|&^$!~`"\\])/\\\1/g;
 			s/ /\\ /g
 		')
@@ -64,7 +64,7 @@ __up::parse_basename_dirs() {
 
 	# Iterate through PWD, respecting all characters; final directory skipped
 	for ((i = 0; i < ${#pwd_without_leading_slash}; i++)); do
-		char=$(echo "$pwd_without_leading_slash" | cut -c$((i+1))) # Extract character
+		char=$(echo "$pwd_without_leading_slash" | command cut -c$((i+1))) # Extract character
 
 		if [[ "$char" == "/" ]]; then
 			# Append the accumulated directory name with a trailing slash

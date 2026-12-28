@@ -22,25 +22,26 @@ Maybe I’ll get around to learning POSIX-compliant scripting for portability la
 
 Coming back to update the user interface after being annoyed enough.
 
-
 ### __[2026-12-27]__
 
-🌜 Late-night `<Tab>` mashing, plus a lot more colors.
+🌜 Late-night `<Tab>` mashing (and into the next day), plus a lot more colors.
 
 * __New:__
-    - 🎨 Added 16 themes, for a total of 39, which covers most of the popular ones (I think). Several are light, to balance out all the dark.
+    - 🎨 Added 14 themes, for a total of 37, which covers most of the popular ones (I think). Several are light, to balance out all the dark.
         - [Zenburn](./examples/themes/zenburn.conf) and [Synthwave ’84](./examples/themes/synthwave_84.conf)
         - Material: [Default](./examples/themes/material.conf), [Darker](./examples/themes/material_darker.conf), [Lighter](./examples/themes/material_lighter.conf), [Palenight](./examples/themes/material_palenight.conf), and [Ocean](./examples/themes/material_ocean.conf)
-        - Popular with `bat` users: [OneHalf Dark](./examples/themes/onehalf_dark.conf), [OneHalf Light](./examples/themes/onehalf_light.conf), [Snazzy](./examples/themes/snazzy.conf), [Visual Studio Dark+](./examples/themes/vscode_dark_plus.conf), [Coldark Dark](./examples/themes/coldark_dark.conf), and [Coldark Cold](./examples/themes/coldark_cold.conf)
+        - Popular with `bat` users: [Snazzy](./examples/themes/snazzy.conf), [Visual Studio Dark+](./examples/themes/vscode_dark_plus.conf), [Coldark Dark](./examples/themes/coldark_dark.conf), and [Coldark Cold](./examples/themes/coldark_cold.conf)
         - [Catppuccin Frappé](./examples/themes/catppuccin_frappe.conf), [GitHub Light](./examples/themes/github_light.conf), and [One Light](./examples/themes/one_light.conf)
     - Added flag completion for `up` and `ph`, with descriptions in Zsh.
     - Added completion for `up_passthru` that hands off to the wrapped command’s own completion.
 * __Fixes:__
     - `install_man_pages.bash --system` now installs to `/usr/local/share/man/man1/` and skips `mandb` where it isn’t available (e.g., macOS). `--uninstall` still removes old copies from `/usr/share/man`.
+    - User aliases (like `cat` → `bat`) no longer change what `up` runs, including `cd` aliases affecting `up -`.
+    - An aliased `bat` or `less` is no longer skipped when choosing a pager.
 * __Documentation:__
     - Added a short description and source link under each theme preview in [`examples/README.md`](./examples/README.md).
     - Added SVG color swatches to the _Preview_ column of [`examples/themes/README.md`](./examples/themes/README.md).
-md).
+    - Added [alias tests](./tests/up_alias_test.bats) for Bash and Zsh, and updated [`tests/README.md`](./tests/README.md).
 
 ### __[2026-12-26]__
 

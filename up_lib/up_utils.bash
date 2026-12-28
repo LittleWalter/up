@@ -16,6 +16,15 @@ _up::is_command_available() {
 	fi
 }
 
+# Full path of an external program, ignoring aliases and functions of the same name
+_up::program_path() {
+	(
+		unalias -- "$1"
+		unset -f -- "$1"
+		command -v -- "$1"
+	) 2>/dev/null
+}
+
 # If the current directory was removed, move to its nearest surviving ancestor
 _up::leave_deleted_dir() {
 	[[ -d "$PWD" ]] && return 0
@@ -29,7 +38,7 @@ _up::leave_deleted_dir() {
 # stdout isn't a terminal. Tries `_UP_PAGER_PATH` first, if set
 _up::page() {
 	if [[ "$NO_PAGER" == true ]] || [[ ! -t 1 ]]; then
-		cat
+		command cat
 		return
 	fi
 
@@ -37,7 +46,7 @@ _up::page() {
 	local paginators=("bat" "batcat" "less" "most" "more")
 
 	if [[ -n "$PAGER_PATH" ]]; then
-		if [[ "$(command -v "$PAGER_PATH")" == /* ]]; then
+		if [[ "$(_up::program_path "$PAGER_PATH")" == /* ]]; then
 			paginators=("$PAGER_PATH" "${paginators[@]}")
 		else
 			_up::print_msg "pager not found: ${ERR_STYLE}'$PAGER_PATH'${RESET}, using default" >&2
@@ -46,16 +55,16 @@ _up::page() {
 
 	local paginator
 	for paginator in "${paginators[@]}"; do
-		if [[ "$(command -v "$paginator")" == /* ]]; then
+		if [[ "$(_up::program_path "$paginator")" == /* ]]; then
 			case "${paginator##*/}" in # match on name, so full paths work
-				bat|batcat) "$paginator" --style="plain" ;;
-				less) "$paginator" -R ;; # -R renders ANSI colors
-				*) "$paginator" ;;
+				bat|batcat) command "$paginator" --style="plain" ;;
+				less) command "$paginator" -R ;; # -R renders ANSI colors
+				*) command "$paginator" ;;
 			esac
 			return
 		fi
 	done
-	cat # Fallback: No paginator available
+	command cat # Fallback: No paginator available
 }
 
 # Removes `-n`/`--no-pager` from the args, wherever it appears, including in
@@ -145,7 +154,7 @@ _up::tildify_paths() {
 # Sends two tab-separated columns (real path, display path) and shows only the second
 _up::fzf_tilde() {
 	local line selected list rc
-	list=$(mktemp) || return
+	list=$(command mktemp) || return
 	while IFS= read -r line; do
 		printf '%s\t' "$line"
 		_up::tildify_path "$line"
@@ -153,9 +162,10 @@ _up::fzf_tilde() {
 
 	# For `reload(...)` bindings: reprint the list, keeping directories that still exist
 	local -r reload='while IFS= read -r l; do if [ -d "${l%%$(printf "\t")*}" ]; then printf "%s\n" "$l"; fi; done < "$_UP_FZF_LIST"'
-	selected=$(_UP_FZF_LIST="$list" _UP_FZF_RELOAD="$reload" fzf "$@" --delimiter=$'\t' --with-nth=2 < "$list")
+	# `\fzf` skips aliases but, unlike `command`, still honors a wrapper function
+	selected=$(_UP_FZF_LIST="$list" _UP_FZF_RELOAD="$reload" \fzf "$@" --delimiter=$'\t' --with-nth=2 < "$list")
 	rc=$?
-	rm -f "$list"
+	command rm -f "$list"
 	(( rc == 0 )) || return "$rc"
 	printf '%s\n' "${selected%%$'\t'*}"
 }
