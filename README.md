@@ -19,7 +19,7 @@
 
 `up` is a Bash and Zsh script for jumping to parent and ancestor directories by number or name, with autocomplete and regex support. Browse them with `fzf`, and optionally track your path history.
 
-## Bash Demo
+## Bash & Zsh Demos
 
 ![vhs animation showing the up script in action](assets/up_vhs_demo_animation.gif "See `up` in action using charmbracelet’s `vhs` tool in Bash!")
 
@@ -34,7 +34,7 @@
 
 </details>
 
-**Contents:** [Features](#-key-features) · [Installation](#-installation) · [Usage](#-usage) · [Path History](#-path-history-optional) · [Configuration](#-configuration) · [Uninstalling](#-uninstalling)
+📜 **Contents:** [Features](#-key-features) · [Installation](#-installation) · [Usage](#-usage) · [Path History](#-path-history-optional) · [Configuration](#-configuration) · [Uninstalling](#-uninstalling)
 
 ## ⭐ Key Features
 

@@ -72,6 +72,21 @@ Set ANSI escape sequences in your shell configuration file (i.e., `.bashrc`, `.z
     - Default: Light Green (`\033[0;32m`)
 * `_UP_REGEX_STYLE` for regular expression patterns, e.g., `'^big_kahuna_.urger$'`.
     - Default: Cyan (`\033[0;36m`)
+* `_UP_STRIPE_STYLE` for every second row of a list.
+    - Default: Cyan (`\033[0;36m`)
+
+### Row Striping
+
+The history list (`-l`), the frequency list (`-L`), and the paths shown by `-v` with `--clear` or `--prune-hist` alternate between plain and styled rows. Striped rows are padded to the longest line, so a background color forms even bars:
+
+```bash
+export _UP_STRIPE_STYLE="\033[48;2;51;52;70m"  # Background stripe for Catppuccin Mocha
+export _UP_NO_STRIPES=true                     # Or turn striping off
+```
+
+Nothing is striped when the output is piped or redirected, or when `_UP_NO_STYLES` is `true`. The `fzf` pickers use their own `--color` options instead.
+
+### Default Colors
 
 Default values represent standard ANSI colors, which work reliably across most terminal emulators.
 

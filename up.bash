@@ -167,6 +167,8 @@ EOF
     _UP_OLDPWD_STYLE        Set ANSI styling for the previous directory (OLDPWD)
     _UP_PWD_STYLE           Set ANSI styling for the current directory (PWD)
     _UP_REGEX_STYLE         Set ANSI styling for regex patterns
+    _UP_STRIPE_STYLE        Set ANSI styling for every second row of history lists
+    _UP_NO_STRIPES          Disable row striping only (Default: false)
 EOF
 	_up::print_help_label "RELATED COMMANDS"
 	command cat <<EOF

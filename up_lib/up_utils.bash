@@ -149,6 +149,38 @@ _up::tildify_paths() {
 	done
 }
 
+# Zebra-stripes a list: every second line of stdin gets the given style, padded
+# to the longest line so the stripes line up. Passes stdin through unchanged if
+# the style is empty. $1=<ANSI style, e.g. "\033[0;36m">
+_up::stripe_rows() {
+	local -r style="$1"
+	local rows line padding
+	local width=0 row=0
+	rows=()
+
+	while IFS= read -r line || [[ -n "$line" ]]; do
+		[[ -n "$style" ]] || { printf '%s\n' "$line"; continue; }
+		line="${line//$'\t'/  }" # Tabs have no fixed width to pad against
+		(( ${#line} > width )) && width=${#line}
+		rows+=("$line")
+	done
+	[[ -n "$style" ]] || return 0
+
+	# Don't pad past the edge of the terminal, or the padding wraps
+	[[ -n "$COLUMNS" ]] && (( COLUMNS > 0 && width > COLUMNS )) && width=$COLUMNS
+
+	for line in "${rows[@]}"; do
+		row=$((row + 1))
+		if (( row % 2 )); then
+			printf '%s\n' "$line"
+		else
+			padding=""
+			(( width > ${#line} )) && printf -v padding '%*s' "$((width - ${#line}))" ''
+			printf '%b%s%b\n' "$style" "$line$padding" "$RESET"
+		fi
+	done
+}
+
 # Like fzf, but shows paths with ~ and returns the full path
 # stdin: one path per line; args: fzf options
 # Sends two tab-separated columns (real path, display path) and shows only the second

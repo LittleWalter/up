@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="196" viewBox="0 0 620 196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
-<rect width="620" height="196" rx="8" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="248" viewBox="0 0 620 248" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+<rect width="620" height="248" rx="8" fill="#FFFFFF"/>
 <g fill="#333333" font-weight="bold"><text x="16" y="26">Style</text><text x="150" y="26">Sample</text><text x="372" y="26">Hex</text><text x="500" y="26">RGB</text></g>
 <path d="M16 38H604" stroke="#333333" stroke-opacity=".3"/>
 <text x="16" y="62" fill="#333333">DIR_CHANGE</text>
@@ -17,4 +17,8 @@
 <text x="16" y="178" fill="#333333">ERR</text>
 <rect x="146" y="163" width="192" height="21" fill="#CF222E"/><text x="150" y="178" fill="#FFFFFF">up: no such directory</text>
 <rect x="372" y="166" width="14" height="14" rx="3" fill="#CF222E"/><text x="394" y="178" fill="#333333">#CF222E bg</text><text x="500" y="178" fill="#333333">207, 34, 46</text>
+<text x="16" y="207" fill="#333333">STRIPE</text>
+<text x="150" y="207" fill="#333333">1</text><text x="174" y="207" fill="#333333">~/projects/up</text>
+<rect x="146" y="213" width="192" height="21" fill="#E5E5E6"/><text x="150" y="228" fill="#333333">2</text><text x="174" y="228" fill="#333333">~/Downloads</text>
+<rect x="372" y="216" width="14" height="14" rx="3" fill="#E5E5E6" stroke="#333333" stroke-opacity=".35"/><text x="394" y="228" fill="#333333">#E5E5E6 bg</text><text x="500" y="228" fill="#333333">229, 229, 230</text>
 </svg>

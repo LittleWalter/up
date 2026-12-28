@@ -34,6 +34,7 @@ Coming back to update the user interface after being annoyed enough.
         - [Catppuccin Frappé](./examples/themes/catppuccin_frappe.conf), [GitHub Light](./examples/themes/github_light.conf), and [One Light](./examples/themes/one_light.conf)
     - Added flag completion for `up` and `ph`, with descriptions in Zsh.
     - Added completion for `up_passthru` that hands off to the wrapped command’s own completion.
+    - Added row striping to the history and frequency lists, set with `_UP_STRIPE_STYLE` and `_UP_NO_STRIPES`, with a stripe color for every theme.
 * __Fixes:__
     - `install_man_pages.bash --system` now installs to `/usr/local/share/man/man1/` and skips `mandb` where it isn’t available (e.g., macOS). `--uninstall` still removes old copies from `/usr/share/man`.
     - User aliases (like `cat` → `bat`) no longer change what `up` runs, including `cd` aliases affecting `up -`.

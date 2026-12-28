@@ -712,6 +712,14 @@ Set ANSI styling for the current directory (\fBPWD\fR).
 .TP
 .B _UP_REGEX_STYLE
 Set ANSI styling for regex patterns.
+.TP
+.B _UP_STRIPE_STYLE
+Set ANSI styling for every second row of the history and frequency lists, and of the paths shown by \fB\-v\fR with \fB\-\-clear\fR or \fB\-\-prune\-hist\fR (Default: cyan). Rows are striped only when printing to a terminal.
+.sp
+For a background stripe, use a background color, e.g.: export _UP_STRIPE_STYLE="\\033[48;5;236m"
+.TP
+.B _UP_NO_STRIPES
+Disable row striping and keep the other styles (Default: \fBfalse\fR).
 .sp
 .SH RELATED COMMANDS
 .TP

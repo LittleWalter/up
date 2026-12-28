@@ -46,6 +46,8 @@ $ up -L
 $ up --list-freq
 ```
 
+Every second row is striped to make long lists easier to scan. See [Row Striping](configuration.md#row-striping) to change the color or turn it off.
+
 ## Jump to a Specific History Index
 
 To jump to an index, use the `-j` / `--jump-hist` flags:

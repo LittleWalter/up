@@ -51,6 +51,7 @@ _up::reset_styling() {
 	OLDPWD_STYLE=""
 	PWD_STYLE=""
 	REGEX_STYLE=""
+	STRIPE_STYLE=""
 	RESET=""
 }
 
@@ -219,5 +220,7 @@ else
 	OLDPWD_STYLE="${_UP_OLDPWD_STYLE:-${LIGHTGRAY:-\033[1;37m}}"
 	PWD_STYLE="${_UP_PWD_STYLE:-${LIGHTGREEN:-\033[0;32m}}"
 	REGEX_STYLE="${_UP_REGEX_STYLE:-${CYAN:-\033[0;36m}}"
+	STRIPE_STYLE="${_UP_STRIPE_STYLE:-\033[0;36m}"
+	[[ "${_UP_NO_STRIPES:-false}" == true ]] && STRIPE_STYLE=""
 	RESET="\033[0m"
 fi

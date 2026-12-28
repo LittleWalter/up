@@ -94,8 +94,10 @@ _up::prune_history() {
 	_up::lock_history || return "$ERR_ACCESS"
 
 	local -r temp_file="${LOG_FILE}.tmp"
-	local line entry_path
-	local line_number=0 header_printed=false
+	local line entry_path removed
+	local line_number=0 stripe=""
+	removed=()
+	[[ -t 1 ]] && stripe="$STRIPE_STYLE" # Only color what goes to a terminal
 
 	while IFS= read -r line || [[ -n "$line" ]]; do
 		line_number=$((line_number + 1))
@@ -103,13 +105,14 @@ _up::prune_history() {
 		if [[ -d "$entry_path" ]]; then
 			printf '%s\n' "$line" >&3
 		elif [[ "$verbose_mode" == true ]]; then
-			if [[ "$header_printed" == false ]]; then
-				echo "History Line: Invalid Path"
-				header_printed=true
-			fi
-			printf '%s: %s\n' "$line_number" "$entry_path"
+			removed+=("$line_number: $entry_path")
 		fi
 	done < "$LOG_FILE" 3>| "$temp_file"
+
+	if (( ${#removed[@]} )); then
+		echo "History Line: Invalid Path"
+		printf '%s\n' "${removed[@]}" | _up::stripe_rows "$stripe"
+	fi
 
 	if ! command mv -f "$temp_file" "$LOG_FILE"; then
 		_up::unlock_history
@@ -183,9 +186,11 @@ _up::clear_history() {
 
 	# Confirm before locking, so other shells aren't blocked at the prompt
 	if [[ "$verbose_mode" == true ]]; then
+		local stripe=""
+		[[ -t 1 ]] && stripe="$STRIPE_STYLE"
 		{
 			echo "Removing $removed_count $(_up::pluralize "entry" "$removed_count"):"
-			_up::split_history "$cutoff" old | _up::tildify_paths
+			_up::split_history "$cutoff" old | _up::tildify_paths | _up::stripe_rows "$stripe"
 		} | _up::page
 		_up::confirm "Confirm clear of path history entries$older_than" || return 0
 	fi
@@ -251,8 +256,8 @@ _up::print_history_size() {
 # Print the paths visited by frequency w/ pagination
 _up::print_paths_by_frequency() {
 	if [[ -f "$LOG_FILE" ]] && [[ "$(_up::history_count)" -ne 0 ]]; then
-		local -r most_freq_command="_up::print_help_label 'PATHS BY FREQUENCY'; command awk '{print substr(\$0, index(\$0, \$3))}' \"\$LOG_FILE\" | command sort | command uniq -c | command sort -nr"
-		_up::run_with_pagination "$most_freq_command"
+		local -r most_freq_command="command awk '{print substr(\$0, index(\$0, \$3))}' \"\$LOG_FILE\" | command sort | command uniq -c | command sort -nr"
+		_up::run_with_pagination "PATHS BY FREQUENCY" "$most_freq_command"
 	elif [[ "$(_up::history_count)" -eq 0 ]]; then
 		_up::print_msg "history file is empty…"
 	else
@@ -260,11 +265,18 @@ _up::print_paths_by_frequency() {
 	fi
 }
 
-# Runs an arbitrary command with pagination: $1=<command>
+# Runs an arbitrary command with pagination, striping its output
+# $1=<list title> $2=<command>
 _up::run_with_pagination() {
-	local -r base_command="$1"
+	local -r title="$1"
+	local -r base_command="$2"
+	local stripe=""
+	[[ -t 1 ]] && stripe="$STRIPE_STYLE" # Only color what goes to a terminal
 
-	eval "$base_command" | _up::tildify_paths | _up::page
+	{
+		_up::print_help_label "$title"
+		eval "$base_command" | _up::tildify_paths | _up::stripe_rows "$stripe"
+	} | _up::page
 	[[ "$HIST_ENABLED" == false ]] && { echo ""; _up::print_history_status; }
 }
 
@@ -276,8 +288,8 @@ _up::show_history() {
 		[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
 	elif [[ -f "$LOG_FILE" ]]; then
 		# Display a numbered list of history entries in reverse order
-		local -r base_history_command="_up::print_help_label 'PATH HISTORY'; command nl -b a <(command tac \"\$LOG_FILE\")"
-		_up::run_with_pagination "$base_history_command"
+		local -r base_history_command="command nl -b a <(command tac \"\$LOG_FILE\")"
+		_up::run_with_pagination "PATH HISTORY" "$base_history_command"
 	else
 		_up::print_msg "no history file available…"
 	fi
