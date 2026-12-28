@@ -279,7 +279,7 @@ The well-known, balanced slate-gray palette from the [Atom text editor](https://
 
 ![One Dark colors](./themes/previews/one_dark.svg)
 
-📄 [`one_dark.conf`](./themes/one_dark.conf), [`onehalf_dark.conf`](./themes/onehalf_dark.conf) · 🔗 Source: [One Dark](https://github.com/atom/one-dark-syntax).
+📄 [`one_dark.conf`](./themes/one_dark.conf), [`onehalf_dark.conf`](./themes/onehalf_dark.conf) · 🔗 Source: [One Dark](https://github.com/atom/one-dark-syntax), [One Half](https://github.com/sonph/onehalf)
 
 ### One Light
 
@@ -287,7 +287,7 @@ The light companion to One Dark, on a soft off-white. Close to `bat`’s OneHalf
 
 ![One Light (light) colors](./themes/previews/one_light.svg)
 
-📄 [`one_light.conf`](./themes/one_light.conf), [`onehalf_light.conf`](./themes/onehalf_light.conf) · 🔗 Source: [One Light](https://github.com/atom/one-light-syntax).
+📄 [`one_light.conf`](./themes/one_light.conf), [`onehalf_light.conf`](./themes/onehalf_light.conf) · 🔗 Source: [One Light](https://github.com/atom/one-light-syntax), [One Half](https://github.com/sonph/onehalf)
 
 ### Rosé Pine
 

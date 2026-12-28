@@ -20,14 +20,14 @@ Maybe I’ll get around to learning POSIX-compliant scripting for portability la
 
 ## December 2026
 
-Coming back to update the user interface after being annoyed enough.
+I came back to update the user interface after being annoyed enough. This time I built it with [Claude](https://en.wikipedia.org/wiki/Claude_(AI)), in something like [agile](https://en.wikipedia.org/wiki/Agile_software_development) [“pair programming”](https://en.wikipedia.org/wiki/Pair_programming): I described what I wanted, tried the results, and decided what stayed. Claude wrote much of the code, tests, and documentation, and was especially helpful with working out edge cases; I reviewed the code, ran the tests, and [dogfooded](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the scripts on Linux and macOS. The [SVG](https://en.wikipedia.org/wiki/SVG) images were iterated on through chat; I imagined what I wanted and gathered appropriately licensed FOSS and [Creative Commons](https://en.wikipedia.org/wiki/Creative_Commons_license) assets. However, I still wrote some of the Bash and docs manually.
 
 ### __[2026-12-27]__
 
 🌜 Late-night `<Tab>` mashing (and into the next day), plus a lot more colors.
 
 * __New:__
-    - 🎨 Added 14 themes, for a total of 37, which covers most of the popular ones (I think). Several are light, to balance out all the dark.
+    - 🎨 Added 14 themes, for a total of 37 (39 counting [OneHalf Dark](./examples/themes/onehalf_dark.conf) and [OneHalf Light](./examples/themes/onehalf_light.conf) from `bat`, which nearly duplicate One Dark and One Light), which covers most of the popular ones (I think). Several are light, to balance out all the dark.
         - [Zenburn](./examples/themes/zenburn.conf) and [Synthwave ’84](./examples/themes/synthwave_84.conf)
         - Material: [Default](./examples/themes/material.conf), [Darker](./examples/themes/material_darker.conf), [Lighter](./examples/themes/material_lighter.conf), [Palenight](./examples/themes/material_palenight.conf), and [Ocean](./examples/themes/material_ocean.conf)
         - Popular with `bat` users: [Snazzy](./examples/themes/snazzy.conf), [Visual Studio Dark+](./examples/themes/vscode_dark_plus.conf), [Coldark Dark](./examples/themes/coldark_dark.conf), and [Coldark Cold](./examples/themes/coldark_cold.conf)
@@ -44,6 +44,9 @@ Coming back to update the user interface after being annoyed enough.
     - Added a short description and source link under each theme preview in [`examples/README.md`](./examples/README.md).
     - Added SVG color swatches to the _Preview_ column of [`examples/themes/README.md`](./examples/themes/README.md).
     - Added [alias tests](./tests/up_alias_test.bats) for Bash and Zsh, and updated [`tests/README.md`](./tests/README.md).
+* __Tests:__
+    - Added [striping](./tests/up_stripe_test.bats) and [color](./tests/up_color_test.bats) tests.
+
 
 ### __[2026-12-26]__
 
