@@ -103,6 +103,20 @@ To turn off styling and display plaintext only, add the following line to `.bash
 export _UP_NO_STYLES=true
 ```
 
+### Turning Off Color
+
+To drop color but keep bold and underline, use `-N` / `--no-color` for a single run, or set [`NO_COLOR`](https://no-color.org) to any value:
+
+```bash
+up -N -l              # One run; also -lN
+NO_COLOR=1 up -F      # Same, through the environment
+export NO_COLOR=1     # Always (other programs honor this too)
+```
+
+In the `fzf` pickers, `up` then passes `--no-color`, which overrides the `--color` options in your `_UP_FZF_*` arrays and `FZF_DEFAULT_OPTS`. In your preview and key-binding commands, it changes `--color=always` to `--color=never` and `tree -C` to `tree -n`, and it sets `NO_COLOR` for them. Other ways of forcing color in a custom command, or preview commands set in `FZF_DEFAULT_OPTS`, may still show color.
+
+Like `-n`, `-N` goes in any position for `up` and `ph`, but must come before the command for `up_passthru`.
+
 ## Paging
 
 Help text (`up`, `ph`, and `up_passthru`) and history lists (`-l`, `-L`) use the first available of `bat`, `less`, `most`, or `more`. To pick your own, set `_UP_PAGER_PATH` to a command name or full path (without options). To always print directly, set `_UP_NO_PAGER`:

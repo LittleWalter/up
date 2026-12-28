@@ -55,6 +55,13 @@ _up::reset_styling() {
 	RESET=""
 }
 
+# Run with `eval` inside a function: gives it local copies of the color styles,
+# which `_up::apply_color_mode` can blank without changing the shell's settings
+_UP_LOCAL_COLORS='local NO_COLOR_MODE="${NO_COLOR_MODE:-false}"
+	local DIR_CHANGE_STYLE="$DIR_CHANGE_STYLE" ERR_STYLE="$ERR_STYLE"
+	local OLDPWD_STYLE="$OLDPWD_STYLE" PWD_STYLE="$PWD_STYLE"
+	local REGEX_STYLE="$REGEX_STYLE" STRIPE_STYLE="$STRIPE_STYLE"'
+
 # Initialize fzf options:
 # Ctrl-P toggles preview; Ctrl-J/Ctrl-K PGDN/PGUP in preview
 # Ctrl-L displays `ls` as a long list, in human-readable sizes, and in color

@@ -15,6 +15,7 @@
 | [`up_zsh_test.bats`](./up_zsh_test.bats) | 28 | The same core behavior in Zsh; skipped if `zsh` isn't installed |
 | [`up_alias_test.bats`](./up_alias_test.bats) | 15 | Hostile aliases in Bash and Zsh: jumps, help, history, `fzf` pickers, pager lookup, completion |
 | [`up_stripe_test.bats`](./up_stripe_test.bats) | 10 | Row striping in Bash and Zsh: padding, environment variables, plain output when piped |
+| [`up_color_test.bats`](./up_color_test.bats) | 14 | `NO_COLOR` and `-N` in Bash and Zsh: messages, stripes, `fzf` options, `up_passthru` |
 
 ## Requirements
 
@@ -45,7 +46,7 @@ bats tests --filter 'prune'           # Tests with matching names
 
 ## Keeping Your History Safe
 
-The history, Zsh, alias, and stripe tests use a temporary `HOME` and history log. The other files load your own configuration, so if you have history enabled, they may add temporary paths to your real log. To avoid that, run:
+The history, Zsh, alias, stripe, and color tests use a temporary `HOME` and history log. The other files load your own configuration, so if you have history enabled, they may add temporary paths to your real log. To avoid that, run:
 
 ```bash
 HOME="$(mktemp -d)" _UP_ENABLE_HIST=false _UP_CONFIG_FILE=/dev/null bats tests

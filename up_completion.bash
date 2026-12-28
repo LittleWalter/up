@@ -86,8 +86,8 @@ _up() {
 		local f
 		for f in $(compgen -W "--clear --ends-with --exact --fzf --fzf-freq --fzf-hist
 			--fzf-recent --help --hist-status --ignore-case --jump-hist --list-freq
-			--list-hist --no-pager --prune-hist --regex --size --starts-with --verbose
-			--version -c -e -f -F -h -H -i -j -l -L -m -n -p -r -R -s -S -v -V -x" -- "${COMP_WORDS[COMP_CWORD]}"); do
+			--list-hist --no-color --no-pager --prune-hist --regex --size --starts-with --verbose
+			--version -c -e -f -F -h -H -i -j -l -L -m -n -N -p -r -R -s -S -v -V -x" -- "${COMP_WORDS[COMP_CWORD]}"); do
 			COMPREPLY+=("$f ") # Trailing space, since `up` completes with `nospace`
 		done
 		((${#COMPREPLY[@]})) && return 0
@@ -165,6 +165,7 @@ if [[ -n "$ZSH_VERSION" ]]; then
 				{-S,--size}':Show history size'
 				{-h,--help}':Print help'
 				{-n,--no-pager}':Print without a pager'
+				{-N,--no-color}':Turn off color for this run'
 				{-v,--verbose}':Show more detail'
 				{-V,--version}':Print version'
 			)
@@ -187,6 +188,7 @@ if [[ -n "$ZSH_VERSION" ]]; then
 			{-l,--list}':List history by recency'
 			{-L,--list-freq}':List history by frequency'
 			{-n,--no-pager}':Print without a pager'
+			{-N,--no-color}':Turn off color for this run'
 			{-p,--prune}':Remove missing paths from history'
 			{-r,--recent}':Pick from recent paths in fzf'
 			{-s,--size}':Show history size'
@@ -198,11 +200,11 @@ if [[ -n "$ZSH_VERSION" ]]; then
 	compdef _ph_zsh ph
 
 	_up_passthru_zsh() {
-		# Skip a leading no-pager flag
-		if (( CURRENT > 2 )) && [[ "${words[2]}" == "-n" || "${words[2]}" == "--no-pager" ]]; then
+		# Skip leading output flags
+		while (( CURRENT > 2 )) && [[ "${words[2]}" =~ '^(-[nN]+|--no-pager|--no-color)$' ]]; do
 			shift words
 			(( CURRENT-- ))
-		fi
+		done
 
 		if (( CURRENT > 2 )); then
 			shift words
@@ -214,6 +216,7 @@ if [[ -n "$ZSH_VERSION" ]]; then
 				{-h,--help}':Print help'
 				{-H,--hist-status}':Show history logging status'
 				{-n,--no-pager}':Print without a pager'
+				{-N,--no-color}':Turn off color'
 				{-V,--version}':Print version'
 			)
 			_describe 'flag' flags
@@ -224,15 +227,17 @@ if [[ -n "$ZSH_VERSION" ]]; then
 	compdef _up_passthru_zsh up_passthru
 else
 	complete -W "--clear --fzf --fzf-freq --help --hist-status --jump --list
-		--list-freq --no-pager --prune --recent --size --verbose --version" ph
+		--list-freq --no-color --no-pager --prune --recent --size --verbose --version" ph
 
 	_up_passthru_bash() {
 		local cur="${COMP_WORDS[COMP_CWORD]}" start=1
-		[[ "${COMP_WORDS[1]}" == "-n" || "${COMP_WORDS[1]}" == "--no-pager" ]] && (( COMP_CWORD > 1 )) && start=2
+		while (( COMP_CWORD > start )) && [[ "${COMP_WORDS[start]}" =~ ^(-[nN]+|--no-pager|--no-color)$ ]]; do
+			start=$((start + 1))
+		done
 
 		if (( COMP_CWORD == start )); then
 			if [[ "$cur" == -* ]]; then
-				COMPREPLY=($(compgen -W "--help --hist-status --no-pager --version" -- "$cur"))
+				COMPREPLY=($(compgen -W "--help --hist-status --no-color --no-pager --version" -- "$cur"))
 			else
 				COMPREPLY=($(compgen -c -- "$cur"))
 			fi

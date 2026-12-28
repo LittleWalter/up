@@ -24,7 +24,12 @@ Print help.
 .TP
 .B \-n, --no-pager
 Print help and history lists directly, without a pager, for this invocation only.
-Also accepted by \fBph\fR, and by \fBup_passthru\fR as its first argument.
+Also accepted by \fBph\fR, and by \fBup_passthru\fR before the command.
+.TP
+.B \-N, --no-color
+Turn off color for this invocation only, including in \fBfzf\fR and its previews.
+Bold and underline remain.
+Also accepted by \fBph\fR, and by \fBup_passthru\fR before the command.
 .TP
 .B \-v, --verbose
 Print additional information about directory changes, etc.
@@ -692,6 +697,9 @@ Path to the history file (Default: \fB$HOME/.cache/up_history.log\fR).
 .B _UP_HISTSIZE
 Maximum number of history entries (Default: \fB250\fR)
 .SS OUTPUT ENVIRONMENT VARIABLES
+.TP
+.B NO_COLOR
+If set to any non-empty value, turn off color, as with \fB\-N\fR (SEE: https://no-color.org).
 .TP
 .B _UP_DIR_CHANGE_STYLE
 Set ANSI styling for the number of directories jumped.

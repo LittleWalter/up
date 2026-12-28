@@ -33,7 +33,8 @@ EOF
   -H, --hist-status  Display the status of history logging
   -V, --version      Print \`up --version\` information
   -h, --help         Print help
-  -n, --no-pager     Print help without a pager (must be the first flag)
+  -n, --no-pager     Print help without a pager (must come before the command)
+  -N, --no-color     Turn off color (must come before the command)
 EOF
 	_up::print_help_label "EXAMPLES"
 	command cat <<EOF
@@ -65,10 +66,12 @@ EOF
 up_passthru() {
 	# Only checked first, so the wrapped command keeps its own `-n` flags
 	local NO_PAGER="$NO_PAGER"
-	if [[ "$1" =~ ^(-n|--no-pager)$ ]]; then
-		NO_PAGER=true
+	eval "$_UP_LOCAL_COLORS"
+	while [[ "$1" =~ ^(-[nN]+|--no-pager|--no-color)$ ]]; do
+		_up::extract_output_flags "$1"
 		shift
-	fi
+	done
+	_up::apply_color_mode
 
 	# Process flags or print help if no args passed
 	if [[ "$1" =~ ^(-h|--help)$ ]] || [[ "$#" -eq 0 ]]; then
@@ -146,6 +149,7 @@ EOF
   -j, --jump         Jump to a path in history by its most recent index
   -l, --list         List the history of paths w/ pagination, ordered by recency
   -m, --fzf-freq     Open \`fzf\` for the most frequently visited historic paths
+  -N, --no-color     Turn off color for this run
   -n, --no-pager     Print directly, without a pager
   -p, --prune        Remove missing paths from history
   -r, --recent       Open \`fzf\` for recent valid paths by <integer>(min|h|d|m)
@@ -178,8 +182,10 @@ EOF
 ph() {
 	local NO_PAGER="$NO_PAGER" # Changes last for this invocation only
 	local UP_ARGS
-	_up::extract_no_pager_flag "$@"
+	eval "$_UP_LOCAL_COLORS"
+	_up::extract_output_flags "$@"
 	set -- "${UP_ARGS[@]}"
+	_up::apply_color_mode
 
 	local verbose_mode=${_UP_ALWAYS_VERBOSE:-false}
 	# Process flags

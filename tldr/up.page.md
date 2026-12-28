@@ -35,3 +35,7 @@
 - Remove missing paths from history:
 
 `up -p`
+
+- Run once without color:
+
+`up -N {{-l}}`

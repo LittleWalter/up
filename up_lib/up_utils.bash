@@ -53,11 +53,14 @@ _up::page() {
 		fi
 	fi
 
+	local bat_color=()
+	[[ "$NO_COLOR_MODE" == true ]] && bat_color=(--color=never)
+
 	local paginator
 	for paginator in "${paginators[@]}"; do
 		if [[ "$(_up::program_path "$paginator")" == /* ]]; then
 			case "${paginator##*/}" in # match on name, so full paths work
-				bat|batcat) command "$paginator" --style="plain" --wrap="never" ;;
+				bat|batcat) command "$paginator" --style="plain" --wrap="never" "${bat_color[@]}" ;;
 				less) command "$paginator" -R -S ;; # -R renders ANSI colors; -S scrolls sideways
 				*) command "$paginator" ;;
 			esac
@@ -67,23 +70,52 @@ _up::page() {
 	command cat # Fallback: No paginator available
 }
 
-# Removes `-n`/`--no-pager` from the args, wherever it appears, including in
-# combined flags like `-ln`. Sets NO_PAGER and UP_ARGS, so callers must declare
-# both as `local` to limit the effect to one invocation
-_up::extract_no_pager_flag() {
+# Handles the flags that change only how output looks, which can appear anywhere:
+# `-n`/`--no-pager` and `-N`/`--no-color`, alone or combined with other flags.
+# Sets NO_PAGER and NO_COLOR_MODE; the remaining arguments go to UP_ARGS
+_up::extract_output_flags() {
 	local arg
 	UP_ARGS=()
 	for arg in "$@"; do
 		case "$arg" in
 			--no-pager) NO_PAGER=true ;;
+			--no-color) NO_COLOR_MODE=true ;;
 			--*|*/) UP_ARGS+=("$arg") ;; # trailing slash means directory name
-			-*n*)
-				NO_PAGER=true
-				arg="${arg//n/}"
+			-*[nN]*)
+				[[ "$arg" == *n* ]] && NO_PAGER=true
+				[[ "$arg" == *N* ]] && NO_COLOR_MODE=true
+				arg="${arg//[nN]/}"
 				[[ "$arg" != "-" ]] && UP_ARGS+=("$arg")
 				;;
 			*) UP_ARGS+=("$arg") ;;
 		esac
+	done
+}
+
+# Blanks the color styles for this run if asked to, by flag or by a non-empty
+# NO_COLOR (https://no-color.org). Bold and underline stay. The caller must
+# first declare its own copies with: eval "$_UP_LOCAL_COLORS"
+_up::apply_color_mode() {
+	[[ -n "$NO_COLOR" ]] && NO_COLOR_MODE=true
+	[[ "$NO_COLOR_MODE" == true ]] || return 0
+	DIR_CHANGE_STYLE=""
+	ERR_STYLE=""
+	OLDPWD_STYLE=""
+	PWD_STYLE=""
+	REGEX_STYLE=""
+	STRIPE_STYLE=""
+}
+
+# Rewrites `fzf` options to draw without color, including preview and key-binding
+# commands that force it. $@=<fzf options>; the result goes to FZF_ARGS
+_up::decolor_fzf_options() {
+	local arg
+	FZF_ARGS=()
+	for arg in "$@"; do
+		arg="${arg//--color=always/--color=never}"
+		arg="${arg//--color always/--color never}"
+		arg="${arg//tree -C /tree -n }"
+		FZF_ARGS+=("$arg")
 	done
 }
 
@@ -194,8 +226,15 @@ _up::fzf_tilde() {
 
 	# For `reload(...)` bindings: reprint the list, keeping directories that still exist
 	local -r reload='while IFS= read -r l; do if [ -d "${l%%$(printf "\t")*}" ]; then printf "%s\n" "$l"; fi; done < "$_UP_FZF_LIST"'
+	local FZF_ARGS color_off=()
+	if [[ "$NO_COLOR_MODE" == true ]]; then
+		local -x NO_COLOR=1 # For previews and bindings, e.g., `rmd`
+		_up::decolor_fzf_options "$@"
+		set -- "${FZF_ARGS[@]}"
+		color_off=(--no-color) # Passed last, it overrides every `--color` option
+	fi
 	# `\fzf` skips aliases but, unlike `command`, still honors a wrapper function
-	selected=$(_UP_FZF_LIST="$list" _UP_FZF_RELOAD="$reload" \fzf "$@" --delimiter=$'\t' --with-nth=2 < "$list")
+	selected=$(_UP_FZF_LIST="$list" _UP_FZF_RELOAD="$reload" \fzf "$@" --delimiter=$'\t' --with-nth=2 "${color_off[@]}" < "$list")
 	rc=$?
 	command rm -f "$list"
 	(( rc == 0 )) || return "$rc"
