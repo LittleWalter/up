@@ -275,11 +275,11 @@ A darker, warmer spin on Nord.
 
 ### One Dark
 
-The well-known, balanced slate-gray palette from the [Atom text editor](https://en.wikipedia.org/wiki/Atom_(text_editor)) (now discontinued). Also matches the colors of `bat`’s OneHalfDark.
+The well-known, balanced slate-gray palette from the [Atom text editor](https://en.wikipedia.org/wiki/Atom_(text_editor)) (now discontinued). Also mostly matches the colors of `bat`’s OneHalfDark.
 
 ![One Dark colors](./themes/previews/one_dark.svg)
 
-📄 [`one_dark.conf`](./themes/one_dark.conf) · 🔗 Source: [One Dark](https://github.com/atom/one-dark-syntax).
+📄 [`one_dark.conf`](./themes/one_dark.conf), [`onehalf_dark.conf`](./themes/onehalf_dark.conf) · 🔗 Source: [One Dark](https://github.com/atom/one-dark-syntax).
 
 ### One Light
 
@@ -287,7 +287,7 @@ The light companion to One Dark, on a soft off-white.
 
 ![One Light (light) colors](./themes/previews/one_light.svg)
 
-📄 [`one_light.conf`](./themes/one_light.conf) · 🔗 Source: [One Light](https://github.com/atom/one-light-syntax). Close to `bat`’s OneHalfLight.
+📄 [`one_light.conf`](./themes/one_light.conf), [`onehalf_light.conf`](./themes/onehalf_light.conf) · 🔗 Source: [One Light](https://github.com/atom/one-light-syntax). Close to `bat`’s OneHalfLight.
 
 ### Rosé Pine
 
@@ -311,7 +311,7 @@ Bright and cheerful, known to `bat` users as Sublime Snazzy.
 
 ![Snazzy colors](./themes/previews/snazzy.svg)
 
-📄 [`snazzy.conf`](./themes/snazzy.cconf) · 🔗 Source: [hyper-snazzy](https://github.com/sindresorhus/hyper-snazzy)
+📄 [`snazzy.conf`](./themes/snazzy.conf) · 🔗 Source: [hyper-snazzy](https://github.com/sindresorhus/hyper-snazzy)
 
 ### Solarized Dark
 

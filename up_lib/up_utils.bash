@@ -57,8 +57,8 @@ _up::page() {
 	for paginator in "${paginators[@]}"; do
 		if [[ "$(_up::program_path "$paginator")" == /* ]]; then
 			case "${paginator##*/}" in # match on name, so full paths work
-				bat|batcat) command "$paginator" --style="plain" ;;
-				less) command "$paginator" -R ;; # -R renders ANSI colors
+				bat|batcat) command "$paginator" --style="plain" --wrap="never" ;;
+				less) command "$paginator" -R -S ;; # -R renders ANSI colors; -S scrolls sideways
 				*) command "$paginator" ;;
 			esac
 			return

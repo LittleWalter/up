@@ -49,8 +49,8 @@ To compare all themes on one page, see [Theme Previews](../README.md#theme-previ
 | Night Owl | 📄 [`night_owl.conf`](night_owl.conf) | [![Night Owl colors](previews/swatches/night_owl.svg)](previews/night_owl.svg) | 🔗 [Night Owl](https://github.com/sdras/night-owl-vscode-theme) |
 | Nord | 📄 [`nord.conf`](nord.conf) | [![Nord colors](previews/swatches/nord.svg)](previews/nord.svg) | 🔗 [Nord](https://github.com/nordtheme/nord) |
 | Nordic | 📄 [`nordic.conf`](nordic.conf) | [![Nordic colors](previews/swatches/nordic.svg)](previews/nordic.svg) | 🔗 [nordic.nvim](https://github.com/AlexvZyl/nordic.nvim) |
-| One Dark | 📄 [`one_dark.conf`](one_dark.conf) | [![One Dark colors](previews/swatches/one_dark.svg)](previews/one_dark.svg) | 🔗 [One Dark](https://github.com/atom/one-dark-syntax) |
-| One Light | 📄 [`one_light.conf`](one_light.conf) | [![One Light colors](previews/swatches/one_light.svg)](previews/one_light.svg) | 🔗 [One Light](https://github.com/atom/one-light-syntax) |
+| One Dark | 📄 [`one_dark.conf`](one_dark.conf), [`onehalf_dark.conf`](onehalf_dark.conf) | [![One Dark colors](previews/swatches/one_dark.svg)](previews/one_dark.svg) | 🔗 [One Dark](https://github.com/atom/one-dark-syntax), [One Half](https://github.com/sonph/onehalf) |
+| One Light | 📄 [`one_light.conf`](one_light.conf), [`onehalf_light.conf`](onehalf_light.conf) | [![One Light colors](previews/swatches/one_light.svg)](previews/one_light.svg) | 🔗 [One Light](https://github.com/atom/one-light-syntax), [One Half](https://github.com/sonph/onehalf) |
 | Rose Piné | 📄 [`rose_pine.conf`](rose_pine.conf) | [![Rosé Pine colors](previews/swatches/rose_pine.svg)](previews/rose_pine.svg) | 🔗 [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
 | Rose Piné Dawn (light) | 📄 [`rose_pine_dawn.conf`](rose_pine_dawn.conf) | [![Rosé Pine Dawn (light) colors](previews/swatches/rose_pine_dawn.svg)](previews/rose_pine_dawn.svg) | 🔗 [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
 | Snazzy | 📄 [`snazzy.conf`](snazzy.conf) | [![Snazzy colors](previews/swatches/snazzy.svg)](previews/snazzy.svg) | 🔗 [hyper-snazzy](https://github.com/sindresorhus/hyper-snazzy) |
