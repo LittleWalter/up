@@ -84,10 +84,10 @@ _up() {
 	# Flag completion (Bash; Zsh handles flags in `_up_zsh`)
 	if [[ "${COMP_WORDS[COMP_CWORD]}" == -* ]]; then
 		local f
-		for f in $(compgen -W "--clear --ends-with --exact --fzf --fzf-freq --fzf-hist
+		for f in $(compgen -W "--clear --ends-with --env --exact --fzf --fzf-freq --fzf-hist
 			--fzf-recent --help --hist-status --ignore-case --jump-hist --list-freq
 			--list-hist --no-color --no-pager --prune-hist --regex --size --starts-with --verbose
-			--version -c -e -f -F -h -H -i -j -l -L -m -n -N -p -r -R -s -S -v -V -x" -- "${COMP_WORDS[COMP_CWORD]}"); do
+			--version -c -e -E -f -F -h -H -i -j -l -L -m -n -N -p -r -R -s -S -v -V -x" -- "${COMP_WORDS[COMP_CWORD]}"); do
 			COMPREPLY+=("$f ") # Trailing space, since `up` completes with `nospace`
 		done
 		((${#COMPREPLY[@]})) && return 0
@@ -103,7 +103,7 @@ _up() {
 	local basenames=() dir flag basename candidate
 
 	# List of flags (and combos) that should not trigger completions
-	local no_completion_flags=(-h --help -f -vf -fv --fzf -F -vF -Fv --fzf-hist -H --hist-status -L --list-freq -R -vR -Rv --fzf-recent -S --size -c -vc --clear -j --jump-hist -l --list-hist -m -vm -mv --fzf-freq -p -vp -pv --prune-hist -cv)
+	local no_completion_flags=(-E --env -h --help -f -vf -fv --fzf -F -vF -Fv --fzf-hist -H --hist-status -L --list-freq -R -vR -Rv --fzf-recent -S --size -c -vc --clear -j --jump-hist -l --list-hist -m -vm -mv --fzf-freq -p -vp -pv --prune-hist -cv)
 
 	# If the previous word is a flag from the no_completion_flags list, skip completions
 	for flag in "${no_completion_flags[@]}"; do
@@ -148,6 +148,7 @@ if [[ -n "$ZSH_VERSION" ]]; then
 			local -a flags
 			flags=(
 				{-e,--ends-with}':Jump to a directory ending with a string'
+				{-E,--env}':Print environment variable settings'
 				{-f,--fzf}':Pick an ancestor in fzf'
 				{-i,--ignore-case}':Case-insensitive regex match'
 				{-r,--regex}':Jump to a directory matching a regex'

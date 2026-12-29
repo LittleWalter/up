@@ -1,5 +1,5 @@
 .\" Man page for up(1): change to ancestor directories and track path history.
-.TH up 1 "December 27, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
+.TH up 1 "December 28, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
 .SH NAME
 up \(em navigate ancestor directories and path histories with ease: a versatile companion to the built-in cd command
 .sp
@@ -15,6 +15,13 @@ Navigate upward by specifying an ancestor index, jump to directories by name or 
 Whether traversing deeply nested directory trees, switching between projects, or revisiting frequently used locations, \fBup\fR makes directory navigation faster and more convenient.
 .sp
 .SH OPTIONS
+.TP
+.B \-E, --env
+Print the environment variables that \fBup\fR reads, with the values in effect, then exit.
+Each is marked as set (by your shell or the configuration file) or default.
+Style variables show their escape code and a line of sample text drawn with it.
+Also listed are \fBNO_COLOR\fR, the XDG base directories, and \fBFZF_DEFAULT_OPTS\fR.
+With \fB\-N\fR or \fBNO_COLOR\fR, the samples are plain.
 .TP
 .B \-V, --version
 Print version and the last-changed date.
@@ -189,6 +196,9 @@ Jump to nearest directory matching 'src' (regex).
 .TP
 .B up -i 'logs$'
 Jump to nearest directory ending with 'logs' (ignore case).
+.TP
+.B up -E
+Check your settings and preview your colors.
 .TP
 .B up -eiv logs
 Equivalent to previous example but with verbose output.
@@ -444,6 +454,7 @@ The script completes ancestor directories for \fBup\fR and flags for \fBup\fR an
 .SH ENVIRONMENT
 .TP
 Place environment variables within .bashrc, .zshrc, or .zshenv.
+Run \fBup \-E\fR to see the values in effect.
 .TP
 .B _UP_ALWAYS_VERBOSE
 Controls whether directory change information is always printed (Default: \fIfalse\fR).

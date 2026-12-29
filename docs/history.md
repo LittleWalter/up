@@ -2,7 +2,7 @@
 
 # Path History (Optional)
 
-![How up fits with cd, zoxide, and path history](../assets/up_penrose_triangle.svg "The Penrose triangle, a.k.a. the Penrose tribar")
+![How up fits with cd, zoxide, and path history](../assets/up_penrose_triangle.svg "The Penrose triangle, a.k.a. the Penrose tribar or the impossible triangle")
 
 ## Enable Path History
 
@@ -20,6 +20,16 @@ Export the `_UP_HISTFILE` and `_UP_HISTSIZE` to your preferred path and maximum 
 export _UP_HISTFILE="$XDG_CACHE_HOME/up/up_path_history.log"
 export _UP_HISTSIZE=1000
 ```
+
+> [!TIP]
+> **Configuration File**
+>
+> Keep your shell configuration clean by avoiding a large list of `up`-specific environment variables. Instead, put them in a dedicated configuration file, such as:
+> ```sh
+> ~/.config/shell/up/up_settings.conf
+> ```
+>
+> Refer to the [example configurations](../examples/README.md) for more information, or take a look at the [full sample configuration](../examples/up_settings.conf).
 
 ## Exclude Paths from History
 

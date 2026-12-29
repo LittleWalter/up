@@ -28,8 +28,11 @@ The [SVG](https://en.wikipedia.org/wiki/SVG) images were iterated on through cha
 
 ### __[2026-12-28]__
 
+* __New:__
+    - Added `-E` / `--env` to list the environment variables in effect, with color samples for the style variables, plus [tests](./tests/up_env_test.bats).
 * __Documentation__:
-    - [`docs/history.md`](./docs/history.md): Added illustration of how history-related tools work together using a [Penrose triangle](https://en.wikipedia.org/wiki/Penrose_triangle).
+    - [`docs/history.md`](./docs/history.md): Added illustration of how history-related tools work together using a [Penrose triangle](https://en.wikipedia.org/wiki/Penrose_triangle). Though, the slogan of “One loop, never stuck” needs to be revised by the marketing department.
+    - [`docs/history.md`](./docs/history.md): Added an illustration showing how the history-related tools work together, using a [Penrose triangle](https://en.wikipedia.org/wiki/Penrose_triangle). The slogan, “One loop, never stuck,” is still awaiting approval from the marketing department.
 
 ### __[2026-12-27]__
 
@@ -356,7 +359,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
     - [ ] `-?` / `--find`: Search path history as a convenience for grepping
     - [ ] `--remove`: Remove path history by index, range, or regex w/ confirmation
     - [ ] `--force`: Skip confirmation
-    - [ ] `--env`: Display relevant environment variables
+    - [x] `-E` / `--env`: Display relevant environment variables
 - [ ] Add more color to output
     - [ ] Lists should stripe path history to increase readability
     - [ ] Add color to `-h` / `--help` output just like `bat`!
@@ -367,7 +370,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 - [x] More tests and bug fixes
 - [x] Improve and reorganize the documentation
 - [x] Add optional `rmd` script so that `fzf` can safely delete paths
-- [ ] Add more tab completions for flags — the surface area of script is fairly large!
+- [x] Add more tab completions for flags — the surface area of these scripts are fairly large!
 
 #### March 2025
 

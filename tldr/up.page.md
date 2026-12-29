@@ -39,3 +39,7 @@
 - Run once without color:
 
 `up -N {{-l}}`
+
+- Show your settings, with color samples:
+
+`up -E`

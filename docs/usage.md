@@ -173,6 +173,10 @@ export _UP_FZF_PWDOPTS
 
 For inspiration, check out this [detailed `fzf` guide](https://thevaluable.dev/practical-guide-fzf-example/).
 
+## Check Your Settings
+
+`up -E` / `up --env` lists the environment variables in effect, with color samples for the styles. See [Checking Your Settings](configuration.md#checking-your-settings).
+
 ## Verbose Mode
 
 Just like the `cd` command, `up` will generally not output text upon successful execution.

@@ -87,6 +87,7 @@ EOF
 EOF
 	_up::print_help_label "FLAGS"
 	command cat <<EOF
+  -E, --env      Print environment variable settings and style samples
   -V, --version  Print version number, last-changed date, and exit
   -h, --help     Print help and exit
   -n, --no-pager Print directly, without a pager
@@ -127,6 +128,7 @@ EOF
   up -R 1h       Open \`fzf\` for valid paths accessed in the last hour
   up --clear     Clear all history entries without confirmation
   up -vc 2d      List history entries older than 2 days, confirm before clearing
+  up -E          Check your settings and preview your colors
 EOF
 	_up::print_help_label "EDGE CASES"
 	command cat <<EOF
@@ -143,6 +145,8 @@ EOF
 	fi
 	_up::print_help_label "ENVIRONMENT"
 	command cat <<EOF
+  Run \`up -E\` to see the values in effect.
+
   _UP_ALWAYS_VERBOSE  Always print change directory information (Default: false)
   _UP_CONFIG_FILE     Path to the optional \`up\` configuration file
                         (Set as: $(_up::tildify_path "$config_path"))
@@ -554,6 +558,8 @@ up() {
 	eval "$_UP_LOCAL_COLORS"
 	_up::extract_output_flags "$@"
 	set -- "${UP_ARGS[@]}"
+	local configured_styles=("$DIR_CHANGE_STYLE" "$ERR_STYLE" "$OLDPWD_STYLE"
+		"$PWD_STYLE" "$REGEX_STYLE" "$STRIPE_STYLE") # For `--env`, before blanking
 	_up::apply_color_mode
 
 	# Check if `cd` is available
@@ -591,6 +597,10 @@ up() {
 			case "$1" in
 				-h|--help)
 					_up::print_help | _up::page
+					return 0 # Don't bother shifting args, just exit
+					;;
+				-E|--env)
+					_up::print_env "${configured_styles[@]}" | _up::page
 					return 0 # Don't bother shifting args, just exit
 					;;
 				-V|--version)
@@ -695,6 +705,10 @@ up() {
 						case "$char" in
 							h) # Help nested in the shortened flags
 								_up::print_help | _up::page
+								return 0
+								;;
+							E)
+								_up::print_env "${configured_styles[@]}" | _up::page
 								return 0
 								;;
 							l)

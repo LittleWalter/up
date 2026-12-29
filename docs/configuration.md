@@ -6,6 +6,25 @@
 
 For a complete list of available environment variables and their default values, refer to `up --help` or consult the optional man page.
 
+## Checking Your Settings
+
+Use `-E` / `--env` to see what `up` is using right now:
+
+```sh
+up -E
+up --env -n    # Without the pager
+```
+
+It lists every variable `up` reads, the value in effect, and whether it is set (by your shell or the configuration file) or a default. Style variables also show a line of sample text, which makes it quick to try out a theme. An excerpt:
+
+```text
+  _UP_HISTSIZE            250  (default)
+  _UP_PWD_STYLE           \033[0;32m  (default)
+      sample: pwd: ~/projects
+```
+
+In your terminal, the sample is drawn in that style, unless color is off (`-N` or `NO_COLOR`). Most settings are read when `up` loads, so reload your shell after changing one.
+
 ## **Option 1:** Add to Your Shell Configuration
 
 Define environment variables directly in your shell configuration file (`.bashrc`, `.zshrc`, or `.zshenv`). This approach integrates seamlessly into your existing shell setup:

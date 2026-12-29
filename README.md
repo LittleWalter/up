@@ -103,15 +103,30 @@ echo 'source ~/.local/share/shell/up/up_completion.bash' >> ~/.zshrc
 ## ⌨ Usage
 
 ```sh
+# Basic navigation
 up              # Parent directory
 up 3            # Up three levels
 up src          # Nearest ancestor named src (try up <tab>)
+up -f           # Pick an ancestor w/ fzf
+up -v 2         # Show where you came from and landed
 up -r SSD       # Nearest ancestor matching a regex
 up -i ssd       # Same, ignoring case
-up -f           # Pick an ancestor with fzf
-up -v 2         # Show where you came from and landed
+
+# Mirroring `cd` behavior
 up -            # Previous directory
+up ~            # HOME directory
+
+# Path history (if enabled)
+up -l           # List path history by recency
+up -F           # Same, but w/ fzf
+ph              # Same, but calling w/ path history wrapper 
+up -L           # List path history by frequency
+up -m           # Same, but w/ fzf
+ph -m           # Same, just a synonym
+
+# More information
 up --help       # Every flag and environment variable
+up -E           # Show your settings w/ color samples
 ```
 
 More examples, aliases, and `fzf` options: **[Usage guide](docs/usage.md)**

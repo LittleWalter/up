@@ -11,7 +11,7 @@
 ### Non-environment constants: avoid magic values in logic ######################
 
 _UP_VERSION="1.1.0"
-_UP_CHANGED_DATE="December 27, 2026"
+_UP_CHANGED_DATE="December 28, 2026"
 
 EXIT_SUCCESS=0
 EXIT_FAILURE=1
@@ -231,3 +231,121 @@ else
 	[[ "${_UP_NO_STRIPES:-false}" == true ]] && STRIPE_STYLE=""
 	RESET="\033[0m"
 fi
+
+### `up -E`/`--env`: report the settings in effect ##############################
+
+# One `name  value  (note)` row: $1=<name> $2=<value> $3=<note>
+_up::env_row() {
+	printf '  %-24s%s  (%s)\n' "$1" "$2" "$3"
+}
+
+# Whether a variable was set (by the shell or config file): $1=<name>
+_up::env_origin() {
+	local is_set="" value=""
+	eval "is_set=\${$1+x} value=\"\${$1-}\""
+	if [[ -z "$is_set" ]]; then
+		echo "default"
+	elif [[ -z "$value" ]]; then
+		echo "empty, using default"
+	else
+		echo "set"
+	fi
+}
+
+# Row for a single value. Some are only read when `up` is loaded, so also flag
+# a variable that has changed since then
+# $1=<name> $2=<value in effect> $3=<"loaded" if only read at load time>
+_up::env_value() {
+	local note value=""
+	note=$(_up::env_origin "$1")
+	eval "value=\"\${$1-}\""
+	if [[ "$3" == loaded && "$note" == set && "$value" != "$2" ]]; then
+		note="changed since loading: reload \`up\` to apply"
+	fi
+	_up::env_row "$1" "$2" "$note"
+}
+
+# Every element of an array setting: $1=<name> $2..=<elements in effect>
+_up::env_array() {
+	local -r name="$1"
+	shift
+	local note="default" element
+	eval "[[ -n \"\${$name+x}\" ]] && note=set"
+	_up::env_row "$name" "$# $(_up::pluralize "item" "$#")" "$note"
+	for element in "$@"; do
+		printf '      %s\n' "$element"
+	done
+}
+
+# A style variable: its escape code, then sample text drawn with it
+# $1=<name> $2=<configured style> $3=<style for this run> $4=<sample text>
+_up::env_style() {
+	local -r name="$1" configured="$2" active="$3" sample="$4"
+	local -r code="${configured//$'\033'/\\033}" # Print real ESC bytes visibly
+	local note value=""
+	note=$(_up::env_origin "$name")
+	eval "value=\"\${$name-}\""
+
+	if [[ "${_UP_NO_STYLES:-false}" == true ]]; then
+		note="$note, off: _UP_NO_STYLES"
+	elif [[ "$name" == _UP_STRIPE_STYLE && "${_UP_NO_STRIPES:-false}" == true ]]; then
+		note="$note, off: _UP_NO_STRIPES"
+	elif [[ "$note" == set && "$value" != "$configured" ]]; then
+		note="changed since loading: reload \`up\` to apply"
+	fi
+
+	_up::env_row "$name" "${code:-none}" "$note"
+	printf '      sample: %b%s%b\n' "$active" "$sample" "${active:+$RESET}"
+}
+
+# Lists every environment variable `up` reads, with the values in effect.
+# Call after `_up::apply_color_mode`, passing the styles as they were before it:
+# $1=<dir change> $2=<error> $3=<OLDPWD> $4=<PWD> $5=<regex> $6=<stripe>
+_up::print_env() {
+	local -r config_file="${_UP_CONFIG_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/up/up_settings.conf}"
+	local config_note no_color_note="not set"
+	config_note=$(_up::env_origin _UP_CONFIG_FILE)
+	[[ -f "$config_file" ]] || config_note="$config_note, file not found"
+	[[ -n "${NO_COLOR+x}" ]] && no_color_note="empty, ignored"
+	[[ -n "$NO_COLOR" ]] && no_color_note="set, color is off"
+
+	_up::print_help_label "GENERAL" true
+	_up::env_value _UP_ALWAYS_VERBOSE "${_UP_ALWAYS_VERBOSE:-false}"
+	_up::env_row _UP_CONFIG_FILE "$(_up::tildify_path "$config_file")" "$config_note"
+	_up::env_value _UP_NO_PAGER "${_UP_NO_PAGER:-false}"
+	_up::env_row _UP_PAGER_PATH "${PAGER_PATH:-auto-detect}" "$(_up::env_origin _UP_PAGER_PATH)"
+
+	_up::print_help_label "PWD NAVIGATION"
+	_up::env_value _UP_ALWAYS_IGNORE_CASE "${_UP_ALWAYS_IGNORE_CASE:-false}"
+	_up::env_value _UP_REGEX_DEFAULT "${_UP_REGEX_DEFAULT:-false}"
+	_up::env_array _UP_FZF_PWDOPTS "${FZF_PWDOPTS[@]}"
+
+	_up::print_help_label "PATH HISTORY"
+	_up::env_value _UP_ENABLE_HIST "$HIST_ENABLED" loaded
+	if (( ${#_UP_EXCLUDED_PATHS[@]} )); then
+		_up::env_array _UP_EXCLUDED_PATHS "${_UP_EXCLUDED_PATHS[@]}" | _up::tildify_paths
+	else
+		_up::env_row _UP_EXCLUDED_PATHS "none" "$(_up::env_origin _UP_EXCLUDED_PATHS)"
+	fi
+	_up::env_array _UP_FZF_HISTOPTS "${FZF_HISTOPTS[@]}"
+	_up::env_row _UP_HISTFILE "$(_up::tildify_path "$LOG_FILE")" "$(_up::env_origin _UP_HISTFILE)"
+	_up::env_value _UP_HISTSIZE "$LOG_SIZE" loaded
+
+	_up::print_help_label "OUTPUT STYLING"
+	_up::env_row NO_COLOR "${NO_COLOR:--}" "$no_color_note"
+	_up::env_value _UP_NO_STYLES "${_UP_NO_STYLES:-false}"
+	_up::env_value _UP_NO_STRIPES "${_UP_NO_STRIPES:-false}"
+	[[ "$NO_COLOR_MODE" == true ]] && echo "  Color is off for this run, so samples are plain."
+	_up::env_style _UP_DIR_CHANGE_STYLE "$1" "$DIR_CHANGE_STYLE" "jumped 2 dirs"
+	_up::env_style _UP_ERR_STYLE "$2" "$ERR_STYLE" "unknown flag: -z"
+	_up::env_style _UP_OLDPWD_STYLE "$3" "$OLDPWD_STYLE" "old: ~/projects/up/tests"
+	_up::env_style _UP_PWD_STYLE "$4" "$PWD_STYLE" "pwd: ~/projects"
+	_up::env_style _UP_REGEX_STYLE "$5" "$REGEX_STYLE" "'^proj'"
+	_up::env_style _UP_STRIPE_STYLE "$6" "$STRIPE_STYLE" "     2  2026-12-28 15:23:00 ~/projects/up  "
+
+	_up::print_help_label "RELATED (used by the shell and other tools)"
+	_up::env_row XDG_CONFIG_HOME "$(_up::tildify_path "${XDG_CONFIG_HOME:-$HOME/.config}")" "$(_up::env_origin XDG_CONFIG_HOME)"
+	_up::env_row XDG_CACHE_HOME "$(_up::tildify_path "${XDG_CACHE_HOME:-$HOME/.cache}")" "$(_up::env_origin XDG_CACHE_HOME)"
+	_up::env_row FZF_DEFAULT_OPTS "${FZF_DEFAULT_OPTS:-none}" "$(_up::env_origin FZF_DEFAULT_OPTS)"
+	echo -e "\nMost settings are read when \`up\` loads: reload your shell after changing one."
+}
