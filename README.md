@@ -5,6 +5,8 @@
 </h1>
 -->
 
+📜 **Contents:** [Features](#-key-features) · [Installation](#-installation) · [Usage](#-usage) · [Path History](#-path-history-optional) · [Configuration](#-configuration) · [Uninstalling](#-uninstalling)
+
 ![Penrose stairs showing up and ph commands](assets/up_penrose_stairs.svg "The Penrose stairs, a.k.a. the impossible staircase")
 
 <div align="center">
@@ -23,7 +25,7 @@
 
 ![vhs animation showing the up script in action](assets/up_vhs_demo_animation.gif "See `up` in action using charmbracelet’s `vhs` tool in Bash!")
 
-*Animated GIF generated programmatically with [`vhs`](https://github.com/charmbracelet/vhs).*
+📼 *Animated GIF generated programmatically with [`vhs`](https://github.com/charmbracelet/vhs).*
 
 <details>
 <summary><b>Zsh Demo</b></summary>
@@ -33,8 +35,6 @@
 *Animated GIF captured manually with [LICEcap](https://www.cockos.com/licecap/).*
 
 </details>
-
-📜 **Contents:** [Features](#-key-features) · [Installation](#-installation) · [Usage](#-usage) · [Path History](#-path-history-optional) · [Configuration](#-configuration) · [Uninstalling](#-uninstalling)
 
 ## ⭐ Key Features
 
@@ -133,7 +133,12 @@ up -E           # Show your settings w/ color samples
 
 More examples, aliases, and `fzf` options: **[Usage guide](docs/usage.md)**
 
+<details>
+<summary>⛶ <b>`up --help` Screenshot</b></summary>
+
 ![up --help screenshot](assets/up_help_screenshot.jpg "`up --help` has detailed usage information")
+
+</details>
 
 ## 🕘 Path History (Optional)
 

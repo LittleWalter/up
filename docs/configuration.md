@@ -1,5 +1,7 @@
 [← Back to the main README](../README.md)
 
+📜 **Contents:** [Check Settings](#check-your-settings) · [Shell Config](#option-1-add-to-your-shell-configuration) · [Settings File](#option-2-specify-a-configuration-file) · [Output Style Environment Variables](#output-style-environment-variables) · [Paging](#paging)
+
 # Configuration
 
 `up` offers two straightforward methods to configure environment variables: directly in your shell configuration or through an optional configuration file.

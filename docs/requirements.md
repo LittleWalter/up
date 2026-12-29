@@ -1,10 +1,10 @@
 [← Back to the main README](../README.md)
 
+📜 **Contents:** [Shell](#shell) · [Standard Tools](#standard-tools) · [Optional Tools](#optional-tools) · [Terminal Emulators](#terminal-emulators) · [Development](#development)
+
 # Requirements
 
 What `up` needs, what’s optional, and which terminals work nicely with it.
-
-📜 **Contents:** [Shell](#shell) · [Standard Tools](#standard-tools) · [Optional Tools](#optional-tools) · [Terminal Emulators](#terminal-emulators) · [Development](#development)
 
 ## Shell
 
@@ -12,8 +12,8 @@ What `up` needs, what’s optional, and which terminals work nicely with it.
 
 | Shell | Tested with |
 | --- | --- |
-| `bash` | `5.3.20` |
-| `zsh` | `5.9` |
+| [`bash`](https://www.gnu.org/software/bash/) | `5.3.20` |
+| [`zsh`](https://www.zsh.org/) | `5.9` |
 
 In Zsh, tab completion needs `compinit` and `bashcompinit` loaded before `up.bash` and `up_completion.bash`. See [Installation](../README.md#-installation).
 
@@ -108,7 +108,7 @@ Any ANSI-compatible terminal should work. Only **Alacritty** and **WezTerm** hav
 | Terminal | Platforms | Notes | Official |
 | --- | --- | --- | --- |
 | Rex | macOS, Linux server, iOS client | Free terminal and multiplexer built on `libghostty` (which is MIT-licensed); no license published for Rex itself | [Site](https://superlogical.com/) |
-| Terminal.app | macOS | Default on macOS. It looks pretty awful, but it’ll get Homebrew installed, and then another terminal | [Guide](https://support.apple.com/guide/terminal/welcome/mac) |
+| Terminal.app | macOS | Default on macOS. It looks pretty awful, but perfect for installing [Homebrew](https://brew.sh/), then another terminal | [Guide](https://support.apple.com/guide/terminal/welcome/mac) |
 
 ## Development
 

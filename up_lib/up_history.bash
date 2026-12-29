@@ -9,8 +9,12 @@
 
 # Prints the history logging status
 _up::print_history_status() {
-	[[ "$HIST_ENABLED" == true ]] && _up::print_msg "history enabled at: $LOG_FILE (max size $LOG_SIZE)" && return 0
-	_up::print_msg "history disabled; set \`export _UP_ENABLE_HIST=true\` in shell config"
+	if [[ "$HIST_ENABLED" == true ]]; then
+		local -r log_file_formatted="$PWD_STYLE$(_up::tildify_path "$LOG_FILE")$RESET"
+		_up::print_msg "history enabled at: $log_file_formatted (max size $LOG_SIZE)"
+	else
+		_up::print_msg "history disabled; set \`export _UP_ENABLE_HIST=true\` in shell config"
+	fi
 }
 
 # Add a new entry to the history log, or skip if in the excluded paths array

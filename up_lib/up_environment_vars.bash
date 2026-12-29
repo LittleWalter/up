@@ -92,7 +92,7 @@ _up::initialize_fzf_options() {
 		--height=50%
 		--layout=reverse
 		--prompt="󰜊 Path: "
-		--header="cd 󰌑   ^P   󱊷 /^C   Missing Paths Omitted"
+		--header="cd 󰌑   ^P   󱊷 󰿟^C   Missing Paths Omitted"
 		--preview-window=hidden
 		--preview="$tree_option"
 		--bind="ctrl-l:change-preview($ls_option)"
@@ -108,7 +108,7 @@ _up::initialize_fzf_options() {
 		--height=50%
 		--layout=reverse
 		--prompt=" Path: "
-		--header="cd 󰌑   ^P   󱊷 /^C"
+		--header="cd 󰌑   ^P   󱊷 󰿟^C"
 		--preview="$tree_option"
 		--bind="ctrl-l:change-preview($ls_option)"
 		--bind="ctrl-t:change-preview($tree_option)"
@@ -341,7 +341,7 @@ _up::print_env() {
 	_up::env_style _UP_OLDPWD_STYLE "$3" "$OLDPWD_STYLE" "old: ~/projects/up/tests"
 	_up::env_style _UP_PWD_STYLE "$4" "$PWD_STYLE" "pwd: ~/projects"
 	_up::env_style _UP_REGEX_STYLE "$5" "$REGEX_STYLE" "'^proj'"
-	_up::env_style _UP_STRIPE_STYLE "$6" "$STRIPE_STYLE" "    42  2026-12-28 15:23:00 ~/Developer/shell/projects/up  "
+	_up::env_style _UP_STRIPE_STYLE "$6" "$STRIPE_STYLE" "    42  2026-12-28 15:23:00 ~/Developer/shell/up  "
 
 	_up::print_help_label "RELATED (used by the shell and other tools)"
 	_up::env_row XDG_CONFIG_HOME "$(_up::tildify_path "${XDG_CONFIG_HOME:-$HOME/.config}")" "$(_up::env_origin XDG_CONFIG_HOME)"

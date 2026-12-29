@@ -32,7 +32,7 @@ load "$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)/up.bash"
 
 setup() {
 	# Print the bash version we are currently testing
-	echo "# Testing with Bash $BASH_VERSION ($BASH)" >&3
+	#echo "# Testing with Bash $BASH_VERSION ($BASH)" >&3
 
 	# Make sure Unicode characters are available to testing environment
 	export LANG=en_US.UTF-8
