@@ -35,3 +35,7 @@
 - Record directory changes made by another command (add to shell config):
 
 `alias {{cd}}='up_passthru {{cd}}'`
+
+- Copy the nth most recent path to the clipboard:
+
+`ph -y {{3}}`

@@ -1,5 +1,5 @@
 .\" Man page for up(1): change to ancestor directories and track path history.
-.TH up 1 "December 28, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
+.TH up 1 "December 29, 2026" "up v1.1.0" "up \(em navigate PWD w/ path history tracking"
 .SH NAME
 up \(em navigate ancestor directories and path histories with ease: a versatile companion to the built-in cd command
 .sp
@@ -138,6 +138,16 @@ Remove missing paths from history.
 .sp
 Add the verbose mode option to display the removed paths, in either order. For example, \fB-vp\fR or \fB-pv\fR.
 .sp
+.TP
+.B \-y, --yank [index]
+Copy a path from history to the system clipboard, without changing directory.
+The index is the same as for \fB\-j\fR and \fB\-l\fR. Without one, the most recent entry is copied.
+The full path is copied, with no trailing newline.
+Add \fB\-v\fR to print what was copied. Also accepted by \fBph\fR.
+.sp
+It's an error if history is disabled or empty. Uses the first available of \fBpbcopy\fR,
+\fBwl\-copy\fR (Wayland), \fBxclip\fR or \fBxsel\fR (X11), \fBclip.exe\fR, or \fBtermux\-clipboard\-set\fR.
+.sp
 .SH HISTORY LOG FILE
 The history log file is a plain text file that tracks recently accessed paths and their associated human-readable timestamps. Each entry in the log follows the format:
 .IP
@@ -223,6 +233,13 @@ Remove all history entries without confirmation.
 .B up -vc 2d
 Display all history entries older than 2 days and prompt for confirmation before deleting them.
 .sp
+.TP
+.B up -y
+Copy the most recent path in history to the clipboard.
+.TP
+.B up -vy 3
+Copy the 3rd most recent path and show it.
+.sp
 .SS EDGE CASES
 When a directory name is an integer or matches a command option, append a trailing \fB/\fR to avoid ambiguity.
 .TP
@@ -299,6 +316,9 @@ Tools used for paginated outputs when viewing history listings, such as those ge
 \fBmost\fR: Pager with multiple windows and horizontal scrolling.
 .PD
 .RE
+.TP
+.B pbcopy, wl-copy, xclip, xsel, clip.exe, termux-clipboard-set
+One of these is needed by \fB\-y\fR to reach the clipboard.
 .TP
 .B ANSI-compatible terminal with Nerd Fonts
 Recommended for styled output and icon rendering of default \fBfzf\fR options, specifically for previews and headings.

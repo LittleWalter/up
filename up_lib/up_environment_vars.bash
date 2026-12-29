@@ -11,7 +11,7 @@
 ### Non-environment constants: avoid magic values in logic ######################
 
 _UP_VERSION="1.1.0"
-_UP_CHANGED_DATE="December 28, 2026"
+_UP_CHANGED_DATE="December 29, 2026"
 
 EXIT_SUCCESS=0
 EXIT_FAILURE=1
@@ -38,6 +38,7 @@ HIST_FZF=2
 RECENT_HIST_FZF=3
 PWD_FZF=4
 MOST_FREQ_FZF=5
+YANK_HIST=6
 
 ### Helpers for loading constants ###############################################
 

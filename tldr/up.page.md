@@ -43,3 +43,7 @@
 - Show your settings, with color samples:
 
 `up -E`
+
+- Copy the nth most recent path in history to the clipboard:
+
+`up -y {{3}}`

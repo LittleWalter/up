@@ -312,6 +312,9 @@ _up::secondary_processing_flags() {
 		PWD_FZF)
 			_up::filter_ancestors_with_fzf
 			;;
+		YANK_HIST)
+			_up::yank_from_history "$hist_arg" # Arg should be a history index
+			;;
 	esac
 	return $?
 }

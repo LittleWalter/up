@@ -71,6 +71,21 @@ Every second row is striped to make long lists easier to scan. See [Row Striping
 
 ## Jump to a Specific History Index
 
+### Copy a Path to the Clipboard
+
+`-y` / `--yank` copies a history path without changing directory. It takes the same index as `-j`; without one, it copies the most recent entry.
+
+```sh
+$ up -y        # Copy the most recent path
+$ up -vy 3     # Copy the 3rd most recent path and show it
+up: copied to clipboard: /home/mwallace/projects/up
+$ ph --yank 3  # Same copy with `ph`
+```
+
+The full path is copied with no trailing newline. It's an error if history is disabled or empty. See [Clipboard](requirements.md#clipboard) for the supported tools.
+
+### Jump to a Path
+
 To jump to an index, use the `-j` / `--jump-hist` flags:
 
 ```sh

@@ -155,6 +155,7 @@ up -l        # List all history sorted by most recent
 up -R 2h     # Pick paths from the last two hours
 up -m        # Pick the most frequently visited paths
 up -p        # Prune paths that no longer exist
+up -y 3      # Copy the 3rd most recent path to the clipboard
 up -vc 6m    # Show and confirm removal of history items over 6 months
 ```
 

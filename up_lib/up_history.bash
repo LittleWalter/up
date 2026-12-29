@@ -299,6 +299,60 @@ _up::show_history() {
 	fi
 }
 
+# Puts stdin on the system clipboard with the first tool that fits
+# Returns ERR_ACCESS if there's none, or the tool's status if it fails
+# NOTE: Output is discarded because `xclip` and `wl-copy` stay running in the
+# background, which would hold open a pipe or `$(...)`
+_up::copy_to_clipboard() {
+	local tool=()
+	if [[ -n "$(_up::program_path pbcopy)" ]]; then # macOS
+		tool=(pbcopy)
+	elif [[ -n "$WAYLAND_DISPLAY" && -n "$(_up::program_path wl-copy)" ]]; then
+		tool=(wl-copy)
+	elif [[ -n "$DISPLAY" && -n "$(_up::program_path xclip)" ]]; then
+		tool=(xclip -selection clipboard)
+	elif [[ -n "$DISPLAY" && -n "$(_up::program_path xsel)" ]]; then
+		tool=(xsel --clipboard --input)
+	elif [[ -n "$(_up::program_path clip.exe)" ]]; then # WSL, Git Bash, etc.
+		tool=(clip.exe)
+	elif [[ -n "$(_up::program_path termux-clipboard-set)" ]]; then # Android
+		tool=(termux-clipboard-set)
+	else
+		return "$ERR_ACCESS"
+	fi
+	command "${tool[@]}" >/dev/null 2>&1
+}
+
+# Copy a history path to the clipboard: $1=<history index, 1 is most recent>
+_up::yank_from_history() {
+	local -r index="$1"
+
+	if [[ "$(_up::history_count)" -eq 0 ]]; then
+		_up::print_msg "${ERR_STYLE}no history entries to copy${RESET}"
+		return "$EXIT_FAILURE"
+	elif ! [[ "$index" =~ ^[0-9]+$ ]]; then
+		_up::print_msg "not a valid history index: ${ERR_STYLE}'$index'${RESET}"
+		return "$ERR_BAD_ARG"
+	elif (( 10#$index < 1 || 10#$index > $(_up::history_count) )); then
+		_up::print_msg "history index is out of range: ${ERR_STYLE}$index${RESET}"
+		return "$ERR_BAD_ARG"
+	fi
+
+	local -r line_number=$(_up::reverse_history_index "$index")
+	local -r dir="$(command sed "${line_number}q;d" "$LOG_FILE" | command cut -d' ' -f3-)"
+
+	# No trailing newline, so pasting at a prompt doesn't run anything
+	if ! printf '%s' "$dir" | _up::copy_to_clipboard; then
+		_up::print_msg "${ERR_STYLE}couldn't copy to the clipboard${RESET}: needs a working pbcopy, wl-copy, xclip, xsel, clip.exe, or termux-clipboard-set"
+		return "$ERR_ACCESS"
+	fi
+
+	if [[ "$verbose_mode" == true ]]; then
+		# The path is printed with `%s`, so backslashes in names stay as they are
+		printf 'up: copied to clipboard: %b%s%b\n' "$PWD_STYLE" "$dir" "${PWD_STYLE:+$RESET}"
+	fi
+}
+
 # History log file is in chronological order (oldest to newest), so we
 # must get the reverse index since `_up::jump_from_history` outputs
 # bottom up (i.e., most recent path)

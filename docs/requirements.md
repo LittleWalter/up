@@ -52,6 +52,20 @@ Most systems already have these.
 
 The default `fzf` options were tested with version 0.61.1 and later. Older versions may not support all of them.
 
+### Clipboard
+
+`-y` / `--yank` uses the first of these that fits:
+
+| Tool | Where |
+| --- | --- |
+| `pbcopy` | macOS |
+| [`wl-copy`](https://github.com/bugaevc/wl-clipboard) | Wayland, when `WAYLAND_DISPLAY` is set |
+| [`xclip`](https://github.com/astrand/xclip) or [`xsel`](https://github.com/kfish/xsel) | X11, when `DISPLAY` is set |
+| `clip.exe` | WSL and Git Bash |
+| `termux-clipboard-set` | Termux on Android |
+
+A headless server or a plain SSH session usually has no clipboard for these to reach, so `-y` reports an error there.
+
 ### Paging
 
 Help and history lists use the first of these found, in order: [`bat`](https://github.com/sharkdp/bat) (`batcat` on some systems), `less`, `most`, `more`. Without any, `up` prints directly via `cat`. See [Paging](configuration.md#paging) to choose your own.

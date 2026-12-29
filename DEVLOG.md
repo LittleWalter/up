@@ -30,6 +30,11 @@ The marketing-copy-type stuff is a bit hit-or-miss. There’s just something off
 
 That said, LLMs are pretty great at cleaning up grammar, catching typos, and rephrasing documentation for clarity—especially when tired. Don’t like how a sentence reads? Well, now we can even iterate over English sentences, too!
 
+### __[2026-12-29]__
+
+* __New:__
+    - Added `-y` / `--yank` to `up` and `ph` to copy a history path to the clipboard, plus [tests](./tests/up_yank_test.bats).
+
 ### __[2026-12-28]__
 
 * __New:__

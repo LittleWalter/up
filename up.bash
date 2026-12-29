@@ -113,6 +113,7 @@ EOF
       -l, --list-hist    List the history of paths w/ pagination, ordered by recency
       -m, --fzf-freq     Open \`fzf\` for the most frequently visited historic paths
       -p, --prune-hist   Remove missing paths from history
+      -y, --yank         Copy a history path to the clipboard by index
 EOF
 	_up::print_help_label "EXAMPLES"
 	command cat <<EOF
@@ -129,6 +130,8 @@ EOF
   up --clear     Clear all history entries without confirmation
   up -vc 2d      List history entries older than 2 days, confirm before clearing
   up -E          Check your settings and preview your colors
+  up -y          Copy the most recent path in history to the clipboard
+  up -vy 3       Copy the 3rd most recent path and show it
 EOF
 	_up::print_help_label "EDGE CASES"
 	command cat <<EOF
@@ -643,6 +646,12 @@ up() {
 					shift # Consume flag
 					change_dir_arg="${1:-1}"
 					;;
+				-y|--yank)
+					_up::print_history_disabled_warning || return "$ERR_ACCESS"
+					flag_type=YANK_HIST
+					shift # Consume flag
+					change_dir_arg="${1:-1}"
+					;;
 				-f|--fzf)
 					flag_type=PWD_FZF
 					shift # Consume flag
@@ -732,6 +741,10 @@ up() {
 							j)
 								_up::print_history_disabled_warning || return 0
 								flag_type=HIST_JUMP
+								;;
+							y)
+								_up::print_history_disabled_warning || return "$ERR_ACCESS"
+								flag_type=YANK_HIST
 								;;
 							f)
 								flag_type=PWD_FZF
