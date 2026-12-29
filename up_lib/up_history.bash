@@ -299,28 +299,53 @@ _up::show_history() {
 	fi
 }
 
-# Puts stdin on the system clipboard with the first tool that fits
-# Returns ERR_ACCESS if there's none, or the tool's status if it fails
-# NOTE: Output is discarded because `xclip` and `wl-copy` stay running in the
-# background, which would hold open a pipe or `$(...)`
+# Writes to the terminal itself, so redirecting `up` doesn't capture it
+_up::write_tty() {
+	{ printf '%s' "$1" >/dev/tty; } 2>/dev/null
+}
+
+# Asks the terminal to set its own clipboard with an OSC 52 escape sequence,
+# which travels back over SSH. There's no reply, so success means it was sent
+# $1=<text>
+_up::copy_with_osc52() {
+	[[ -n "$(_up::program_path base64)" ]] || return "$ERR_ACCESS"
+	local encoded
+	encoded=$(printf '%s' "$1" | command base64 | command tr -d '\n')
+	_up::write_tty $'\033]52;c;'"$encoded"$'\a'
+}
+
+# Puts text on the clipboard of the machine you're sitting at: $1=<text>
+# Sets the caller's `sent_by_osc52`. Returns non-zero if nothing could take it
+# NOTE: Tool output is discarded because `xclip` and `wl-copy` stay running in
+# the background, which would hold open a pipe or `$(...)`
 _up::copy_to_clipboard() {
-	local tool=()
-	if [[ -n "$(_up::program_path pbcopy)" ]]; then # macOS
+	local tool=() is_ssh=false
+	[[ -n "$SSH_CONNECTION" || -n "$SSH_TTY" ]] && is_ssh=true
+
+	# Over SSH, these would fill the remote machine's clipboard, except for
+	# `xclip` and `xsel`, which reach yours through X11 forwarding
+	if [[ "$is_ssh" == false && -n "$(_up::program_path pbcopy)" ]]; then # macOS
 		tool=(pbcopy)
-	elif [[ -n "$WAYLAND_DISPLAY" && -n "$(_up::program_path wl-copy)" ]]; then
+	elif [[ "$is_ssh" == false && -n "$WAYLAND_DISPLAY" && -n "$(_up::program_path wl-copy)" ]]; then
 		tool=(wl-copy)
 	elif [[ -n "$DISPLAY" && -n "$(_up::program_path xclip)" ]]; then
 		tool=(xclip -selection clipboard)
 	elif [[ -n "$DISPLAY" && -n "$(_up::program_path xsel)" ]]; then
 		tool=(xsel --clipboard --input)
-	elif [[ -n "$(_up::program_path clip.exe)" ]]; then # WSL, Git Bash, etc.
+	elif [[ "$is_ssh" == false && -n "$(_up::program_path clip.exe)" ]]; then # WSL, Git Bash, etc.
 		tool=(clip.exe)
-	elif [[ -n "$(_up::program_path termux-clipboard-set)" ]]; then # Android
+	elif [[ "$is_ssh" == false && -n "$(_up::program_path termux-clipboard-set)" ]]; then # Android
 		tool=(termux-clipboard-set)
-	else
-		return "$ERR_ACCESS"
 	fi
-	command "${tool[@]}" >/dev/null 2>&1
+
+	if (( ${#tool[@]} )); then
+		printf '%s' "$1" | command "${tool[@]}" >/dev/null 2>&1 && return 0
+	fi
+
+	# Over SSH, fall back to the terminal, e.g., if `DISPLAY` is stale
+	[[ "$is_ssh" == true ]] || return "$ERR_ACCESS"
+	_up::copy_with_osc52 "$1" || return
+	sent_by_osc52=true
 }
 
 # Copy a history path to the clipboard: $1=<history index, 1 is most recent>
@@ -342,14 +367,17 @@ _up::yank_from_history() {
 	local -r dir="$(command sed "${line_number}q;d" "$LOG_FILE" | command cut -d' ' -f3-)"
 
 	# No trailing newline, so pasting at a prompt doesn't run anything
-	if ! printf '%s' "$dir" | _up::copy_to_clipboard; then
-		_up::print_msg "${ERR_STYLE}couldn't copy to the clipboard${RESET}: needs a working pbcopy, wl-copy, xclip, xsel, clip.exe, or termux-clipboard-set"
+	local sent_by_osc52=false
+	if ! _up::copy_to_clipboard "$dir"; then
+		_up::print_msg "${ERR_STYLE}couldn't copy to the clipboard${RESET}: needs a working pbcopy, wl-copy, xclip, xsel, clip.exe, or termux-clipboard-set, or an SSH session in a terminal"
 		return "$ERR_ACCESS"
 	fi
 
 	if [[ "$verbose_mode" == true ]]; then
 		# The path is printed with `%s`, so backslashes in names stay as they are
-		printf 'up: copied to clipboard: %b%s%b\n' "$PWD_STYLE" "$dir" "${PWD_STYLE:+$RESET}"
+		local action="copied to clipboard"
+		[[ "$sent_by_osc52" == true ]] && action="sent to your terminal's clipboard"
+		printf 'up: %s: %b%s%b\n' "$action" "$PWD_STYLE" "$dir" "${PWD_STYLE:+$RESET}"
 	fi
 }
 

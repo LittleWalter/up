@@ -64,7 +64,29 @@ The default `fzf` options were tested with version 0.61.1 and later. Older versi
 | `clip.exe` | WSL and Git Bash |
 | `termux-clipboard-set` | Termux on Android |
 
-A headless server or a plain SSH session usually has no clipboard for these to reach, so `-y` reports an error there.
+#### Over SSH
+
+`-y` copies to the machine you're sitting at, even if the server is headless. With X11 forwarding it uses `xclip` or `xsel`. Otherwise it sends an [OSC 52](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) escape sequence through the connection (using `base64`), and your local terminal sets its clipboard. Nothing needs installing on your end, but the terminal has to cooperate:
+
+| Local terminal | OSC 52 |
+| --- | --- |
+| Alacritty, foot, Ghostty, kitty, Konsole, WezTerm | Works by default |
+| iTerm2 | Enable clipboard access for terminal applications in its settings |
+| xterm | Blocked until `allowWindowOps` is set |
+| GNOME Terminal, Ptyxis, Xfce Terminal, Terminator, Warp | Not supported |
+
+> [!IMPORTANT]
+> The terminal sends no reply, so `up` can't confirm the copy. With `-v` it says the path was sent to your terminal's clipboard.
+
+In `tmux`, add this to `~/.tmux.conf` on the machine running `tmux`:
+
+```
+set -s set-clipboard on
+```
+
+This lets any program in a `tmux` pane set your clipboard. See the [tmux clipboard guide](https://github.com/tmux/tmux/wiki/Clipboard).
+
+GNU Screen isn't supported. Without an SSH session or a clipboard tool, `-y` reports an error.
 
 ### Paging
 

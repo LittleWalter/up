@@ -148,6 +148,10 @@ Add \fB\-v\fR to print what was copied. Also accepted by \fBph\fR.
 It's an error if history is disabled or empty. Uses the first available of \fBpbcopy\fR,
 \fBwl\-copy\fR (Wayland), \fBxclip\fR or \fBxsel\fR (X11), \fBclip.exe\fR, or \fBtermux\-clipboard\-set\fR.
 .sp
+In an SSH session, \fBup\fR uses \fBxclip\fR or \fBxsel\fR with X11 forwarding, and otherwise sends an OSC 52
+escape sequence so your local terminal sets its clipboard. Your terminal must support and allow it,
+and \fBup\fR can't tell whether it did. In \fBtmux\fR, add \fBset \-s set\-clipboard on\fR to \fI~/.tmux.conf\fR.
+.sp
 .SH HISTORY LOG FILE
 The history log file is a plain text file that tracks recently accessed paths and their associated human-readable timestamps. Each entry in the log follows the format:
 .IP

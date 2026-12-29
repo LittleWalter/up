@@ -16,7 +16,7 @@
 | [`up_alias_test.bats`](./up_alias_test.bats) | 15 | Hostile aliases in Bash and Zsh: jumps, help, history, `fzf` pickers, pager lookup, completion |
 | [`up_stripe_test.bats`](./up_stripe_test.bats) | 10 | Row striping in Bash and Zsh: padding, environment variables, plain output when piped |
 | [`up_color_test.bats`](./up_color_test.bats) | 14 | `NO_COLOR` and `-N` in Bash and Zsh: messages, stripes, `fzf` options, `up_passthru` |
-| [`up_yank_test.bats`](./up_yank_test.bats) | 12 | `-y` / `--yank` in Bash and Zsh: indexes, `ph`, verbose output, errors |
+| [`up_yank_test.bats`](./up_yank_test.bats) | 18 | `-y` / `--yank` in Bash and Zsh: indexes, `ph`, verbose output, errors, SSH |
 | [`up_env_test.bats`](./up_env_test.bats) | 12 | `-E` / `--env` in Bash and Zsh: every variable listed, set vs. default, color samples, arrays |
 
 ## Requirements

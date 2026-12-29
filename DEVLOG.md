@@ -34,6 +34,7 @@ That said, LLMs are pretty great at cleaning up grammar, catching typos, and rep
 
 * __New:__
     - Added `-y` / `--yank` to `up` and `ph` to copy a history path to the clipboard, plus [tests](./tests/up_yank_test.bats).
+    - `-y` works over SSH, including headless servers, by sending an OSC 52 escape sequence to your local terminal.
 
 ### __[2026-12-28]__
 

@@ -10,7 +10,7 @@ setup() {
 
 	local var
 	for var in $(compgen -e | grep '^_UP_' || true); do unset "$var"; done
-	unset NO_COLOR WAYLAND_DISPLAY DISPLAY
+	unset NO_COLOR WAYLAND_DISPLAY DISPLAY SSH_CONNECTION SSH_TTY
 	export _UP_ENABLE_HIST=true _UP_NO_PAGER=true
 	export _UP_HISTFILE="$ROOT/history.log"
 
@@ -104,6 +104,55 @@ check_no_color_and_alias() {
 	copied /latest
 }
 
+# Stand in for the terminal, recording what would be sent to it
+FAKE_TTY='_up::write_tty() { printf "%s" "$1" >"$ROOT/tty"; }
+	'
+
+# The OSC 52 sequence carries exactly $1
+sent() {
+	local encoded
+	encoded=$(printf '%s' "$1" | base64 | tr -d '\n')
+	printf '\033]52;c;%s\a' "$encoded" | cmp - "$ROOT/tty"
+}
+
+check_ssh_uses_osc52() {
+	export SSH_CONNECTION="10.0.0.2 50000 10.0.0.3 22"
+	run_in "$1" "$FAKE_TTY"'up -y 2'
+	[ "$status" -eq 0 ]
+	[ -z "$output" ]
+	sent '/with a space/a\tb'
+	[ ! -e "$ROOT/clipboard" ] # Not the remote machine's `pbcopy`
+	run_in "$1" "$FAKE_TTY"'ph -Nvy'
+	[ "$output" = "up: sent to your terminal's clipboard: /latest" ]
+}
+
+check_ssh_x11() {
+	export SSH_TTY=/dev/pts/9 DISPLAY=localhost:10.0
+	printf '#!/bin/sh\ncat >"$ROOT/clipboard"\n' >"$ROOT/bin/xclip"
+	chmod +x "$ROOT/bin/xclip"
+	run_in "$1" "$FAKE_TTY"'up -y'
+	copied /latest
+	[ ! -e "$ROOT/tty" ]
+	printf '#!/bin/sh\nexit 1\n' >"$ROOT/bin/xclip" # e.g., a stale `DISPLAY`
+	run_in "$1" "$FAKE_TTY"'up -y'
+	[ "$status" -eq 0 ]
+	sent /latest
+}
+
+check_ssh_without_terminal() {
+	export SSH_CONNECTION=x
+	run_in "$1" '_up::write_tty() { return 1; }
+		up -vy'
+	[ "$status" -ne 0 ]
+	[[ "$output" == *"couldn't copy"* ]]
+}
+
+@test "bash: -y over SSH uses OSC 52" { check_ssh_uses_osc52 bash; }
+@test "zsh: -y over SSH uses OSC 52" { check_ssh_uses_osc52 zsh; }
+@test "bash: -y with X11 forwarding" { check_ssh_x11 bash; }
+@test "zsh: -y with X11 forwarding" { check_ssh_x11 zsh; }
+@test "bash: -y over SSH without a terminal" { check_ssh_without_terminal bash; }
+@test "zsh: -y over SSH without a terminal" { check_ssh_without_terminal zsh; }
 @test "bash: -y copies the latest path" { check_default_is_latest bash; }
 @test "zsh: -y copies the latest path" { check_default_is_latest zsh; }
 @test "bash: -y takes an index, -v shows the path" { check_index_and_verbose bash; }

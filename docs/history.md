@@ -82,7 +82,7 @@ up: copied to clipboard: /home/mwallace/projects/up
 $ ph --yank 3  # Same copy with `ph`
 ```
 
-The full path is copied with no trailing newline. It's an error if history is disabled or empty. See [Clipboard](requirements.md#clipboard) for the supported tools.
+The full path is copied with no trailing newline. It's an error if history is disabled or empty. It also works over SSH. See [Clipboard](requirements.md#clipboard) for the supported tools and terminal setup.
 
 ### Jump to a Path
 
