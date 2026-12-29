@@ -341,11 +341,11 @@ _up::print_env() {
 	_up::env_style _UP_OLDPWD_STYLE "$3" "$OLDPWD_STYLE" "old: ~/projects/up/tests"
 	_up::env_style _UP_PWD_STYLE "$4" "$PWD_STYLE" "pwd: ~/projects"
 	_up::env_style _UP_REGEX_STYLE "$5" "$REGEX_STYLE" "'^proj'"
-	_up::env_style _UP_STRIPE_STYLE "$6" "$STRIPE_STYLE" "     2  2026-12-28 15:23:00 ~/projects/up  "
+	_up::env_style _UP_STRIPE_STYLE "$6" "$STRIPE_STYLE" "    42  2026-12-28 15:23:00 ~/Developer/shell/projects/up  "
 
 	_up::print_help_label "RELATED (used by the shell and other tools)"
 	_up::env_row XDG_CONFIG_HOME "$(_up::tildify_path "${XDG_CONFIG_HOME:-$HOME/.config}")" "$(_up::env_origin XDG_CONFIG_HOME)"
 	_up::env_row XDG_CACHE_HOME "$(_up::tildify_path "${XDG_CACHE_HOME:-$HOME/.cache}")" "$(_up::env_origin XDG_CACHE_HOME)"
 	_up::env_row FZF_DEFAULT_OPTS "${FZF_DEFAULT_OPTS:-none}" "$(_up::env_origin FZF_DEFAULT_OPTS)"
-	echo -e "\nMost settings are read when \`up\` loads: reload your shell after changing one."
+	echo -e "\nMost settings are read when \`up\` loads: \`source\` your shell config after modification."
 }

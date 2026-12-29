@@ -17,7 +17,7 @@ Before submitting a pull request, please:
 ## 🔬 Testing with Bats (Bash Automated Testing System)
 
 Tests are written for [`bats-core`](https://github.com/bats-core/bats-core), a Bash testing framework. Currently tested with:
-- **Bash**: `3.2.57(1)-release`
+- **Bash**: `5.3.20`
 - **Zsh**: `5.9`
 
 Refer to the [official Bats documentation](https://bats-core.readthedocs.io/en/stable/installation.html) for installation instructions.

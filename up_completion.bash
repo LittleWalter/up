@@ -147,12 +147,12 @@ if [[ -n "$ZSH_VERSION" ]]; then
 		if [[ "$PREFIX" == -* ]]; then
 			local -a flags
 			flags=(
-				{-e,--ends-with}':Jump to a directory ending with a string'
+				{-e,--ends-with}':Jump to a directory ending w/ regex'
 				{-E,--env}':Print environment variable settings'
 				{-f,--fzf}':Pick an ancestor in fzf'
 				{-i,--ignore-case}':Case-insensitive regex match'
 				{-r,--regex}':Jump to a directory matching a regex'
-				{-s,--starts-with}':Jump to a directory starting with a string'
+				{-s,--starts-with}':Jump to a directory starting w/ regex'
 				{-x,--exact}':Jump to an exact directory name'
 				{-c,--clear}':Clear history, all or by timeframe'
 				{-F,--fzf-hist}':Pick from all valid history in fzf'

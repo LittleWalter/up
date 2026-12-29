@@ -58,6 +58,8 @@
 | [Nerd Font](https://www.nerdfonts.com/) | Icons in the default `fzf` headers and `eza` output | Optional |
 | [`rmd`](bin/README.md) (bundled in `bin/`) | Deleting paths from `fzf` with a key binding, as in the [sample configuration](docs/configuration.md#configuration-file-format) | Optional |
 
+Versions, standard tools, and supported terminals: **[Requirements](docs/requirements.md)**
+
 ### Bash
 
 ```sh

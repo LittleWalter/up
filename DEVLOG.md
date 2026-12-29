@@ -24,14 +24,17 @@ I came back to update the user interface after being annoyed enough. The plan wa
 
 This time I built it with [Claude](https://en.wikipedia.org/wiki/Claude_(AI)) during a clean-up sprint, in something like [agile](https://en.wikipedia.org/wiki/Agile_software_development) [“pair programming”](https://en.wikipedia.org/wiki/Pair_programming): I described what I wanted, tried the results, and decided what stayed. Claude wrote much of the code, tests, and documentation, and was especially helpful with working out [edge cases](https://en.wikipedia.org/wiki/Edge_case). I also wrote some of the Bash and docs by hand, edited Claude’s output, reviewed the code, ran the tests, and [dogfooded](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the scripts on Linux and macOS.
 
-The [SVG](https://en.wikipedia.org/wiki/SVG) images were iterated on through chat; I imagined what I wanted and gathered appropriately licensed FOSS and [Creative Commons](https://en.wikipedia.org/wiki/Creative_Commons_license) assets. Generally, I’m not a fan of most generative AI art, but simple, vector-based illustrations seem like a genuinely good use case. That said, it probably helps to have at least some aesthetic sensibility and a basic understanding of graphic design principles to get the desired results.
+The [SVG](https://en.wikipedia.org/wiki/SVG) images were iterated on through chat; I imagined what I wanted and gathered appropriately licensed FOSS and [Creative Commons](https://en.wikipedia.org/wiki/Creative_Commons_license) assets. Generally, I’m not a fan of most generative AI art, but simple, vector-based illustrations seem like a genuinely good use case. Though having at least some aesthetic sensibility and a basic understanding of graphic design principles probably helps in getting the desired results.
+
+The marketing-copy-type stuff is a bit hit-or-miss. There’s just something off about LLM-generated writing. It often sounds perfectly fine on the surface, but lacks a certain… something.
+
+That said, LLMs are pretty great at cleaning up grammar, catching typos, and rephrasing documentation for clarity—especially when tired. Don’t like how a sentence reads? Well, now we can even iterate over English sentences, too!
 
 ### __[2026-12-28]__
 
 * __New:__
     - Added `-E` / `--env` to list the environment variables in effect, with color samples for the style variables, plus [tests](./tests/up_env_test.bats).
 * __Documentation__:
-    - [`docs/history.md`](./docs/history.md): Added illustration of how history-related tools work together using a [Penrose triangle](https://en.wikipedia.org/wiki/Penrose_triangle). Though, the slogan of “One loop, never stuck” needs to be revised by the marketing department.
     - [`docs/history.md`](./docs/history.md): Added an illustration showing how the history-related tools work together, using a [Penrose triangle](https://en.wikipedia.org/wiki/Penrose_triangle). The slogan, “One loop, never stuck,” is still awaiting approval from the marketing department.
 
 ### __[2026-12-27]__

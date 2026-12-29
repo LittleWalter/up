@@ -14,8 +14,8 @@ Sample configuration for `up`.
 From the repository root:
 
 ```bash
-mkdir -p ~/.config/up
-cp -i examples/up_settings.conf ~/.config/up/
+mkdir -p ~/.config/shell/up
+cp -i examples/up_settings.conf ~/.config/shell/up/
 ```
 
 `-i` asks before overwriting an existing file. Then open a new terminal, or source `up.bash` again.
