@@ -5,7 +5,7 @@
 </h1>
 -->
 
-📜 **Contents:** ▶️ [Demos](#demos) · ⭐ [Features](#features) · ⚙️ [Installation](#installation) · ⌨️ [Usage](#usage) · 🕘 [Path History](#path-history) · 🎨 [Configuration](#configuration) · 🧹 [Uninstalling](#uninstalling)
+📜 **Contents:** ▶️ [Demos](#demos) · ⭐ [Features](#features) · ⚙️ [Installation](#installation) · ⌨️ [Usage](#usage) · 🕘 [Path History](#path-history) · 🎨 [Configuration](#configuration) · 🧹 [Uninstall](#uninstall)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/up_penrose_stairs-dark.svg">
@@ -175,8 +175,11 @@ To log jumps made with other commands too, and history-related usage: **[Path Hi
 
 Set `_UP_*` variables in your shell config or in `~/.config/up/up_settings.conf`. See the **[Configuration guide](docs/configuration.md)** for styles and paging, or borrow one of the [color themes](examples/themes/README.md).
 
-<a id="uninstalling"</a>
-## 🧹 Uninstalling
+> [!TIP]
+> Refer to the [sample configuration file](./examples/up_settings.conf) for inspiration.
+
+<a id="uninstall"></a>
+## 🧹 Uninstall
 
 `up` installs no background services: remove the lines you added to your config and delete the files.
 

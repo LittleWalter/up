@@ -19,7 +19,7 @@ What `up` needs, what’s optional, and which terminals work nicely with it.
 | [`bash`](https://www.gnu.org/software/bash/) | `5.3.20` |
 | [`zsh`](https://www.zsh.org/) | `5.9` |
 
-In Zsh, tab completion needs `compinit` and `bashcompinit` loaded before `up.bash` and `up_completion.bash`. See [Installation](../README.md#-installation).
+In Zsh, tab completion needs `compinit` and `bashcompinit` loaded before `up.bash` and `up_completion.bash`. See [Installation](../README.md#installation).
 
 In Bash, completing the arguments of a command wrapped by `up_passthru` needs the [`bash-completion`](https://github.com/scop/bash-completion) package.
 
@@ -116,42 +116,44 @@ Help and history lists use the first of these found, in order: [`bat`](https://g
 <a id="terminal-emulators"></a>
 ## `>_` Terminal Emulators
 
-Any ANSI-compatible terminal should work. Only **Alacritty** and **WezTerm** have been tested with these scripts. The rest reportedly work with Nerd Fonts, though most need one installed and selected.
+Any ANSI-compatible terminal should work. Only **Alacritty** and **WezTerm** have been tested with these scripts. The rest reportedly work with Nerd Fonts, though most need one installed and selected.[^terminal-icons]
+
+[^terminal-icons]: Terminal icons belong to their respective projects and are only shown for indentification. 
 
 ### Free and Open Source
 
 | Terminal | Platforms | Notes | Official | Source |
 | --- | --- | --- | --- | --- |
-| Alacritty | Linux, BSD, macOS, Windows | Fast and minimal; portable TOML config, built-in vi mode for viewport selection, no tabs or splits | [Site](https://alacritty.org/) | [GitHub](https://github.com/alacritty/alacritty) |
-| foot | Linux (Wayland) | Lightweight, written in C | [Site](https://codeberg.org/dnkl/foot) | [Codeberg](https://codeberg.org/dnkl/foot) |
-| Ghostty | Linux, macOS | GPU-accelerated, native UI, built-in Nerd Font support | [Site](https://ghostty.org/) | [GitHub](https://github.com/ghostty-org/ghostty) |
-| GNOME Console | Linux (GNOME) | Simple, with tabs | [Site](https://apps.gnome.org/Console/) | [GitLab](https://gitlab.gnome.org/GNOME/console) |
-| GNOME Terminal | Linux (GNOME) | Long-standing, with profiles and color schemes | [Docs](https://help.gnome.org/gnome-terminal/) | [GitLab](https://gitlab.gnome.org/GNOME/gnome-terminal) |
-| Guake | Linux (GNOME) | Quake-style drop-down | [Site](https://guake.github.io/) | [GitHub](https://github.com/Guake/guake) |
-| iTerm2 | macOS | Highly customizable, tabs and split panes | [Site](https://iterm2.com/) | [GitHub](https://github.com/gnachman/iTerm2) |
-| Kitty | Linux, macOS, FreeBSD | GPU-accelerated, "kittens" extensions, its own graphics protocol | [Site](https://sw.kovidgoyal.net/kitty/) | [GitHub](https://github.com/kovidgoyal/kitty) |
-| Konsole | Linux (KDE) | KDE’s default, with split views and profiles | [Site](https://apps.kde.org/konsole/) | [KDE Invent](https://invent.kde.org/utilities/konsole) |
-| Kwi | Linux (KDE and others) | Young, GPU-accelerated, built on `libghostty-vt` | [Site](https://apps.kde.org/kwi/) | [KDE Invent](https://invent.kde.org/utilities/kwi) |
-| mintty | Windows | Default for Git Bash, Cygwin, and MSYS2 | [Site](https://mintty.github.io/) | [GitHub](https://github.com/mintty/mintty) |
-| Ptyxis | Linux (GNOME) | Container-focused, with tabs and profiles | [Site](https://devsuite.app/ptyxis/) | [GitLab](https://gitlab.gnome.org/chergert/ptyxis) |
-| Rio | Cross-platform | GPU-accelerated, written in Rust | [Site](https://rioterm.com/) | [GitHub](https://github.com/raphamorim/rio) |
-| st | Linux (X11) | Minimal; configure in `config.h` and recompile | [Site](https://st.suckless.org/) | [suckless Git](https://git.suckless.org/st) |
-| Tabby | Linux, macOS, Windows | Electron-based, built-in SSH and serial clients | [Site](https://tabby.sh/) | [GitHub](https://github.com/Eugeny/tabby) |
-| Terminator | Linux | Tiled grids of terminals in one window | [Site](https://gnome-terminator.org/) | [GitHub](https://github.com/gnome-terminator/terminator) |
-| Velocitty | Linux | From the Linux Mint team, GPLv3+ | [GitHub](https://github.com/xapp-project/velocitty) | [GitHub](https://github.com/xapp-project/velocitty) |
-| Warp | Linux, macOS, Windows | AGPL client with a heavy focus on AI features | [Site](https://www.warp.dev/) | [GitHub](https://github.com/warpdotdev/warp) |
-| WezTerm | Cross-platform | Portable Lua configuration, ligatures, images, built-in multiplexer | [Site](https://wezterm.org/) | [GitHub](https://github.com/wezterm/wezterm) |
-| Windows Terminal | Windows | Default on Windows 11, handy with WSL | [Docs](https://learn.microsoft.com/en-us/windows/terminal/) | [GitHub](https://github.com/microsoft/terminal) |
-| xfce4-terminal | Linux (Xfce) | Lightweight, with a drop-down mode | [Docs](https://docs.xfce.org/apps/xfce4-terminal/start) | [GitLab](https://gitlab.xfce.org/apps/xfce4-terminal) |
-| xterm | X11 | The classic; set a Nerd Font with `faceName` | [Site](https://invisible-island.net/xterm) | [GitHub snapshots](https://github.com/ThomasDickey/xterm-snapshots) |
+| <img src="../assets/terminals/alacritty.png" width="16" height="16" alt=""> Alacritty | Linux, BSD, macOS, Windows | Fast and minimal; portable TOML config, built-in vi mode for viewport selection, no tabs or splits | [Site](https://alacritty.org/) | [GitHub](https://github.com/alacritty/alacritty) |
+| <img src="../assets/terminals/foot.webp" width="16" height="16" alt=""> foot | Linux (Wayland) | Lightweight, written in C | [Site](https://codeberg.org/dnkl/foot) | [Codeberg](https://codeberg.org/dnkl/foot) |
+| <img src="../assets/terminals/ghostty.png" width="16" height="16" alt=""> Ghostty | Linux, macOS | GPU-accelerated, native UI, built-in Nerd Font support | [Site](https://ghostty.org/) | [GitHub](https://github.com/ghostty-org/ghostty) |
+| <img src="../assets/terminals/gnome_console.webp" width="16" height="16" alt=""> GNOME Console | Linux (GNOME) | Simple, with tabs | [Site](https://apps.gnome.org/Console/) | [GitLab](https://gitlab.gnome.org/GNOME/console) |
+| <img src="../assets/terminals/gnome_terminal.webp" width="16" height="16" alt=""> GNOME Terminal | Linux (GNOME) | Long-standing, with profiles and color schemes | [Docs](https://help.gnome.org/gnome-terminal/) | [GitLab](https://gitlab.gnome.org/GNOME/gnome-terminal) |
+| <img src="../assets/terminals/guake.png" width="16" height="16" alt=""> Guake | Linux (GNOME) | Quake-style drop-down | [Site](https://guake.github.io/) | [GitHub](https://github.com/Guake/guake) |
+| <img src="../assets/terminals/iterm2.png" width="16" height="16" alt=""> iTerm2 | macOS | Highly customizable, tabs and split panes | [Site](https://iterm2.com/) | [GitHub](https://github.com/gnachman/iTerm2) |
+| <img src="../assets/terminals/kitty.png" width="16" height="16" alt=""> Kitty | Linux, macOS, FreeBSD | GPU-accelerated, "kittens" extensions, its own graphics protocol | [Site](https://sw.kovidgoyal.net/kitty/) | [GitHub](https://github.com/kovidgoyal/kitty) |
+| <img src="../assets/terminals/konsole.webp" width="16" height="16" alt=""> Konsole | Linux (KDE) | KDE’s default, with split views and profiles | [Site](https://apps.kde.org/konsole/) | [KDE Invent](https://invent.kde.org/utilities/konsole) |
+| <img src="../assets/terminals/kwi.png" width="16" height="16" alt=""> Kwi | Linux (KDE and others) | New, GPU-accelerated, built on `libghostty-vt` | [Site](https://apps.kde.org/kwi/) | [KDE Invent](https://invent.kde.org/utilities/kwi) |
+| <img src="../assets/terminals/mintty.png" width="16" height="16" alt=""> mintty | Windows | Default for Git Bash, Cygwin, and MSYS2 | [Site](https://mintty.github.io/) | [GitHub](https://github.com/mintty/mintty) |
+| <img src="../assets/terminals/ptyxis.webp" width="16" height="16" alt=""> Ptyxis | Linux (GNOME) | Container-focused, with tabs and profiles | [Site](https://devsuite.app/ptyxis/) | [GitLab](https://gitlab.gnome.org/chergert/ptyxis) |
+| <img src="../assets/terminals/rio.png" width="16" height="16" alt=""> Rio | Cross-platform | GPU-accelerated, written in Rust | [Site](https://rioterm.com/) | [GitHub](https://github.com/raphamorim/rio) |
+| <img src="../assets/terminals/st.png" width="16" height="16" alt=""> st | Linux (X11) | Minimal; configure in `config.h` and recompile | [Site](https://st.suckless.org/) | [suckless Git](https://git.suckless.org/st) |
+| <img src="../assets/terminals/tabby.png" width="16" height="16" alt=""> Tabby | Linux, macOS, Windows | Electron-based, built-in SSH and serial clients | [Site](https://tabby.sh/) | [GitHub](https://github.com/Eugeny/tabby) |
+| <img src="../assets/terminals/terminator.png" width="16" height="16" alt=""> Terminator | Linux | Tiled grids of terminals in one window | [Site](https://gnome-terminator.org/) | [GitHub](https://github.com/gnome-terminator/terminator) |
+| <img src="../assets/terminals/velocitty.png" width="16" height="16" alt=""> Velocitty | Linux | From the Linux Mint team, GPLv3+ | [GitHub](https://github.com/xapp-project/velocitty) | [GitHub](https://github.com/xapp-project/velocitty) |
+| <img src="../assets/terminals/warp.png" width="16" height="16" alt=""> Warp | Linux, macOS, Windows | AGPL client with a heavy focus on AI features | [Site](https://www.warp.dev/) | [GitHub](https://github.com/warpdotdev/warp) |
+| <img src="../assets/terminals/wezterm.png" width="16" height="16" alt=""> WezTerm | Cross-platform | Portable Lua configuration, ligatures, images, built-in multiplexer | [Site](https://wezterm.org/) | [GitHub](https://github.com/wezterm/wezterm) |
+| <img src="../assets/terminals/windows_terminal.png" width="16" height="16" alt=""> Windows Terminal | Windows | Default on Windows 11, handy with WSL | [Docs](https://learn.microsoft.com/en-us/windows/terminal/) | [GitHub](https://github.com/microsoft/terminal) |
+| <img src="../assets/terminals/xfce-terminal.png" width="16" height="16" alt=""> xfce4-terminal | Linux (Xfce) | Lightweight, with a drop-down mode | [Docs](https://docs.xfce.org/apps/xfce4-terminal/start) | [GitLab](https://gitlab.xfce.org/apps/xfce4-terminal) |
+| <img src="../assets/terminals/xterm.png" width="16" height="16" alt=""> xterm | X11 | The classic; set a Nerd Font with `faceName` | [Site](https://invisible-island.net/xterm) | [GitHub snapshots](https://github.com/ThomasDickey/xterm-snapshots) |
 | Yakuake | Linux (KDE) | Quake-style drop-down built on Konsole | [Site](https://apps.kde.org/yakuake/) | [KDE Invent](https://invent.kde.org/utilities/yakuake) |
 
 ### Proprietary or No Published License
 
 | Terminal | Platforms | Notes | Official |
 | --- | --- | --- | --- |
-| Rex | macOS, Linux server, iOS client | Free terminal and multiplexer built on `libghostty` (which is MIT-licensed); no license published for Rex itself | [Site](https://superlogical.com/) |
-| Terminal.app | macOS | Default on macOS. It looks pretty awful, but perfect for installing [Homebrew](https://brew.sh/), then another terminal | [Guide](https://support.apple.com/guide/terminal/welcome/mac) |
+| <img src="../assets/terminals/rex.webp" width="16" height="16" alt=""> Rex | macOS, Linux server, iOS client | Free terminal and multiplexer built on `libghostty` (which is MIT-licensed); no license published for Rex itself | [Site](https://superlogical.com/) |
+| <img src="../assets/terminals/terminal_macos_bigsur.png" width="16" height="16" alt=""> Terminal.app | macOS | Default on macOS. It looks pretty awful, but perfect for installing [Homebrew](https://brew.sh/), then another terminal emulator 😉 | [Guide](https://support.apple.com/guide/terminal/welcome/mac) |
 
 <a id="development"></a>
 ## 💻 Development

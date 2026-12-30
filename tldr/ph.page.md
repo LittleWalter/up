@@ -36,6 +36,10 @@
 
 `alias {{cd}}='up_passthru {{cd}}'`
 
-- Copy the nth most recent path to the clipboard:
+- Copy latest path to system clipboard:
 
-`ph -y {{3}}`
+`ph -y`
+
+- Copy the nth most recent path in history to the system clipboard:
+
+`ph -y {{42}}`

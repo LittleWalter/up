@@ -243,8 +243,10 @@ To access the following wrapper functions, set the `_UP_ENABLE_HIST` environment
 export _UP_ENABLE_HIST=true
 ```
 
-<a id="up_passthru"></a>
+<a id="up-passthru"></a>
 ### `up_passthru` Helper Function
+
+![`up_passthru --help` Screenshot](../assets/up_passthru_screenshot.jpg "`up_passthru --help` screenshot")
 
 By default, `up` only tracks its own path history when `_UP_ENABLE_HIST=true` is exported.
 

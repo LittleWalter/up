@@ -10,14 +10,14 @@
 Development notes. Not quite a CHANGELOG (or, perhaps, a very wordy one).
 
 <a id="motivation-and-goals"></a>
-## 🏃Motivation & Goals
+## 🏃 Motivation & Goals
 
 The goal of this project is to deepen my understanding of shell scripting, specifically Bash and Zsh, by building something useful. While I recognize there are excellent existing solutions for directory navigation, this project serves as a creative opportunity to experiment and learn.
 
 Maybe I’ll get around to learning POSIX-compliant scripting for portability later.
 
 <a id="entries"></a>
-## ✏️Entries
+## ✏️ Entries
 
 ### December 2026
 
@@ -415,7 +415,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 - [x] Add more styling examples in `README.md`, e.g., Dracula, gruvbox.
 
 <a id="ideas"></a>
-## 💡Ideas
+## 💡 Ideas
 
 ### December 2026
 
@@ -432,7 +432,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 - [ ] Bookmarking paths.
 
 <a id="credits"></a>
-## 🍿Credits
+## 🍿 Credits
 
 Thanks to the original script writers and public shell configs!
 
