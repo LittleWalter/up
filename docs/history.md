@@ -1,12 +1,19 @@
 [← Back to the main README](../README.md)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/up_penrose_triangle-dark.svg">
+  <img src="assets/up_penrose_triangle-light.svg" alt="Penrose triangle showing how up fits with your tools" title="The Penrose triangle, a.k.a. the Penrose tribar or the impossible triangle" width="900">
+</picture>
+
 # Path History (Optional)
 
-![How up fits with cd, zoxide, and path history](../assets/up_penrose_triangle.svg "The Penrose triangle, a.k.a. the Penrose tribar or the impossible triangle")
+Keep track of directory changes with a plain-text history log.
+
+Path history is disabled by default. Choose which directory-changing commands to track using [`up_passthru`](#up-passthru-helper-function).
 
 ## Enable Path History
 
-To track path history with `up`, add to `.bashrc`, `.zshrc`, or `.zshenv`:
+To enable path history tracking in up, add the following to your `.bashrc`, `.zshrc`, or `.zshenv`:
 
 ```bash
 export _UP_ENABLE_HIST=true

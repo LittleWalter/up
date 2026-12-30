@@ -1,26 +1,27 @@
+📜 **Contents:** 🏃[Motivation & Goals](#motivation--goals) · ✏️ [Entries](#-entries) · 🐞[Known Issues](#-known-issues) · ✅ [TODOs](#-todos) · 💡[Ideas](#-ideas) · 🍿[Credits](#-credits)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/penrose_trail-dark.svg">
+  <img src="assets/penrose_trail-light.svg" alt="Penrose tiling with a trail climbing up" title="Animated Penrose tiling" width="980">
+</picture>
+
 # DEVLOG
 
-Development-related notes, not really a CHANGELOG.
+Development notes. Not quite a CHANGELOG (or, perhaps, a very wordy one).
 
-## Motivation & Goals
+## 🏃Motivation & Goals
 
 The goal of this project is to deepen my understanding of shell scripting, specifically Bash and Zsh, by building something useful. While I recognize there are excellent existing solutions for directory navigation, this project serves as a creative opportunity to experiment and learn.
 
 Maybe I’ll get around to learning POSIX-compliant scripting for portability later.
 
-## Table of Contents
+## ✏️Entries
 
-- [Motivation & Goals](#motivation--goals)
-- [December 2026](#december-2026)
-- [April 2025](#april-2025)
-- [March 2025](#march-2025)
-- [Known Issues](#-known-issues)
-- [TODOs and Future Ideas](#-todos-and-future-ideas)
-- [Credits](#credits)
+### December 2026
 
-## December 2026
+While v1.0.0 seemed to work fine, I eventually came back to give the UI some attention after it annoyed me too much.
 
-I came back to update the user interface after being annoyed enough. The plan was to improve its overall “ergonomics” and squash bugs.
+The plan was to improve its overall ergonomics and squash a few bugs. What I didn't realize was just how many glaring issues there were—things that really needed addressing if I was going to use this program as a daily driver in the long run.
 
 This time I built it with [Claude](https://en.wikipedia.org/wiki/Claude_(AI)) during a clean-up sprint, in something like [agile](https://en.wikipedia.org/wiki/Agile_software_development) [“pair programming”](https://en.wikipedia.org/wiki/Pair_programming): I described what I wanted, tried the results, and decided what stayed. Claude wrote much of the code, tests, and documentation, and was especially helpful with working out [edge cases](https://en.wikipedia.org/wiki/Edge_case). I also wrote some of the Bash and docs by hand, edited Claude’s output, reviewed the code, ran the tests, and [dogfooded](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the scripts on Linux and macOS.
 
@@ -30,20 +31,22 @@ The marketing-copy-type stuff is a bit hit-or-miss. There’s just something off
 
 That said, LLMs are pretty great at cleaning up grammar, catching typos, and rephrasing documentation for clarity—especially when tired. Don’t like how a sentence reads? Well, now we can even iterate over English sentences, too!
 
-### __[2026-12-29]__
+With the exception of simple, to-the-point documentation, the trick is making sure the output still reflects your voice, tone, and general verbiage. (Not to mention the overuse of em dashes and bullet points.) You don’t want the clankers zapping all the personality out of your prose. 🤖⚡️ In that sense, it’s best to think of these advanced chatbots as fancy autocorrect, more or less like the kind you’d find in a word processor.
+
+#### __[2026-12-29]__
 
 * __New:__
     - Added `-y` / `--yank` to `up` and `ph` to copy a history path to the clipboard, plus [tests](./tests/up_yank_test.bats).
     - `-y` works over SSH, including headless servers, by sending an OSC 52 escape sequence to your local terminal.
 
-### __[2026-12-28]__
+#### __[2026-12-28]__
 
 * __New:__
     - Added `-E` / `--env` to list the environment variables in effect, with color samples for the style variables, plus [tests](./tests/up_env_test.bats).
 * __Documentation__:
     - [`docs/history.md`](./docs/history.md): Added an illustration showing how the history-related tools work together, using a [Penrose triangle](https://en.wikipedia.org/wiki/Penrose_triangle). The slogan, “One loop, never stuck,” is still awaiting approval from the marketing department.
 
-### __[2026-12-27]__
+#### __[2026-12-27]__
 
 🌜 Late-night `<Tab>` mashing (and into the next day), plus a lot more colors.
 
@@ -68,7 +71,7 @@ That said, LLMs are pretty great at cleaning up grammar, catching typos, and rep
 * __Tests:__
     - Added [striping](./tests/up_stripe_test.bats) and [color](./tests/up_color_test.bats) tests.
 
-### __[2026-12-26]__
+#### __[2026-12-26]__
 
 🧹 Mostly polish: making `up` look more professional-ish.
 
@@ -86,7 +89,7 @@ That said, LLMs are pretty great at cleaning up grammar, catching typos, and rep
 * __Tests:__
     - Fixed a `COMP_WORD` → `COMP_WORDS` typo, so the tab completion tests now actually test typed prefixes.
 
-### __[2026-12-25]__
+#### __[2026-12-25]__
 
 🎄 Merry Xmas! My 🎁 to myself: finding out that my own `fzf` note told people to use `{0}`, which only hands the preview a literal `{0}`. And more 🐞🪲 found.
 
@@ -106,7 +109,7 @@ That said, LLMs are pretty great at cleaning up grammar, catching typos, and rep
     - Added color previews for all 21 themes to `examples/README.md`, stored as SVGs in [`./examples/themes/previews/`](./examples/themes/previews/).
     - Added preview links to the themes [`README.md`](./examples/themes/README.md).
 
-### __[2026-12-24]__
+#### __[2026-12-24]__
 
 Christmas Eve revisions were supposed to fix `fzf` not refreshing after path deletion via `Ctrl-D`. Apparently, there were lots of edge case bugs to resolve too…
 
@@ -130,7 +133,7 @@ Christmas Eve revisions were supposed to fix `fzf` not refreshing after path del
     - Updated the main `README.md` and `up.1` man page, including flag order and configuration precedence.
     - Replaced the outdated `rmd` binding example in `rmd.1` and the `rmd` script.
 
-### __[2026-12-23]__
+#### __[2026-12-23]__
 
 * __Fixes:__
     - `up -p` / `--prune-hist` could run commands embedded in a directory name. Paths are now only tested, never executed.
@@ -151,7 +154,7 @@ Christmas Eve revisions were supposed to fix `fzf` not refreshing after path del
     - Added EXIT STATUS and FILES sections.
     - Added [./tests/README.md](./tests/README.md) to describe the `bats` tests.
 
-### __[2026-12-22]__
+#### __[2026-12-22]__
 
 * Bumping version number to `1.1.0` since I’m adding minor features.
 * __Features:__ Added flags for `up`, `ph`, and `up_passthru`:
@@ -173,14 +176,17 @@ Christmas Eve revisions were supposed to fix `fzf` not refreshing after path del
     - 20 auto-generated themes located at [`./examples/themes/`](./examples/themes). The colors probably have to be tweaked per theme, but it’s a start.
 * __Fixes:__ various typos. Sometimes, I enjoy handcrafting my sloppy code and docs.
 
-## April 2025
+### April 2025
 
-### __[2025-04-17]__
+<details>
+<summary><b>Show Entries</b></summary>
+
+#### __[2025-04-17]__
 
 * __Features:__ `_UP_EXCLUDED_PATHS` environment variable that defines an array of exact paths to exclude from history log.
 * __Other:__ Feature complete, minus minor changes such as adding `_UP_PAGER` environment variable.
 
-### __[2025-04-14]__
+#### __[2025-04-14]__
 
 * __Refactor:__ Changed sub-function names from `up::` and `_up::` to `_up::` and `__up::` to obscure from Bash completion. `_up::` denotes sub-functions for `up` and `__up::` for `_up` tab completion.
 * __Changes:__
@@ -188,7 +194,7 @@ Christmas Eve revisions were supposed to fix `fzf` not refreshing after path del
     - Skipping tab completion for most flags such as `-h`, `-f`, `--list-hist`, etc.
 * __Features:__ Added verbose mode output to `-c`/`--clear` to display and confirm history removal. Note: The verbose flag must be passed before the clear flag for this to work, e.g., `up -vc 1d`.
 
-### __[2025-04-13]__
+#### __[2025-04-13]__
 
 * __Fixes:__
     - Tab completion properly escapes multiple whitespace characters in a row, e.g., `a dir_name  2 spaces` should be `a\ dir_name\ \ 2\ spaces/`. Directory names with more than one space were collapsed.
@@ -197,7 +203,7 @@ Christmas Eve revisions were supposed to fix `fzf` not refreshing after path del
     - Added header and history line numbers of removed paths for verbose mode output with the `-p`/`--prune` flag.
     - Generalized `up::pluralize_dir` to `up::pluralize`; moved from `up.bash` to `up_lib/up_utils.bash`.
 
-### __[2025-04-12]__
+#### __[2025-04-12]__
 
 * __Fixes:__
     - Changed `awk '{print $3}' "$LOG_FILE"` to `awk '{print substr($0, index($0, $3))}'` in `up::print_paths_by_frequency` and `up::filter_most_frequent_paths` within `up_history.bash`. `{print $3}` truncates path names with whitespace.
@@ -205,17 +211,17 @@ Christmas Eve revisions were supposed to fix `fzf` not refreshing after path del
 * __Documentation:__ Fixed improperly escaped characters of examples of `fzf` options in man page.
 * __Features:__ Added verbose mode output to `-p`/`--prune` showing removed paths. Note: The verbose flag must be passed before the prune flag for this to work, e.g. `up -vp`.
 
-### __[2025-04-11]__
+#### __[2025-04-11]__
 
 * __Documentation:__
     - Added dynamic check for config file in `-h` / `--help` output.
     - Fixed minor errors in man page.
 
-### __[2025-04-10]__
+#### __[2025-04-10]__
 
 * __Fixes:__ Parsing comments in arrays (`up::load_config_file`).
 
-### __[2025-04-09]__
+#### __[2025-04-09]__
 
 * __Fixes:__ Updated all instances of `cd` in `up.bash` and `up_lib/up_history.bash` to use `cd --`, ensuring compatibility with directory names that begin with a hyphen (e.g., `-exampleDir`). This change is now documented under the EDGE CASES subsection within the EXAMPLES section of the man page.
 * __Features:__ Introduced support for a centralized configuration file to define environment variables in one location.
@@ -225,12 +231,12 @@ Christmas Eve revisions were supposed to fix `fzf` not refreshing after path del
       _UP_ENVIRONMENT_VARIABLE_NAME=value
       ```
 
-### __[2025-04-08]__
+#### __[2025-04-08]__
 
 * __Changes:__ Set `-i` / `--ignore-case` flag to use standard regex matching (`-r`) when not combined with other regex flags. It used to require explicit use of other regex flags.
 * __Documentation:__ More additions and refinements to man page.
 
-### __[2025-04-07]__
+#### __[2025-04-07]__
 
 * __Documentation:__
   - Created `up.1` man page in `groff` derived from the `--help` output and available Markdown.
@@ -238,21 +244,21 @@ Christmas Eve revisions were supposed to fix `fzf` not refreshing after path del
     - The simple `install_up_man_page.bash` script automates installation of the manual.
 * __Features:__ Modified the `-c` / `--clear` function to take `<integer>(min|h|d|m)` argument.
 
-### __[2025-04-06]__
+#### __[2025-04-06]__
 * __Refactor:__ Modularized pagination code from `up::show_history` into `up::run_with_pagination`.
 * __Features:__
     - `-L` / `--list-freq` flags display the history sorted by frequency of paths visited.
     - `-m` / `--fzf-freq` opens `fzf` with the most frequently visited list, sorted by most to least visited; only displays existing paths.
 
-### __[2025-04-05]__
+#### __[2025-04-05]__
 * __Refactor:__ Path history functions only sourced when `_UP_ENABLE_HIST=true`. `up.bash` history flags display a message when used while logging is disabled.
 
-### __[2025-04-04]__
+#### __[2025-04-04]__
 * __Features:__ Added `-R`, `--fzf-recent` to open `fzf` for recent paths by `<integer>[min|h|d|m]` for timeframes representing minutes, hours, days, and months.
 * __Documentation:__
   - Updated `-h` / `--help` text by organizing flags by sections "PWD Navigation" and "Path History Management".
 
-### __[2025-04-02]__
+#### __[2025-04-02]__
 * __Refactor:__
   - Modularized monolithic `up.bash` into multiple files (1200+ raw lines).
     - `up_lib/up_environment_vars.bash`: Definitions of constants defined by environment variables, etc.
@@ -264,30 +270,35 @@ Christmas Eve revisions were supposed to fix `fzf` not refreshing after path del
 * __Changes:__ Added checks for `ustat` and `gstat` for `fzf` options defaults; the macOS BSD version of `stat` is harder to visually parse.
 * __Features:__ Added `-p` / `--prune-hist` to remove dead paths in history file.
 
-### __[2025-04-01]__
+#### __[2025-04-01]__
 * __Fixes:__ Flag processing behavior for `up` and `ph` on arbitrary combinations of flag ordering. Issues around flags that should not immediately return an exit value such as `fzf`-related commands.
 * __Documentation:__ Added programmatic [`vhs`](https://github.com/charmbracelet/vhs) animated demo source code at `assets/up_vhs_demo.tape`; the file is `assets/up_vhs_demo_animation.gif`.
 * __Changes:__ Dynamically check for `eza` installation for use with `fzf`; default to `ls` and `tree` when not available.
 
-## March 2025
+</details>
+
+### March 2025
 
 Regular commits to main branch.
 
-### __[2025-03-31]__
+<details>
+<summary><b>Show Entries</b></summary>
+
+#### __[2025-03-31]__
 * __Fixes:__ Verbose flag handling for wrapper function `ph -v`.
 * __Refactor:__ Minor changes to `up-completion.bash`.
 * __Documentation:__
   - Added `ph --help` screenshot to `README.md`.
   - Moved contributing section in `README.md` to `CONTRIBUTING.md`.
 
-### __[2025-03-30]__
+#### __[2025-03-30]__
 * __Features:__
   * History features must be enabled by setting `export _UP_ENABLE_HIST=true` in shell config.
     - Display message when history-related flags used and history not enabled.
   * Added `-H` / `--hist-status` flags to check whether history logging is on/off.
 * __Changes:__ `up::filter_history_with_fzf` omits missing/deleted paths; only valid paths listed by `fzf`.
 
-### __[2025-03-29]__
+#### __[2025-03-29]__
 * __Documentation:__ Fixed typos and inaccuracies.
 * __Fixes:__ Added rudimentary file locking code for writing path history; possible race conditions on multiple shell instances.
 * __Refactor:__
@@ -301,7 +312,7 @@ Regular commits to main branch.
   - `_UP_FZF_PWDOPTS`: Environment variable for setting `fzf` options for `PWD`.
 * __Changes:__ `up::filter_history_with_fzf` now uses `-F` / `--fzf-hist` flags.
 
-### __[2025-03-28]__
+#### __[2025-03-28]__
 * __Features:__
   - `ph` (path history): Added convenience function for printing and jumping history log.
   - Added `up::print_history_size` to show current size/percent in history log.
@@ -313,7 +324,7 @@ Regular commits to main branch.
   - Updated help screenshot.
 * __Fixes:__ `return` statements now returning numeric values, forgot to prefix variables with `$`—this is not C! 🙈
 
-### __[2025-03-27]__
+#### __[2025-03-27]__
 * __Documentation:__
   - Corrected directory terminology within the project; removed words "subdirectory" and "subdirectories".
     - The proper terminology is "parent", "ancestor", and "directory".
@@ -334,14 +345,16 @@ Regular commits to main branch.
 * __Fixes:__ Removed `return` from `up::num_of_dirs_changed`; now a call to "return" `echo` instead.
   - `return` only handles unsigned 8-bit integers.
 
-### __[2025-03-26]__
+#### __[2025-03-26]__
 * __Features:__ Added support for regular expressions. Need to add tests.
   - Added `-r` / `--regex`, `-s` / `--starts-with`, `-e` / `--ends-with`, and `-i` / `--ignore-case` flags.
 * __Features:__ Added `_UP_REGEX_STYLE`, `_UP_REGEX_DEFAULT`, `_UP_ALWAYS_IGNORE_CASE` environment variables for regex support.
 * __Changes:__ Removed naked (non-tack) flags. All flags must have one or two dashes.
 
-### __[2025-03-23]__
+#### __[2025-03-23]__
 * Committed initial version of project to GitHub.
+
+</details>
 
 ## 🐞 Known Issues
 
@@ -352,19 +365,21 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 * Tab completion list not in order of `PWD`
     * There’s no guarantee of the completion list order.
 
-## ✅ TODOs and 💡Future Ideas
+## ✅ TODOs
 
 ### TODOs
 
 #### December 2026
 
-#### December 2026
-
 - [ ] Add more flags and related environment varibles to control UI
     - [x] `-n` / `--no-pager`: Skip pagination for this invocation
-    - [x] `-N` / `--no-color`: Skip ANSI color output for this invocation and respect the global [`NO_COLOR`](https://no-color.org) environment variable
+        - [x] `_UP_PAGER_PATH`: Name or full path to pager
+        - [ ] `_UP_PAGER_OPTS`: Flags/options for pager output
+    - [x] `-N` / `--no-color`: Skip ANSI color output for this invocation
+        - [x] Respect global [`NO_COLOR`](https://no-color.org)
     - [ ] `-X` / `--skip-log`: Skip/eXclude path history logging for this invocation
-    - [ ] `-y` / `--yank`: Copy path to system clipboard
+    - [ ] `-y` / `--yank`: Copy tildifed path to system clipboard
+    - [ ] `-Y` / `--yank-full`: Copy the full path to system clipboard
     - [ ] `-?` / `--find`: Search path history as a convenience for grepping
     - [ ] `--remove`: Remove path history by index, range, or regex w/ confirmation
     - [ ] `--force`: Skip confirmation
@@ -390,9 +405,14 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
     - [x] History tracking and navigation
 - [x] Add more styling examples in `README.md`, e.g., Dracula, gruvbox.
 
-### Ideas
+## 💡Ideas
 
-#### March 2025
+### December 2026
+
+- [ ] Path workspace support
+- [ ] Archival support
+
+### March 2025
 
 - [ ] Write a fish-compatible version.
   * I’m not using [fish](https://fishshell.com/) as my primary shell.
@@ -408,6 +428,9 @@ Thanks to the original script writers and public shell configs!
 ### [Derek Taylor’s Dotfiles (dwt1 on GitLab)](https://gitlab.com/dwt1/dotfiles)
 
 Originally, I used Derek Taylor’s `up` function unmodified within his [`.zshrc`](https://gitlab.com/dwt1/dotfiles/-/blob/master/.zshrc?ref_type=heads):
+
+<details>
+<summary><b>Show Code</b></summary>
 
 ```bash
 up () {
@@ -430,11 +453,16 @@ up () {
 }
 ```
 
+</details>
+
 This minimalist function works well for navigating up by the number of directories.
 
 ### [Oliver Weiler’s `up` Bash Scripts (helpermethod on GitHub)](https://github.com/helpermethod/up)
 
-I later found [this simple `up` Bash script](https://github.com/helpermethod/up/blob/main/up) to navigate by directory name, complete with tab completion and [bats](https://bats-core.readthedocs.io/en/stable/index.html) scripts. 
+I later found [this simple `up` Bash script](https://github.com/helpermethod/up/blob/main/up) to navigate by directory name, complete with tab completion and [bats](https://bats-core.readthedocs.io/en/stable/index.html) scripts.
+
+<details>
+<summary><b>Show Code</b></summary>
 
 ```bash
 up() {
@@ -446,8 +474,9 @@ up() {
 }
 ```
 
-My modifications are a result of combining the functionalities of these two `up` functions. 
+</details>
 
+My modifications are a result of combining the functionalities of these two `up` functions.
 
 ### [Jonathan Suh’s Terminal Colors for Bash (jonsuh on GitHub)](https://gist.github.com/jonsuh/3c89c004888dfc7352be)
 

@@ -115,7 +115,7 @@ Soft pastels on a deep blue-gray, a bit lighter than Mocha.
 
 ### Catppuccin Mocha
 
-Soft pastels on the darkest Catppuccin background – a popular favorite! The sample config uses this one.
+Soft pastels on the darkest Catppuccin background – a popular favorite! The [sample config](./up_settings.conf) uses this one.
 
 ![Catppuccin Mocha colors](./themes/previews/catppuccin_mocha.svg)
 

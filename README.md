@@ -5,9 +5,12 @@
 </h1>
 -->
 
-📜 **Contents:** [Features](#-key-features) · [Installation](#-installation) · [Usage](#-usage) · [Path History](#-path-history-optional) · [Configuration](#-configuration) · [Uninstalling](#-uninstalling)
+📜 **Contents:** ⭐[Features](#-key-features) · ⚙️[Installation](#-installation) · ⌨️[Usage](#-usage) · 🕘 [Path History](#-path-history-optional) · 🎨 [Configuration](#-configuration) · 🧹 [Uninstalling](#-uninstalling)
 
-![Penrose stairs showing up and ph commands](assets/up_penrose_stairs.svg "The Penrose stairs, a.k.a. the impossible staircase")
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/up_penrose_stairs-dark.svg">
+  <img src="assets/up_penrose_stairs-light.svg" alt="Penrose stairs showing up and ph commands" title="The Penrose stairs, a.k.a. the impossible staircase" width="980">
+</picture>
 
 <div align="center">
 
@@ -41,10 +44,10 @@
 - **Jump by index or name:** `up 3`, or `up src`, with tab completion for directories and flags (Unicode and special characters included).
 - **Regex matching:** starts with, ends with, or anywhere, with optional case-insensitivity.
 - **Interactive picking:** browse ancestors and history with [`fzf`](https://github.com/junegunn/fzf).
-- **Path history (optional):** including jumps made with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends.
+- **Path history (optional):** including jumps made with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends. Command history, [Atuin](https://atuin.sh/), etc. can serve as a longer-term record, while `up` can be used as a path workspace.
 - **Bash and Zsh:** all shell script, so there’s nothing to compile and it’s easy to bend to your liking.
 
-## ⚙ Installation
+## ⚙️Installation
 
 ### Requirements
 
@@ -102,7 +105,7 @@ echo 'source ~/.local/share/shell/up/up_completion.bash' >> ~/.zshrc
 >
 > See [XDG Base Directory on the ArchWiki](https://wiki.archlinux.org/title/XDG_Base_Directory) for more.
 
-## ⌨ Usage
+## ⌨️Usage
 
 ```sh
 # Basic navigation
@@ -118,17 +121,10 @@ up -i ssd       # Same, ignoring case
 up -            # Previous directory
 up ~            # HOME directory
 
-# Path history (if enabled)
-up -l           # List path history by recency
-up -F           # Same, but w/ fzf
-ph              # Same, but calling w/ path history wrapper 
-up -L           # List path history by frequency
-up -m           # Same, but w/ fzf
-ph -m           # Same, just a synonym
-
 # More information
 up --help       # Every flag and environment variable
 up -E           # Show your settings w/ color samples
+man up          # Optional manual page (recommended)
 ```
 
 More examples, aliases, and `fzf` options: **[Usage guide](docs/usage.md)**
@@ -149,14 +145,22 @@ export _UP_ENABLE_HIST=true  # Use `alias <command_name>=up_passthru <command_na
 ```
 
 ```sh
-ph           # Pick from all history with fzf
-ph 5         # Jump to the 5th most recent path
-up -l        # List all history sorted by most recent
-up -R 2h     # Pick paths from the last two hours
-up -m        # Pick the most frequently visited paths
-up -p        # Prune paths that no longer exist
-up -y 3      # Copy the 3rd most recent path to the clipboard
-up -vc 6m    # Show and confirm removal of history items over 6 months
+# List and pick history entries
+up -l           # List path history by recency
+up -F           # Same, but w/ interactive fzf picker
+ph              # Same, but calling w/ path history wrapper 
+up -R 2h        # Pick paths from the last two hours
+ph 5            # Jump to the 5th most recent path
+up -j 5         # Same, but using `up` directly
+up -L           # List path history by frequency
+up -m           # Same, but w/ interactive fzf picker
+ph -m           # Same, just a synonym
+
+# Copy, clean, and clear history entries
+up --yank       # Copy latest path to clipboard
+up -y 3         # Copy the 3rd most recent path to clipboard
+up -p           # Prune paths that no longer exist on filesystem
+up -vc 6m       # Show and confirm removal of history items over 6 months
 ```
 
 To log jumps made with other commands too, and history-related usage: **[Path History guide](docs/history.md)**
