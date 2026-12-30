@@ -5,7 +5,7 @@
 </h1>
 -->
 
-📜 **Contents:** ⭐[Features](#-key-features) · ⚙️[Installation](#-installation) · ⌨️[Usage](#-usage) · 🕘 [Path History](#-path-history-optional) · 🎨 [Configuration](#-configuration) · 🧹 [Uninstalling](#-uninstalling)
+📜 **Contents:** ⭐ [Features](#-key-features) · ⚙️ [Installation](#installation) · ⌨️ [Usage](#usage) · 🕘 [Path History](#-path-history-optional) · 🎨 [Configuration](#-configuration) · 🧹 [Uninstalling](#-uninstalling)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/up_penrose_stairs-dark.svg">
@@ -47,6 +47,7 @@
 - **Path history (optional):** including jumps made with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends. Command history, [Atuin](https://atuin.sh/), etc. can serve as a longer-term record, while `up` can be used as a path workspace.
 - **Bash and Zsh:** all shell script, so there’s nothing to compile and it’s easy to bend to your liking.
 
+<a id="installation"></a>
 ## ⚙️Installation
 
 ### Requirements
@@ -105,6 +106,7 @@ echo 'source ~/.local/share/shell/up/up_completion.bash' >> ~/.zshrc
 >
 > See [XDG Base Directory on the ArchWiki](https://wiki.archlinux.org/title/XDG_Base_Directory) for more.
 
+<a id="usage"></a>
 ## ⌨️Usage
 
 ```sh

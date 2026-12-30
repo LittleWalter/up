@@ -1,17 +1,22 @@
 [← Back to the main README](../README.md)
 
+📜 **Contents:** 🎚️[Enable Path History](#enable) · ✏️ [Entries](#entries) · 🐞 [Known Issues](#-known-issues) · ✅ [TODOs](#-todos) · 💡[Ideas](#-ideas) · 🍿 [Credits](#credits)
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/up_penrose_triangle-dark.svg">
-  <img src="assets/up_penrose_triangle-light.svg" alt="Penrose triangle showing how up fits with your tools" title="The Penrose triangle, a.k.a. the Penrose tribar or the impossible triangle" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/up_penrose_triangle-dark.svg">
+  <img src="../assets/up_penrose_triangle-light.svg" alt="Penrose triangle showing how up fits with your tools" title="The Penrose triangle, a.k.a. the Penrose tribar or the impossible triangle" width="900">
 </picture>
 
 # Path History (Optional)
 
 Keep track of directory changes with a plain-text history log.
 
-Path history is disabled by default. Choose which directory-changing commands to track using [`up_passthru`](#up-passthru-helper-function).
+Path history is disabled by default.
 
-## Enable Path History
+Choose which directory-changing commands to track using [`up_passthru`](#up-passthru), otherwise paths are only recorded with `up`.
+
+<a id="enable"></a>
+## 🎚️ Enable Path History
 
 To enable path history tracking in up, add the following to your `.bashrc`, `.zshrc`, or `.zshenv`:
 
@@ -231,6 +236,7 @@ To access the following wrapper functions, set the `_UP_ENABLE_HIST` environment
 export _UP_ENABLE_HIST=true
 ```
 
+<a id="up_passthru"></a>
 ### `up_passthru` Helper Function
 
 By default, `up` only tracks its own path history when `_UP_ENABLE_HIST=true` is exported.

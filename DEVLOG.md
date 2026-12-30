@@ -1,4 +1,4 @@
-📜 **Contents:** 🏃[Motivation & Goals](#motivation--goals) · ✏️ [Entries](#-entries) · 🐞[Known Issues](#-known-issues) · ✅ [TODOs](#-todos) · 💡[Ideas](#-ideas) · 🍿[Credits](#-credits)
+📜 **Contents:** 🏃[Motivation & Goals](#motivation--goals) · ✏️ [Entries](#entries) · 🐞 [Known Issues](#-known-issues) · ✅ [TODOs](#-todos) · 💡[Ideas](#-ideas) · 🍿 [Credits](#credits)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/penrose_trail-dark.svg">
@@ -15,6 +15,7 @@ The goal of this project is to deepen my understanding of shell scripting, speci
 
 Maybe I’ll get around to learning POSIX-compliant scripting for portability later.
 
+<a id="entries"></a>
 ## ✏️Entries
 
 ### December 2026
@@ -38,6 +39,9 @@ With the exception of simple, to-the-point documentation, the trick is making su
 * __New:__
     - Added `-y` / `--yank` to `up` and `ph` to copy a history path to the clipboard, plus [tests](./tests/up_yank_test.bats).
     - `-y` works over SSH, including headless servers, by sending an OSC 52 escape sequence to your local terminal.
+* __Documentation__:
+    - [`docs/requirements.md`](./docs/requirements.md): Added a page that details the requirements and recommendations.
+
 
 #### __[2026-12-28]__
 
@@ -395,6 +399,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 - [x] Improve and reorganize the documentation
 - [x] Add optional `rmd` script so that `fzf` can safely delete paths
 - [x] Add more tab completions for flags — the surface area of these scripts are fairly large!
+- [ ] For `-S` / `--size`: Add history log file size using in base 2 (kibibyte/KiB = 1024 bytes)
 
 #### March 2025
 
@@ -421,6 +426,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 - [ ] History session management.
 - [ ] Bookmarking paths.
 
+<a id="credits"></a>
 ## 🍿Credits
 
 Thanks to the original script writers and public shell configs!

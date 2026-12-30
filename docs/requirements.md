@@ -1,12 +1,13 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** [Shell](#shell) · [Standard Tools](#standard-tools) · [Optional Tools](#optional-tools) · [Terminal Emulators](#terminal-emulators) · [Development](#development)
+📜 **Contents:** 🐚 [Shell](#shell) · 🛠️ [Standard Tools](#standard-tools) · 🧩 [Optional Tools](#tools) · `>_` [Terminal Emulators](#terminal-emulators) · 💻 [Development](#development)
 
 # Requirements
 
 What `up` needs, what’s optional, and which terminals work nicely with it.
 
-## Shell
+<a id="shell"></a>
+## 🐚 Shell
 
 `up` needs Bash or Zsh. There’s nothing to compile.
 
@@ -19,7 +20,8 @@ In Zsh, tab completion needs `compinit` and `bashcompinit` loaded before `up.bas
 
 In Bash, completing the arguments of a command wrapped by `up_passthru` needs the [`bash-completion`](https://github.com/scop/bash-completion) package.
 
-## Standard Tools
+<a id="standard-tools"></a>
+## 🛠️ Standard Tools
 
 Most systems already have these.
 
@@ -39,7 +41,8 @@ Most systems already have these.
 > brew install coreutils
 > ```
 
-## Optional Tools
+<a id="optional-tools"></a>
+## 🧩 Optional Tools
 
 ### Interactive Jumping
 
@@ -107,7 +110,8 @@ Help and history lists use the first of these found, in order: [`bat`](https://g
 | [`rmd`](../bin/README.md) | POSIX `sh`. Uses `eza`, `tree`, and `less` for richer previews if installed |
 | [Sample configuration](../examples/up_settings.conf) | `eza`, `gstat`, and `rmd`, or edit out what you don’t have. Its `ctrl-d` binding uses `fzf` 0.45.0+ features |
 
-## Terminal Emulators
+<a id="terminal-emulators"></a>
+## `>_` Terminal Emulators
 
 Any ANSI-compatible terminal should work. Only **Alacritty** and **WezTerm** have been tested with these scripts. The rest reportedly work with Nerd Fonts, though most need one installed and selected.
 
@@ -146,7 +150,8 @@ Any ANSI-compatible terminal should work. Only **Alacritty** and **WezTerm** hav
 | Rex | macOS, Linux server, iOS client | Free terminal and multiplexer built on `libghostty` (which is MIT-licensed); no license published for Rex itself | [Site](https://superlogical.com/) |
 | Terminal.app | macOS | Default on macOS. It looks pretty awful, but perfect for installing [Homebrew](https://brew.sh/), then another terminal | [Guide](https://support.apple.com/guide/terminal/welcome/mac) |
 
-## Development
+<a id="development"></a>
+## 💻 Development
 
 Only needed to work on `up` itself. See [Contributing](../CONTRIBUTING.md) and [Tests](../tests/README.md).
 
