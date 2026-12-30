@@ -1,8 +1,16 @@
-# `up` Color Themes
+[← Back to the main README](../README.md)
+
+📜 **Contents:** ⌨️ [Usage](#usage) · 👆 [`fzf` Colors](#fzf) · 🫟 [Themes](#themes)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/color_themes-dark.svg">
+  <img src="../../assets/color_themes-light.svg" alt="Color Themes" width="980">
+</picture>
 
 Each `.conf` file sets the six `_UP_*_STYLE` variables for one theme. `_UP_STRIPE_STYLE` is a subtle background for every second row of the history lists, mixed from the theme’s background and text colors.
 
-## Usage
+<a id="usage"></a>
+## ⌨️ Usage
 
 1. Open a theme file and copy its `_UP_*_STYLE` lines.
 2. Paste them into `~/.config/up/up_settings.conf`, replacing any existing style lines.
@@ -10,13 +18,15 @@ Each `.conf` file sets the six `_UP_*_STYLE` variables for one theme. `_UP_STRIP
 
 Style variables exported in your shell configuration take precedence over the config file.
 
-## `fzf` Colors (Optional)
+<a id="fzf"></a>
+## 👆 `fzf` Colors (Optional)
 
 Each file also has commented `--color` lines. Paste them inside `_UP_FZF_PWDOPTS` and `_UP_FZF_HISTOPTS`, remove the leading `#`, and delete your old `--color` lines.
 
 Themes need a terminal with 24-bit color. Light themes are meant for light terminal backgrounds.
 
-## Themes
+<a id="themes"></a>
+## 🫟 Themes
 
 These are unofficial adaptations of each palette for `up`. The Source column links to the original project or source repository.
 

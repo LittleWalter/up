@@ -894,16 +894,17 @@ if command -v up &>/dev/null; then
     source "$_UP_COMPLETION_PATH"
   fi
   # Path navigation aliases for convenience
-  alias u="up -i"             # Jump to nearest regex match, case-insensitive
-  alias 1="up 1"              # Jump to parent, or up one directory
-  alias 2="up 2"              # Jump to grandparent, or up two directories
-  alias 3="up 3"              # Up three directories
-  alias 4="up 4"              # Up four directories
+  alias u='up -i'             # Jump to nearest regex match, case-insensitive
+  alias 1='up 1'              # Jump to parent, or up one directory
+  alias 2='up 2'              # Jump to grandparent, or up two directories
+  alias 3='up 3'              # Up three directories
+  alias 4='up 4'              # Up four directories
   # Check if path history logging is enabled
   if [[ "$(up -H)" =~ enabled ]]; then
-    alias cd="up_passthru cd" # Track path history with `cd`
-    alias m="up -m"           # Open most frequently visited paths in `fzf`
-    alias recent="up -R 1d"   # List paths accessed in the last 24 hours
+    alias cd='up_passthru cd' # Track path history with `cd`
+    alias m='up -m'           # Open most frequently visited paths in `fzf`
+    alias recent='up -R 1d'   # List paths accessed in the last 24 hours
+    alias y='up -vy'          # Copy path to clipboard and show it
   fi
 fi
 .fi

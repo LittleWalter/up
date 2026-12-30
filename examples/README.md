@@ -1,15 +1,21 @@
 [← Back to the main README](../README.md)
 
-# `up` Configuration Examples
+📜 **Contents:** ⚙️ [Install](#installing) · ⚠️ [Before You Use It](#before) · 🛠️ [Optional Tools](#optional) · 📝 [Editing](#editing) · 🫟 [Theme Previews](#themes)
 
-Sample configuration for `up`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/config_examples-dark.svg">
+  <img src="../assets/config_examples-light.svg" alt="Config Examples" width="980">
+</picture>
+
+Sample configurations for `up`.
 
 | Path | Contents |
 | --- | --- |
 | [`up_settings.conf`](./up_settings.conf) | A complete configuration file: behavior, history, `fzf` options, and styles |
 | [`themes/`](./themes/) | Color themes; see its [README](./themes/README.md) |
 
-## Installing the Config
+<a id="installing"></a>
+## ⚙️ Install the Config
 
 From the repository root:
 
@@ -22,7 +28,8 @@ cp -i examples/up_settings.conf ~/.config/shell/up/
 
 To keep the file elsewhere, set `_UP_CONFIG_FILE` to its path *before* sourcing `up.bash`.
 
-## Before You Use It
+<a id="before"></a>
+## ⚠️ Before You Use It
 
 This is a personal setup, so review these settings to fit your desired configuration:
 
@@ -50,7 +57,8 @@ With `fzf` 0.45.0+, you can skip the reload when you cancel the deletion:
 
 If you delete the current directory, or one of its parents, `up` moves you to the nearest remaining parent when `fzf` closes with `Esc` or `Ctrl-C`.
 
-## Optional Tools
+<a id="optional"></a>
+## 🛠️ Optional Tools
 
 | Tool | Used for | Without it |
 | --- | --- | --- |
@@ -60,7 +68,8 @@ If you delete the current directory, or one of its parents, `up` moves you to th
 | [`rmd`](../bin/README.md) | `Ctrl-D` delete | Remove the binding |
 | [Nerd Font](https://www.nerdfonts.com) | Icons | Icons may not display |
 
-## Editing the File
+<a id="editing"></a>
+## 📝 Editing the File
 
 * Use `KEY=value` lines, or arrays with `(` and `)` on their own lines as shown.
 * In `fzf` preview and key-binding commands, use `{1}` (the full path), not `{}`.
@@ -69,7 +78,8 @@ If you delete the current directory, or one of its parents, `up` moves you to th
 
 See `man up` or `up --help` for every setting.
 
-## Theme Previews
+<a id="themes"></a>
+## 🫟 Theme Previews
 
 Each preview shows the six style colors on the theme’s background, including the row stripe used in history lists. See [`themes/`](./themes/) to install one, including optional `fzf` colors.
 

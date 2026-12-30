@@ -246,11 +246,18 @@ export _UP_ENABLE_HIST=true
 <a id="up-passthru"></a>
 ### `up_passthru` Helper Function
 
-![`up_passthru --help` Screenshot](../assets/up_passthru_screenshot.jpg "`up_passthru --help` screenshot")
-
 By default, `up` only tracks its own path history when `_UP_ENABLE_HIST=true` is exported.
 
 To capture and track global path histories, use the `up_passthru` helper function by adding aliases to `.bashrc` and `.zshrc`.
+
+<details>
+<summary>⛶  <b>`up_passthru --help` Screenshot</b></summary>
+
+![`up_passthru --help` Screenshot](../assets/up_passthru_screenshot.jpg "`up_passthru --help` screenshot")
+
+</details>
+
+#### Examples
 
 ```bash
 # Record directory changes made by other commands in up's history.
@@ -288,7 +295,12 @@ alias cdg='up_passthru cdg'
 
 If you are tracking path history of `cd`, `zoxide`, `jump`, etc., using `up_passthru`, this is a more intuitive interface.
 
+<details>
+<summary>⛶  <b>`ph --help` Screenshot</b></summary>
+
 ![ph --help screenshot](../assets/ph_help_screenshot.jpg "`ph --help` is an `up` wrapper for path history")
+
+</details>
 
 ### Keybind for `ph` (Optional)
 
