@@ -1,14 +1,18 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** [Check Settings](#check-your-settings) · [Shell Config](#option-1-add-to-your-shell-configuration) · [Settings File](#option-2-specify-a-configuration-file) · [Output Style Environment Variables](#output-style-environment-variables) · [Paging](#paging)
+📜 **Contents:** ⚙️ [Check Settings](#check-settings) · 🐚 [Shell Config](#shell-config) · 📄 [Config File](#config-file) · 🫟  [Style Environment Variables](#style-environment-variables)  · 📟  [Paging](#paging)
 
-# Configuration
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/configuration-dark.svg">
+  <img src="../assets/configuration-light.svg" alt="Configuration" width="980">
+</picture>
 
 `up` offers two straightforward methods to configure environment variables: directly in your shell configuration or through an optional configuration file.
 
 For a complete list of available environment variables and their default values, refer to `up --help` or consult the optional man page.
 
-## Checking Your Settings
+<a id="check-settings"></a>
+## ⚙️ Checking Settings
 
 Use `-E` / `--env` to see what `up` is using right now:
 
@@ -27,7 +31,8 @@ It lists every variable `up` reads, the value in effect, and whether it is set (
 
 In your terminal, the sample is drawn in that style, unless color is off (`-N` or `NO_COLOR`). Most settings are read when `up` loads, so reload your shell after changing one.
 
-## **Option 1:** Add to Your Shell Configuration
+<a id="shell-config"></a>
+## 🐚 **Option 1:** Add to Your Shell Configuration
 
 Define environment variables directly in your shell configuration file (`.bashrc`, `.zshrc`, or `.zshenv`). This approach integrates seamlessly into your existing shell setup:
 
@@ -39,7 +44,8 @@ export _UP_ALWAYS_VERBOSE=true
 …
 ```
 
-## **Option 2:** Specify a Configuration File
+<a id="config-file"></a>
+## 📄 **Option 2:** Specify a Configuration File
 
 You can centralize your environment variable definitions in a dedicated configuration file. By default, `up` looks for `~/.config/up/up_settings.conf`. To use a custom path, set the `_UP_CONFIG_FILE` environment variable:
 
@@ -74,7 +80,8 @@ Variables are expanded automatically (e.g., `$HOME` becomes `/home/user`). If a 
 > [!IMPORTANT]
 > The samples in [`./examples/`](../examples/) include the author’s personal setup. It uses [`eza`](https://github.com/eza-community/eza), the [GNU Coreutils](https://www.gnu.org/software/coreutils/) version of `stat` (installed as `gstat`), and the bundled [`rmd`](../bin/README.md) script for the `ctrl-d` delete binding. Without Coreutils, replace `gstat` with `stat`; without `rmd`, remove the `ctrl-d` binding.
 
-## Output Style Environment Variables
+<a id="style-environment-variables"></a>
+## 🫟 Style Environment Variables
 
 ![up example using the Catppuccin Mocha theme for style output](../assets/up_catppuccin_mocha_theme_example.jpg "Style example: Catppuccin Mocha theme in WezTerm")
 ___Example:___ _The dark pastel tones of Catppuccin Mocha_
@@ -138,7 +145,8 @@ In the `fzf` pickers, `up` then passes `--no-color`, which overrides the `--colo
 
 Like `-n`, `-N` goes in any position for `up` and `ph`, but must come before the command for `up_passthru`.
 
-## Paging
+<a id="paging"></a>
+## 📟 Paging
 
 Help text (`up`, `ph`, and `up_passthru`) and history lists (`-l`, `-L`) use the first available of `bat`, `less`, `most`, or `more`. To pick your own, set `_UP_PAGER_PATH` to a command name or full path (without options). To always print directly, set `_UP_NO_PAGER`:
 

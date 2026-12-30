@@ -5,7 +5,7 @@
 </h1>
 -->
 
-📜 **Contents:** ⭐ [Features](#-key-features) · ⚙️ [Installation](#installation) · ⌨️ [Usage](#usage) · 🕘 [Path History](#-path-history-optional) · 🎨 [Configuration](#-configuration) · 🧹 [Uninstalling](#-uninstalling)
+📜 **Contents:** ▶️ [Demos](#demos) · ⭐ [Features](#features) · ⚙️ [Installation](#installation) · ⌨️ [Usage](#usage) · 🕘 [Path History](#path-history) · 🎨 [Configuration](#configuration) · 🧹 [Uninstalling](#uninstalling)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/up_penrose_stairs-dark.svg">
@@ -24,7 +24,8 @@
 
 `up` is a Bash and Zsh script for jumping to parent and ancestor directories by number or name, with autocomplete and regex support. Browse them with `fzf`, and optionally track your path history.
 
-## Bash & Zsh Demos
+<a id="demos"></a>
+## ▶️ Bash & Zsh Demos
 
 ![vhs animation showing the up script in action](assets/up_vhs_demo_animation.gif "See `up` in action using charmbracelet’s `vhs` tool in Bash!")
 
@@ -39,16 +40,17 @@
 
 </details>
 
+<a id="features"></a>
 ## ⭐ Key Features
 
 - **Jump by index or name:** `up 3`, or `up src`, with tab completion for directories and flags (Unicode and special characters included).
 - **Regex matching:** starts with, ends with, or anywhere, with optional case-insensitivity.
 - **Interactive picking:** browse ancestors and history with [`fzf`](https://github.com/junegunn/fzf).
-- **Path history (optional):** including jumps made with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends. Command history, [Atuin](https://atuin.sh/), etc. can serve as a longer-term record, while `up` can be used as a path workspace.
+- **Path history (optional):** including jumps made with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends. Command `history`, [`atuin`](https://atuin.sh/), etc. can serve as a longer-term record, while `up` can be used as a path workspace.
 - **Bash and Zsh:** all shell script, so there’s nothing to compile and it’s easy to bend to your liking.
 
 <a id="installation"></a>
-## ⚙️Installation
+## ⚙️ Installation
 
 ### Requirements
 
@@ -107,7 +109,7 @@ echo 'source ~/.local/share/shell/up/up_completion.bash' >> ~/.zshrc
 > See [XDG Base Directory on the ArchWiki](https://wiki.archlinux.org/title/XDG_Base_Directory) for more.
 
 <a id="usage"></a>
-## ⌨️Usage
+## ⌨️ Usage
 
 ```sh
 # Basic navigation
@@ -138,6 +140,7 @@ More examples, aliases, and `fzf` options: **[Usage guide](docs/usage.md)**
 
 </details>
 
+<a id="path-history"></a>
 ## 🕘 Path History (Optional)
 
 Turn it on in your shell config:
@@ -167,10 +170,12 @@ up -vc 6m       # Show and confirm removal of history items over 6 months
 
 To log jumps made with other commands too, and history-related usage: **[Path History guide](docs/history.md)**
 
+<a id="configuration"></a>
 ## 🎨 Configuration
 
 Set `_UP_*` variables in your shell config or in `~/.config/up/up_settings.conf`. See the **[Configuration guide](docs/configuration.md)** for styles and paging, or borrow one of the [color themes](examples/themes/README.md).
 
+<a id="uninstalling"</a>
 ## 🧹 Uninstalling
 
 `up` installs no background services: remove the lines you added to your config and delete the files.

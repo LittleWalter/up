@@ -1,8 +1,11 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** 🐚 [Shell](#shell) · 🛠️ [Standard Tools](#standard-tools) · 🧩 [Optional Tools](#tools) · `>_` [Terminal Emulators](#terminal-emulators) · 💻 [Development](#development)
+📜 **Contents:** 🐚 [Shell](#shell) · 🛠️ [Standard Tools](#standard-tools) · 🧩 [Optional Tools](#optional-tools) · `>_` [Terminal Emulators](#terminal-emulators) · 💻 [Development](#development) 
 
-# Requirements
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/requirements-dark.svg">
+  <img src="../assets/requirements-light.svg" alt="Requirements" width="980">
+</picture>
 
 What `up` needs, what’s optional, and which terminals work nicely with it.
 
@@ -93,7 +96,7 @@ GNU Screen isn't supported. Without an SSH session or a clipboard tool, `-y` rep
 
 ### Paging
 
-Help and history lists use the first of these found, in order: [`bat`](https://github.com/sharkdp/bat) (`batcat` on some systems), `less`, `most`, `more`. Without any, `up` prints directly via `cat`. See [Paging](configuration.md#paging) to choose your own.
+Help and history lists use the first of these found, in order: [`bat`](https://github.com/sharkdp/bat) (`batcat` on some systems), `less`, `most`, `more`. Without any, `up` prints directly via `cat` as a fallback. See [Paging](configuration.md#paging) to choose your own.
 
 ### Fonts and Color
 
@@ -119,7 +122,7 @@ Any ANSI-compatible terminal should work. Only **Alacritty** and **WezTerm** hav
 
 | Terminal | Platforms | Notes | Official | Source |
 | --- | --- | --- | --- | --- |
-| Alacritty | Linux, BSD, macOS, Windows | Fast and minimal; TOML config, built-in vi mode, no tabs or splits | [Site](https://alacritty.org/) | [GitHub](https://github.com/alacritty/alacritty) |
+| Alacritty | Linux, BSD, macOS, Windows | Fast and minimal; portable TOML config, built-in vi mode for viewport selection, no tabs or splits | [Site](https://alacritty.org/) | [GitHub](https://github.com/alacritty/alacritty) |
 | foot | Linux (Wayland) | Lightweight, written in C | [Site](https://codeberg.org/dnkl/foot) | [Codeberg](https://codeberg.org/dnkl/foot) |
 | Ghostty | Linux, macOS | GPU-accelerated, native UI, built-in Nerd Font support | [Site](https://ghostty.org/) | [GitHub](https://github.com/ghostty-org/ghostty) |
 | GNOME Console | Linux (GNOME) | Simple, with tabs | [Site](https://apps.gnome.org/Console/) | [GitLab](https://gitlab.gnome.org/GNOME/console) |
@@ -137,7 +140,7 @@ Any ANSI-compatible terminal should work. Only **Alacritty** and **WezTerm** hav
 | Terminator | Linux | Tiled grids of terminals in one window | [Site](https://gnome-terminator.org/) | [GitHub](https://github.com/gnome-terminator/terminator) |
 | Velocitty | Linux | From the Linux Mint team, GPLv3+ | [GitHub](https://github.com/xapp-project/velocitty) | [GitHub](https://github.com/xapp-project/velocitty) |
 | Warp | Linux, macOS, Windows | AGPL client with a heavy focus on AI features | [Site](https://www.warp.dev/) | [GitHub](https://github.com/warpdotdev/warp) |
-| WezTerm | Cross-platform | Lua configuration, ligatures, images, built-in multiplexer | [Site](https://wezterm.org/) | [GitHub](https://github.com/wezterm/wezterm) |
+| WezTerm | Cross-platform | Portable Lua configuration, ligatures, images, built-in multiplexer | [Site](https://wezterm.org/) | [GitHub](https://github.com/wezterm/wezterm) |
 | Windows Terminal | Windows | Default on Windows 11, handy with WSL | [Docs](https://learn.microsoft.com/en-us/windows/terminal/) | [GitHub](https://github.com/microsoft/terminal) |
 | xfce4-terminal | Linux (Xfce) | Lightweight, with a drop-down mode | [Docs](https://docs.xfce.org/apps/xfce4-terminal/start) | [GitLab](https://gitlab.xfce.org/apps/xfce4-terminal) |
 | xterm | X11 | The classic; set a Nerd Font with `faceName` | [Site](https://invisible-island.net/xterm) | [GitHub snapshots](https://github.com/ThomasDickey/xterm-snapshots) |

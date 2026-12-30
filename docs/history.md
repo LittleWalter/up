@@ -1,6 +1,6 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** 🎚️[Enable Path History](#enable) · ✏️ [Entries](#entries) · 🐞 [Known Issues](#-known-issues) · ✅ [TODOs](#-todos) · 💡[Ideas](#-ideas) · 🍿 [Credits](#credits)
+📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · `⁀➴` [Jump](#jump) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 👆 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/up_penrose_triangle-dark.svg">
@@ -16,7 +16,7 @@ Path history is disabled by default.
 Choose which directory-changing commands to track using [`up_passthru`](#up-passthru), otherwise paths are only recorded with `up`.
 
 <a id="enable"></a>
-## 🎚️ Enable Path History
+## 🎚️  Enable Path History
 
 To enable path history tracking in up, add the following to your `.bashrc`, `.zshrc`, or `.zshenv`:
 
@@ -43,7 +43,8 @@ export _UP_HISTSIZE=1000
 >
 > Refer to the [example configurations](../examples/README.md) for more information, or take a look at the [full sample configuration](../examples/up_settings.conf).
 
-## Exclude Paths from History
+<a id="exclude"></a>
+## ❌ Exclude Paths from History
 
 Exclude paths from history logging with the `_UP_EXCLUDED_PATHS` environment variable in `.bashrc`, `.zshrc`, or `.zshenv`:
 
@@ -63,7 +64,8 @@ export _UP_EXCLUDED_PATHS
 >
 > `_UP_EXCLUDED_PATHS` accepts full paths only; relative paths and [glob patterns](https://en.wikipedia.org/wiki/Glob_(programming)) are not supported. Ensure that all entries are formatted correctly and represent valid directories or files to avoid unexpected behavior.
 
-## List All History Entries
+<a id="list"></a>
+## `⫶☰` List All History Entries
 
 While the history file is ordered by oldest to newest, path histories are indexed by most recent.
 
@@ -81,7 +83,8 @@ $ up --list-freq
 
 Every second row is striped to make long lists easier to scan. See [Row Striping](configuration.md#row-striping) to change the color or turn it off.
 
-## Jump to a Specific History Index
+<a id="jump"></a>
+## `⁀➴` Jump to a Specific History Index
 
 ### Copy a Path to the Clipboard
 
@@ -104,7 +107,8 @@ To jump to an index, use the `-j` / `--jump-hist` flags:
 $ up -j 34 # jump to the 34th most recent tracked path
 ```
 
-## Show the Current History Size
+<a id="log-size"></a>
+## 📏 History Log File Size
 
 Display the size of the history with `-S` / `--size`:
 
@@ -113,7 +117,8 @@ $ up --size
 up: history size: [=================...] 88% (221/250)
 ```
 
-## Clear and Prune History Entries
+<a id="clear-and-prune"></a>
+## 🗑️ Clear and Prune History Entries
 
 Clear history entries with `-c` / `--clear` and passing a timeframe argument in the form `<integer>(min|h|d|m)`, where `min` represents minutes, `h` for hours, `d` for days, and `m` for months.
 
@@ -162,7 +167,8 @@ $ up --prune-hist
 up: pruned history: removed 28 invalid paths (24 remaining, max: 250)
 ```
 
-## Use `fzf` (Fuzzy Finder) to Inspect and Jump Path History
+<a id="fzf"></a>
+## 👆 Use `fzf` (Fuzzy Finder) to Inspect and Jump Path History
 
 ```sh
 $ up -F
@@ -228,7 +234,8 @@ _UP_FZF_HISTOPTS=(
 export _UP_FZF_HISTOPTS
 ```
 
-## `up` Wrapper Functions
+<a id="wrappers"></a>
+## 📦 `up` Wrapper Functions
 
 To access the following wrapper functions, set the `_UP_ENABLE_HIST` environment variable within `.bashrc`, `.zshrc`, or `.zshenv`:
 

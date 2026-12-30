@@ -1,4 +1,4 @@
-📜 **Contents:** 🏃[Motivation & Goals](#motivation--goals) · ✏️ [Entries](#entries) · 🐞 [Known Issues](#-known-issues) · ✅ [TODOs](#-todos) · 💡[Ideas](#-ideas) · 🍿 [Credits](#credits)
+📜 **Contents:** 🏃[Motivation & Goals](#motivation-and-goals) · ✏️ [Entries](#entries) · 🐞 [Known Issues](#known-issues) · ✅ [TODOs](#todos) · 💡 [Ideas](#ideas) · 🍿 [Credits](#credits)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/penrose_trail-dark.svg">
@@ -9,6 +9,7 @@
 
 Development notes. Not quite a CHANGELOG (or, perhaps, a very wordy one).
 
+<a id="motivation-and-goals"></a>
 ## 🏃Motivation & Goals
 
 The goal of this project is to deepen my understanding of shell scripting, specifically Bash and Zsh, by building something useful. While I recognize there are excellent existing solutions for directory navigation, this project serves as a creative opportunity to experiment and learn.
@@ -32,7 +33,7 @@ The marketing-copy-type stuff is a bit hit-or-miss. There’s just something off
 
 That said, LLMs are pretty great at cleaning up grammar, catching typos, and rephrasing documentation for clarity—especially when tired. Don’t like how a sentence reads? Well, now we can even iterate over English sentences, too!
 
-With the exception of simple, to-the-point documentation, the trick is making sure the output still reflects your voice, tone, and general verbiage. (Not to mention the overuse of em dashes and bullet points.) You don’t want the clankers zapping all the personality out of your prose. 🤖⚡️ In that sense, it’s best to think of these advanced chatbots as fancy autocorrect, more or less like the kind you’d find in a word processor.
+With the exception of simple, to-the-point documentation, the trick is making sure the output still reflects your voice, tone, and general verbiage. (Not to mention the overuse of em dashes and bullet points.) You don’t want the clankers zapping all the personality out of your prose. 🤖⚡️ In that sense, it’s best to think of these advanced chatbots as fancy autocorrect, more or less like what you’d find in a word processor or [LanguageTool](https://languagetool.org/).
 
 #### __[2026-12-29]__
 
@@ -41,6 +42,7 @@ With the exception of simple, to-the-point documentation, the trick is making su
     - `-y` works over SSH, including headless servers, by sending an OSC 52 escape sequence to your local terminal.
 * __Documentation__:
     - [`docs/requirements.md`](./docs/requirements.md): Added a page that details the requirements and recommendations.
+    - Added Penrose tiling banners for [`docs/configuration.md`](./docs/configuration.md), [`docs/requirements.md`](./docs/requirements.md).
 
 
 #### __[2026-12-28]__
@@ -360,6 +362,7 @@ Regular commits to main branch.
 
 </details>
 
+<a id="known-issues"></a>
 ## 🐞 Known Issues
 
 There may be skill-related limitations: I’m not a Bash scripting expert.
@@ -369,6 +372,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 * Tab completion list not in order of `PWD`
     * There’s no guarantee of the completion list order.
 
+<a id="todos"></a>
 ## ✅ TODOs
 
 ### TODOs
@@ -410,6 +414,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
     - [x] History tracking and navigation
 - [x] Add more styling examples in `README.md`, e.g., Dracula, gruvbox.
 
+<a id="ideas"></a>
 ## 💡Ideas
 
 ### December 2026
