@@ -1,6 +1,8 @@
 #!/usr/bin/env bats
 # `-y`/`--yank` and `-Y`/`--yank-full`, in Bash and Zsh. A stand-in `pbcopy` replaces the clipboard.
 
+bats_require_minimum_version 1.5.0
+
 setup() {
 	export REPO="${REPO:-$BATS_TEST_DIRNAME/..}"
 
@@ -26,16 +28,34 @@ setup() {
 # Run a snippet with `up` loaded: $1=<bash|zsh> $2=<snippet>
 run_in() {
 	command -v "$1" >/dev/null || skip "$1 not installed"
-	local flags="--norc --noprofile"
-	[ "$1" = zsh ] && flags="-f"
-	run "$1" $flags -c 'source "$REPO/up.bash" || exit 99
+
+	local flags=(--norc --noprofile)
+	[ "$1" = zsh ] && flags=(-f)
+
+	local expected="${3:-0}"
+
+	local script='
+		source "$REPO/up.bash" || exit 99
 		builtin cd -- "$HOME" || exit 98
-		'"$2"
+	'
+
+	script+=$'\n'"$2"
+
+	run "-$expected" "$1" "${flags[@]}" -c "$script"
 }
 
 # The clipboard holds exactly $1, with no trailing newline
+# copied() {
+# 	printf '%s' "$1" | cmp - "$ROOT/clipboard"
+# }
+
 copied() {
-	printf '%s' "$1" | cmp - "$ROOT/clipboard"
+	if ! printf '%s' "$1" | cmp - "$ROOT/clipboard"; then
+		echo "Expected clipboard: [$1]" >&3
+		echo "Actual clipboard:" >&3
+		cat "$ROOT/clipboard" >&3 2>/dev/null || echo "(missing)" >&3
+		return 1
+	fi
 }
 
 check_default_is_latest() {
@@ -84,10 +104,10 @@ check_tilde_and_full() {
 check_bad_index() {
 	local index
 	for index in 0 4 nope; do
-		run_in "$1" "up -y $index"
-		[ "$status" -ne 0 ]
+		run_in "$1" "up -y $index" 2
+		[ "$status" -eq 2 ] || return 1
 		[[ "$output" == *"history index"* ]] || return 1
-		[ ! -e "$ROOT/clipboard" ]
+		[ ! -e "$ROOT/clipboard" ] || return 1
 	done
 }
 
@@ -95,13 +115,13 @@ check_no_history() {
 	: >"$_UP_HISTFILE"
 	local cmd
 	for cmd in "up -y" "up -y 2" "ph -y"; do
-		run_in "$1" "$cmd"
+		run_in "$1" "$cmd" 1
 		[ "$status" -ne 0 ]
 		[[ "$output" == *"no history entries to copy"* ]] || return 1
 	done
 	rm "$_UP_HISTFILE"
 	export _UP_ENABLE_HIST=false
-	run_in "$1" 'up -y'
+	run_in "$1" 'up -y' 127
 	[ "$status" -ne 0 ]
 	[[ "$output" == *"history logging disabled"* ]] || return 1
 	[ ! -e "$ROOT/clipboard" ]
@@ -109,7 +129,7 @@ check_no_history() {
 
 check_tool_failure() {
 	printf '#!/bin/sh\nexit 1\n' >"$ROOT/bin/pbcopy"
-	run_in "$1" 'up -vy'
+	run_in "$1" 'up -vy' 127
 	[ "$status" -ne 0 ]
 	[[ "$output" == *"couldn't copy"* ]] || return 1
 	[[ "$output" != *"copied to clipboard"* ]]
@@ -127,11 +147,23 @@ check_no_color_and_alias() {
 FAKE_TTY='_up::write_tty() { printf "%s" "$1" >"$ROOT/tty"; }
 	'
 
+# sent() {
+# 	local encoded
+# 	encoded=$(printf '%s' "$1" | base64 | tr -d '\n')
+# 	printf '\033]52;c;%s\a' "$encoded" | cmp - "$ROOT/tty"
+# }
+
 # The OSC 52 sequence carries exactly $1
 sent() {
 	local encoded
 	encoded=$(printf '%s' "$1" | base64 | tr -d '\n')
-	printf '\033]52;c;%s\a' "$encoded" | cmp - "$ROOT/tty"
+
+	if ! printf '\033]52;c;%s\a' "$encoded" | cmp - "$ROOT/tty"; then
+		echo "Expected OSC 52 payload: [$encoded]" >&3
+		echo "Actual terminal output:" >&3
+		cat "$ROOT/tty" >&3 2>/dev/null || echo "(missing)" >&3
+		return 1
+	fi
 }
 
 check_ssh_uses_osc52() {
@@ -160,8 +192,10 @@ check_ssh_x11() {
 
 check_ssh_without_terminal() {
 	export SSH_CONNECTION=x
-	run_in "$1" '_up::write_tty() { return 1; }
-		up -vy'
+	run_in "$1" '
+		_up::write_tty() { return 1; }
+		up -vy
+		' 127
 	[ "$status" -ne 0 ]
 	[[ "$output" == *"couldn't copy"* ]]
 }

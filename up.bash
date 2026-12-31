@@ -179,7 +179,7 @@ EOF
     _UP_REGEX_STYLE         Set ANSI styling for regex patterns
     _UP_STRIPE_STYLE        Set ANSI styling for every second row of history lists
     _UP_NO_STRIPES          Disable row striping only (Default: false)
-    NO_COLOR                Turn off color if set to any value (see no-color.org)
+    NO_COLOR                Turn off color if set to any value (Default: unset)
 EOF
 	_up::print_help_label "RELATED COMMANDS"
 	command cat <<EOF
