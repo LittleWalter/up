@@ -36,6 +36,7 @@ _up::leave_deleted_dir() {
 
 # Displays stdin in a pager, or prints it directly if `_UP_NO_PAGER=true` or
 # stdout isn't a terminal. Tries `_UP_PAGER_PATH` first, if set
+# <$1>=help (passes as a language to `bat` for color output, omit for no color)
 _up::page() {
 	if [[ "$_up_no_pager" == true ]] || [[ ! -t 1 ]]; then
 		command cat
@@ -53,21 +54,23 @@ _up::page() {
 		fi
 	fi
 
-	local bat_color=()
+	# `bat`/`batcat`: Handle color output for paginated `up --help` output
+	local bat_color=() bat_lang=()
+	[[ -n "$1" ]] && bat_lang=(--language="$1")
 	[[ "$_up_no_color_mode" == true ]] && bat_color=(--color=never)
 
 	local paginator
 	for paginator in "${paginators[@]}"; do
 		if [[ "$(_up::program_path "$paginator")" == /* ]]; then
 			case "${paginator##*/}" in # match on name, so full paths work
-				bat|batcat) command "$paginator" --style="plain" --wrap="never" "${bat_color[@]}" ;;
+				bat|batcat) command "$paginator" --style="plain" --wrap="never" "${bat_color[@]}" "${bat_lang[@]}" ;;
 				less) command "$paginator" -R -S ;; # -R renders ANSI colors; -S scrolls sideways
 				*) command "$paginator" ;;
 			esac
 			return
 		fi
 	done
-	command cat # Fallback: No paginator available
+	command cat # Fallback: No paginator available, just spit out the whole output 
 }
 
 # Handles the flags that change only how output looks, which can appear anywhere:

@@ -3,8 +3,8 @@
 📜 **Contents:** `⁀➴` [Index](#index) · 📛 [Name](#name) · `.*` [Regex](#regex) · 🌸 [`fzf`](#fzf) · 🌎 [Env](#env) · 📣 [Verbose](#verbose) · 🏠 [Home & Prev](#home)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/usage-dark.svg">
-  <img src="../assets/usage-light.svg" alt="Usage" width="980">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/usage-dark.svg">
+  <img src="../assets/banners/usage-light.svg" alt="Usage" width="980">
 </picture>
 
 <details>

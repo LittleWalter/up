@@ -1,8 +1,8 @@
 📜 **Contents:** 🏃[Motivation & Goals](#motivation-and-goals) · ✏️ [Entries](#entries) · 🐞 [Known Issues](#known-issues) · ✅ [TODOs](#todos) · 💡 [Ideas](#ideas) · 🍿 [Credits](#credits)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/penrose_trail-dark.svg">
-  <img src="assets/penrose_trail-light.svg" alt="Penrose tiling with a trail climbing up" title="Animated Penrose tiling" width="980">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banners/penrose_trail-dark.svg">
+  <img src="assets/banners/penrose_trail-light.svg" alt="Penrose tiling with a trail climbing up" title="Animated Penrose tiling" width="980">
 </picture>
 
 # DEVLOG
@@ -35,10 +35,24 @@ That said, LLMs are pretty great at cleaning up grammar, catching typos, and rep
 
 With the exception of simple, to-the-point documentation, the trick is making sure the output still reflects your voice, tone, and general verbiage. (Not to mention the overuse of em dashes and bullet points.) You don’t want the clankers zapping all the personality out of your prose. 🤖⚡️ In that sense, it’s best to think of these advanced chatbots as fancy autocorrect, more or less like what you’d find in a word processor or [LanguageTool](https://languagetool.org/).
 
+#### __[2026-12-31]__
+
+🎉 NYE changes!
+
+* __Documentation__:
+    - `up --help` now describes `NO_COLOR` like the other variables, with `Default: unset`.
+    - Added SVG banners for [`tests/README.md`](./tests/README.md) and a new [`docs/README.md`](./docs/README.md) that indexes the documentation pages.
+    - Moved SVG banners into [`assets/banners/`](./assets/banners/); was starting to look cluttered.
+* __Tests:__
+    - Tightened the [yank tests](./tests/up_yank_test.bats): they now check exact exit statuses, fail explicitly inside loops, and print expected vs. actual output when a copy doesn't match.
+
 #### __[2026-12-30]__
 
 * __New:__
     - Added `-Y` / `--yank-full` to `up` and `ph` to copy the full path to the clipboard.
+* __Fixes:__
+    - Prefixed internal globals with `_up_` so they can't collide with your shell's variables. Setting `LOG_FILE` could make `up` write to and prune that file, and loading `up` overwrote an exported `LIBRARY_PATH`. Your `_UP_*` settings are unchanged.
+    - Added [tests](./tests/up_names_test.bats) for it.
 * __Changed:__
     - `-y` / `--yank` now copies the path with `~` in place of `HOME`.
 * __Documentation__:

@@ -1,8 +1,8 @@
 [← Back to the main README](../README.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/standalone_scripts-dark.svg">
-  <img src="../assets/standalone_scripts-light.svg" alt="Standalone Scripts" width="980">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/standalone_scripts-dark.svg">
+  <img src="../assets/banners/standalone_scripts-light.svg" alt="Standalone Scripts" width="980">
 </picture>
 
 Scripts in this directory ship with the project but are independent of `up`. You don’t need them to use `up`, and `up` doesn’t need them.

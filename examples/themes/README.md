@@ -3,8 +3,8 @@
 📜 **Contents:** ⌨️ [Usage](#usage) · 🌸 [`fzf` Colors](#fzf) · 🫟 [Themes](#themes)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../assets/color_themes-dark.svg">
-  <img src="../../assets/color_themes-light.svg" alt="Color Themes" width="980">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/banners/color_themes-dark.svg">
+  <img src="../../assets/banners/color_themes-light.svg" alt="Color Themes" width="980">
 </picture>
 
 Each `.conf` file sets the six `_UP_*_STYLE` variables for one theme. `_UP_STRIPE_STYLE` is a subtle background for every second row of the history lists, mixed from the theme’s background and text colors.

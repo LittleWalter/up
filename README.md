@@ -63,7 +63,7 @@
 | `ls`, `stat` | `fzf` preview panes | Standard tools |
 | [`pbcopy`](https://man.freebsd.org/cgi/man.cgi?query=pbcopy&apropos=0&sektion=1&manpath=macOS+27.3.1&format=html) (macOS), [`wl-copy`](https://github.com/bugaevc/wl-clipboard) (Wayland), [`xclip`](https://github.com/astrand/xclip) or [`xsel`](https://github.com/kfish/xsel) (X11/BSD), [`clip.exe`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clip) (Windows), [`termux-clipboard-set`](https://wiki.termux.com/wiki/Termux-clipboard-set) (Android) | Copy to system clipboard | Optional, but required for copying path history to clipboard |
 | [Nerd Font](https://www.nerdfonts.com/) | Icons in the default `fzf` headers and `eza` output | Optional, but recommended |
-| [`rmd`](bin/README.md) (bundled in `bin/`) | Deleting paths from `fzf` with a key binding, as in the [sample configuration](docs/configuration.md#configuration-file-format) | Optional |
+| [`rmd`](bin/README.md) (bundled in `bin/`) | Deleting paths from `fzf` with a key binding, as in the [sample](examples/up_settings.conf) [configuration](docs/configuration.md#configuration-file-format) | Optional |
 
 Versions, standard tools, and supported terminals → ✅ **[Requirements](docs/requirements.md)**
 

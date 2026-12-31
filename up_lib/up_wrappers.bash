@@ -75,7 +75,7 @@ up_passthru() {
 
 	# Process flags or print help if no args passed
 	if [[ "$1" =~ ^(-h|--help)$ ]] || [[ "$#" -eq 0 ]]; then
-		_up::print_passthru_help | _up::page
+		_up::print_passthru_help | _up::page help
 		return 0
 	fi
 	if [[ "$1" =~ ^(-V|--version)$ ]]; then
@@ -198,7 +198,7 @@ ph() {
 	while [[ "$1" =~ ^- ]]; do
 		case "$1" in
 			-h|--help)
-				_up::print_ph_help | _up::page
+				_up::print_ph_help | _up::page help
 				return 0 # Don't bother shifting args, just exit
 				;;
 			-V|--version)

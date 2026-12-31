@@ -3,8 +3,8 @@
 📜 **Contents:** 🌎 [Env](#env) · 🐚 [Shell Config](#shell-config) · 📄 [Config File](#config-file) · 🫟  [Style Environment Variables](#style-environment-variables)  · 📟  [Paging](#paging)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/configuration-dark.svg">
-  <img src="../assets/configuration-light.svg" alt="Configuration" width="980">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/configuration-dark.svg">
+  <img src="../assets/banners/configuration-light.svg" alt="Configuration" width="980">
 </picture>
 
 `up` offers two straightforward methods to configure environment variables: directly in your shell configuration or through an optional configuration file.

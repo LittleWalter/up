@@ -1,10 +1,16 @@
 [← Back to the main README](../README.md)
 
-# Tests
+📜 **Contents:** 🧪 [Test Files](#tests) · ✅ [Requirements](#requirements) · 🏃‍♂️ [Running](#running) · 🔒 [History Log](#safety) · ✏️ [Writing](#writing) · 🙈 [Not Covered](#not-covered)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/tests-dark.svg">
+  <img src="../assets/banners/tests-light.svg" alt="Tests" width="980">
+</picture>
 
 [`bats`](https://github.com/bats-core/bats-core) tests for `up`.
 
-## Test Files
+<a id="tests"></a>
+## 🧪 Test Files
 
 | File | Tests | Covers |
 | --- | --- | --- |
@@ -19,7 +25,8 @@
 | [`up_yank_test.bats`](./up_yank_test.bats) | 20 | `-y` / `--yank` and `-Y` / `--yank-full` in Bash and Zsh: tildified and full paths, indexes, `ph`, verbose output, errors, SSH |
 | [`up_env_test.bats`](./up_env_test.bats) | 12 | `-E` / `--env` in Bash and Zsh: every variable listed, set vs. default, color samples, arrays |
 
-## Requirements
+<a id="requirements"></a>
+## ✅ Requirements
 
 * `bats-core` 1.5.0 or newer
 * `perl`, used by the timeframe option of `--clear`
@@ -36,7 +43,8 @@ brew install bats-core
 
 On Linux, use your package manager and check the version with `bats --version`.
 
-## Running Tests
+<a id="running"></a>
+## 🏃‍♂️ Running Tests
 
 From the repository root:
 
@@ -46,7 +54,8 @@ bats tests/up_history_test.bats       # One file
 bats tests --filter 'prune'           # Tests with matching names
 ```
 
-## Keeping Your History Safe
+<a id="safety"></a>
+## 🔒 Keeping Your History Safe
 
 The history, Zsh, alias, stripe, color, env, and yank tests use a temporary `HOME` and history log. The other files load your own configuration, so if you have history enabled, they may add temporary paths to your real log. To avoid that, run:
 
@@ -54,7 +63,14 @@ The history, Zsh, alias, stripe, color, env, and yank tests use a temporary `HOM
 HOME="$(mktemp -d)" _UP_ENABLE_HIST=false _UP_CONFIG_FILE=/dev/null bats tests
 ```
 
-## Writing Tests
+If you don’t care that much, you can simply prune the nonsense paths from your log.
+
+```sh
+up -vp  # Show and remove missing paths
+```
+
+<a id="writing"></a>
+## ✏️ Writing Tests
 
 * Work inside `$BATS_TEST_TMPDIR`.
 * `run` uses a subshell, so call `up` directly when checking `$PWD`.
@@ -62,7 +78,8 @@ HOME="$(mktemp -d)" _UP_ENABLE_HIST=false _UP_CONFIG_FILE=/dev/null bats tests
 * In history tests, set environment variables *before* `up.bash` is sourced in `setup`.
 * In `up` itself, call external programs as `command <name>` so aliases can't change them (`\fzf` is the exception, to allow wrapper functions).
 
-## Not Covered
+<a id="not-covered"></a>
+## 🙈 Not Covered
 
 * How the `-R` (recent) and `-m` (frequent) pickers order and filter paths.
 * Several shells writing history at once.

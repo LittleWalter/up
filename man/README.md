@@ -3,8 +3,8 @@
 📜 **Contents:** ⚙️ [Install Script](#install) · 🎛️ [Options](#options) · ⌨️ [Manual Installation](#manual-installation) · ✔️ [Verify](#verify)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/man_pages-dark.svg">
-  <img src="../assets/man_pages-light.svg" alt="man pages" width="980">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/man_pages-dark.svg">
+  <img src="../assets/banners/man_pages-light.svg" alt="man pages" width="980">
 </picture>
 
 The optional `up` man page covers usage and options in more depth than the main README or `up --help`.

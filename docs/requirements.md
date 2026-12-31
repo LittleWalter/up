@@ -3,8 +3,8 @@
 📜 **Contents:** 🐚 [Shell](#shell) · 🛠️ [Standard Tools](#standard-tools) · 🧩 [Optional Tools](#optional-tools) · `>_` [Terminal Emulators](#terminal-emulators) · 💻 [Development](#development)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/requirements-dark.svg">
-  <img src="../assets/requirements-light.svg" alt="Requirements" width="980">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/requirements-dark.svg">
+  <img src="../assets/banners/requirements-light.svg" alt="Requirements" width="980">
 </picture>
 
 What `up` needs, what’s optional, and which terminals work nicely with it.

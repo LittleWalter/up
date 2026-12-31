@@ -3,8 +3,8 @@
 📜 **Contents:** 📖 [View the Pages](#view) · 🔀 [Client Differences](#clients) · ⌨️ [Installing Custom Pages in `tealdeer`](#tealdeer)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/tldr_pages-dark.svg">
-  <img src="../assets/tldr_pages-light.svg" alt="tldr pages" width="980">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/tldr_pages-dark.svg">
+  <img src="../assets/banners/tldr_pages-light.svg" alt="tldr pages" width="980">
 </picture>
 
 Short, example-based companions to `man up`, in the style of [tldr pages](https://tldr.sh) ([GitHub](https://github.com/tldr-pages/tldr)): [`up`](./up.page.md) and [`ph`](./ph.page.md).

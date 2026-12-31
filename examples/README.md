@@ -3,8 +3,8 @@
 📜 **Contents:** ⚙️ [Install](#installing) · ⚠️ [Before You Use It](#before) · 🛠️ [Optional Tools](#optional) · 📝 [Editing](#editing) · 🫟 [Theme Previews](#themes)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/config_examples-dark.svg">
-  <img src="../assets/config_examples-light.svg" alt="Config Examples" width="980">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/config_examples-dark.svg">
+  <img src="../assets/banners/config_examples-light.svg" alt="Config Examples" width="980">
 </picture>
 
 Sample configurations for `up`.
