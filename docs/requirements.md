@@ -1,6 +1,6 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** 🐚 [Shell](#shell) · 🛠️ [Standard Tools](#standard-tools) · 🧩 [Optional Tools](#optional-tools) · `>_` [Terminal Emulators](#terminal-emulators) · 💻 [Development](#development) 
+📜 **Contents:** 🐚 [Shell](#shell) · 🛠️ [Standard Tools](#standard-tools) · 🧩 [Optional Tools](#optional-tools) · `>_` [Terminal Emulators](#terminal-emulators) · 💻 [Development](#development)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/requirements-dark.svg">
@@ -64,11 +64,11 @@ The default `fzf` options were tested with version 0.61.1 and later. Older versi
 
 | Tool | Where |
 | --- | --- |
-| `pbcopy` | macOS |
+| [`pbcopy`](https://man.freebsd.org/cgi/man.cgi?query=pbcopy&apropos=0&sektion=1&manpath=macOS+27.3.1&format=html) | macOS |
 | [`wl-copy`](https://github.com/bugaevc/wl-clipboard) | Wayland, when `WAYLAND_DISPLAY` is set |
 | [`xclip`](https://github.com/astrand/xclip) or [`xsel`](https://github.com/kfish/xsel) | X11, when `DISPLAY` is set |
-| `clip.exe` | WSL and Git Bash |
-| `termux-clipboard-set` | Termux on Android |
+| [`clip.exe`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clip) | WSL and Git Bash |
+| [`termux-clipboard-set`](https://wiki.termux.com/wiki/Termux-clipboard-set) | [Termux](https://f-droid.org/packages/com.termux/) on Android |
 
 #### Over SSH
 
@@ -155,7 +155,9 @@ Here’s a running list of interesting terminal emulators.[^terminal-icons]
 | Terminal | Platforms | Notes | Official |
 | --- | --- | --- | --- |
 | <img src="../assets/terminals/rex.webp" width="16" height="16" alt=""> Rex | macOS, Linux server, iOS client | Free terminal and multiplexer built on `libghostty` (which is MIT-licensed); no license published for Rex itself |  [Site](https://superlogical.com/) |
-| <img src="../assets/terminals/terminal_macos_bigsur.png" width="16" height="16" alt=""> Terminal.app | macOS | Default on macOS. It looks pretty awful, but perfect for installing [Homebrew](https://brew.sh/), then another terminal emulator 😉 |  [Guide](https://support.apple.com/guide/terminal/welcome/mac) |
+| <img src="../assets/terminals/terminal_macos_bigsur.png" width="16" height="16" alt=""> Terminal.app | macOS | Default on macOS. It looks pretty awful, but perfect for installing [Homebrew](https://brew.sh/), then another terminal emulator.[^macos-26-tahoe] | [Guide](https://support.apple.com/guide/terminal/welcome/mac) |
+
+[^macos-26-tahoe]: Finally, in 2025, [macOS 26 Tahoe](https://www.apple.com/os/pdf/All_New_Features_macOS_Tahoe_Sept_2025.pdf#page=15) brought Apple’s built-in Terminal app into the (more) modern era, adding 24-bit Truecolor support (16.7 million colors) and built-in Powerline glyph support. Unless you don’t want to use a cross-platform terminal emulator, iTerm2 is probably still a better choice.
 
 <a id="development"></a>
 ## 💻 Development

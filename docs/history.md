@@ -1,6 +1,6 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · `⁀➴` [Jump](#jump) · 📋 [Copy](#yank) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 👆 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
+📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · `⁀➴` [Jump](#jump) · 📋 [Copy](#yank) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 🌸 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/up_penrose_triangle-dark.svg">
@@ -169,7 +169,7 @@ up: pruned history: removed 28 invalid paths (24 remaining, max: 250)
 ```
 
 <a id="fzf"></a>
-## 👆 Use `fzf` (Fuzzy Finder) to Inspect and Jump Path History
+## 🌸 Use `fzf` (Fuzzy Finder) to Inspect and Jump Path History
 
 ```sh
 $ up -F

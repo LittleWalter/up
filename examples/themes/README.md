@@ -1,6 +1,6 @@
 [← Back to the Config Examples README](../README.md)
 
-📜 **Contents:** ⌨️ [Usage](#usage) · 👆 [`fzf` Colors](#fzf) · 🫟 [Themes](#themes)
+📜 **Contents:** ⌨️ [Usage](#usage) · 🌸 [`fzf` Colors](#fzf) · 🫟 [Themes](#themes)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/color_themes-dark.svg">
@@ -19,7 +19,7 @@ Each `.conf` file sets the six `_UP_*_STYLE` variables for one theme. `_UP_STRIP
 Style variables exported in your shell configuration take precedence over the config file.
 
 <a id="fzf"></a>
-## 👆 `fzf` Colors (Optional)
+## 🌸 `fzf` Colors (Optional)
 
 Each file also has commented `--color` lines. Paste them inside `_UP_FZF_PWDOPTS` and `_UP_FZF_HISTOPTS`, remove the leading `#`, and delete your old `--color` lines.
 

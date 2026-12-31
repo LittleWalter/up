@@ -12,7 +12,7 @@
 For a complete list of available environment variables and their default values, refer to `up --help` or consult the optional man page.
 
 <a id="env"></a>
-## ⚙️ Environment Variables — Checking Settings
+## 🌎 Environment Variables — Checking Settings
 
 Use `-E` / `--env` to see what `up` is using right now:
 

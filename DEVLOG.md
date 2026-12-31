@@ -40,7 +40,7 @@ With the exception of simple, to-the-point documentation, the trick is making su
 * __New:__
     - Added `-Y` / `--yank-full` to `up` and `ph` to copy the full path to the clipboard.
 * __Changed:__
-    - `-y` / `--yank` now copies the path with `~` in place of your home directory.
+    - `-y` / `--yank` now copies the path with `~` in place of `HOME`.
 * __Documentation__:
     - Fixed links that pointed to old anchor names.
     - Added the missing SVG banners for the remaining READMEs.
@@ -48,6 +48,7 @@ With the exception of simple, to-the-point documentation, the trick is making su
     - Collapsed the `up_passthru --help` and `ph --help` screenshots in [`docs/history.md`](./docs/history.md) to reduce scrolling.
     - Added tables of contents and section icons to the [examples](./examples/README.md) and [themes](./examples/themes/README.md) READMEs.
     - Updated the `up.1` aliases to use single quotes and added `y` (`up -vy`) for copying a path.
+    - Added hyperlinks to copy-to-clipboard CLI tools.
 
 #### __[2026-12-29]__
 
@@ -506,3 +507,7 @@ My modifications are a result of combining the functionalities of these two `up`
 ### [Jonathan Suh’s Terminal Colors for Bash (jonsuh on GitHub)](https://gist.github.com/jonsuh/3c89c004888dfc7352be)
 
 Instead of writing ANSI escape codes manually, use this simple list of 15 colors and a reset value in your shell config.
+
+### Various Tools
+
+* [EmojiDB](https://emojidb.org/): a great emoji search for section icons.

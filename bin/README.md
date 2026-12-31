@@ -1,20 +1,19 @@
 [← Back to the main README](../README.md)
 
-# `bin/`: Standalone Scripts
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/standalone_scripts-dark.svg">
+  <img src="../assets/standalone_scripts-light.svg" alt="Standalone Scripts" width="980">
+</picture>
 
-Scripts in this directory ship with the project but are independent of `up`.
-You don't need them to use `up`, and `up` doesn't need them.
+Scripts in this directory ship with the project but are independent of `up`. You don’t need them to use `up`, and `up` doesn’t need them.
 
 ## `rmd`: Recursive delete with a safety net
 
-`rmd` is a small POSIX `sh` helper that removes a directory and everything in
-it, after showing you what is about to go. It is meant as a more careful
-replacement for typing `rm -rf` by hand.
+`rmd` is a small POSIX `sh` helper that removes a directory and everything in it, after showing you what is about to go. It is meant as a more careful replacement for typing `rm -rf` by hand.
 
-- Previews the directory's contents before anything is deleted
+- Previews the directory’s contents before anything is deleted
 - Asks for confirmation (`y/N`, default is **no**)
-- Refuses to remove `/`, your home directory and its parents, and common system
-  directories
+- Refuses to remove `/`, your home directory and its parents, and common system directories
 - Removes only the link itself when given a symlink, never its target
 - Honors [`NO_COLOR`](https://no-color.org/) and `-c`/`--no-color`
 
@@ -54,13 +53,13 @@ mkdir -p ~/.local/bin
 ln -s "$PWD/bin/rmd" ~/.local/bin/rmd
 ```
 
-Make sure `~/.local/bin` is on your `PATH`. Add this to your shell configuration if it isn't:
+Make sure `~/.local/bin` is on your `PATH`. Add this to your shell configuration if it isn’t:
 
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-**3. Copy it** (a fixed snapshot, which won't update on its own):
+**3. Copy it** (a fixed snapshot, which won’t update on its own):
 
 ```sh
 install -m 755 bin/rmd ~/.local/bin/rmd

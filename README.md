@@ -5,7 +5,7 @@
 </h1>
 -->
 
-📜 **Contents:** ▶️ [Demos](#demos) · ⭐ [Features](#features) · ⚙️ [Installation](#installation) · ⌨️ [Usage](#usage) · 🕘 [Path History](#path-history) · 🎛️ [Configuration](#configuration) · 🧹 [Uninstall](#uninstall)
+📜 **Contents:** ▶️ [Demos](#demos) · ⭐ [Features](#features) · ⚙️ [Install](#install) · ⌨️ [Usage](#usage) · 🕘 [Path History](#path-history) · 🎛️ [Configuration](#configuration) · 🧹 [Uninstall](#uninstall)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/up_penrose_stairs-dark.svg">
@@ -32,7 +32,7 @@
 📼 *Animated GIF generated programmatically with [`vhs`](https://github.com/charmbracelet/vhs).*
 
 <details>
-<summary><b>Zsh Demo</b></summary>
+<summary><b>🎥 Zsh Demo</b></summary>
 
 ![Manually recorded animation of the up script in action](assets/up_example_use_animation.gif "See `up` in action with a handcrafted screengrab using Zsh!")
 
@@ -45,12 +45,12 @@
 
 - **Jump by index or name:** `up 3`, or `up src`, with tab completion for directories and flags (Unicode and special characters included).
 - **Regex matching:** starts with, ends with, or anywhere, with optional case-insensitivity.
-- **Interactive picking:** browse ancestors and history with [`fzf`](https://github.com/junegunn/fzf).
+- **Interactive picking:** browse ancestors and history with 🌸 [`fzf`](https://github.com/junegunn/fzf).
 - **Path history (optional):** including jumps made with `cd`, [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`jump`](https://github.com/gsamokovarov/jump), and friends. Command `history`, [`atuin`](https://atuin.sh/), etc. can serve as a longer-term record, while `up` can be used as a path workspace.
 - **Bash and Zsh:** all shell script, so there’s nothing to compile and it’s easy to bend to your liking.
 
-<a id="installation"></a>
-## ⚙️ Installation
+<a id="install"></a>
+## ⚙️ Install
 
 ### Requirements
 
@@ -61,11 +61,11 @@
 | [`eza`](https://github.com/eza-community/eza) | Icon-rich `tree` and `ls` previews in `fzf` | Optional |
 | [`tree`](https://oldmanprogrammer.net/source.php?dir=projects/tree) | `fzf` directory previews when `eza` is not installed | Optional |
 | `ls`, `stat` | `fzf` preview panes | Standard tools |
-| [`pbcopy`](https://man.freebsd.org/cgi/man.cgi?manpath=macOS+13.6.5&query=pbcopy&sektion=1) (macOS/BSD), `wl-copy` (Wayland), `xclip` or `xsel` (X11), `clip.exe` (Windows), `termux-clipboard-set` (Android) | Copy to system clipboard | Optional, but required for copying path history to clipboard |
+| [`pbcopy`](https://man.freebsd.org/cgi/man.cgi?query=pbcopy&apropos=0&sektion=1&manpath=macOS+27.3.1&format=html) (macOS), [`wl-copy`](https://github.com/bugaevc/wl-clipboard) (Wayland), [`xclip`](https://github.com/astrand/xclip) or [`xsel`](https://github.com/kfish/xsel) (X11/BSD), [`clip.exe`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clip) (Windows), [`termux-clipboard-set`](https://wiki.termux.com/wiki/Termux-clipboard-set) (Android) | Copy to system clipboard | Optional, but required for copying path history to clipboard |
 | [Nerd Font](https://www.nerdfonts.com/) | Icons in the default `fzf` headers and `eza` output | Optional, but recommended |
 | [`rmd`](bin/README.md) (bundled in `bin/`) | Deleting paths from `fzf` with a key binding, as in the [sample configuration](docs/configuration.md#configuration-file-format) | Optional |
 
-Versions, standard tools, and supported terminals: **[Requirements](docs/requirements.md)**
+Versions, standard tools, and supported terminals → ✅ **[Requirements](docs/requirements.md)**
 
 ### Bash
 
@@ -132,7 +132,7 @@ up -E           # Show your settings w/ color samples
 man up          # Optional manual page (recommended)
 ```
 
-More examples, aliases, and `fzf` options: **[Usage guide](docs/usage.md)**
+More examples, aliases, and `fzf` options → ⌨️ **[Usage guide](docs/usage.md)**
 
 <details>
 <summary>⛶ <b>`up --help` Screenshot</b></summary>
@@ -171,7 +171,7 @@ up -p           # Prune paths that no longer exist on filesystem
 up -vc 6m       # Show and confirm removal of history items over 6 months
 ```
 
-To log jumps made with other commands too, and history-related usage: **[Path History guide](docs/history.md)**
+To log jumps made with other commands and history-related usage → 🕘 **[Path History guide](docs/history.md)**
 
 <a id="configuration"></a>
 ## 🎛️ Configuration

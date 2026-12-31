@@ -1,6 +1,6 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** `⁀➴` [Index](#index) · 📛 [Name](#name) · `.*` [Regex](#regex) · 👆 [`fzf`](#fzf) · 🌎 [Env](#env) · 📣 [Verbose](#verbose) · 🏠 [Home & Prev](#home)
+📜 **Contents:** `⁀➴` [Index](#index) · 📛 [Name](#name) · `.*` [Regex](#regex) · 🌸 [`fzf`](#fzf) · 🌎 [Env](#env) · 📣 [Verbose](#verbose) · 🏠 [Home & Prev](#home)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/usage-dark.svg">
@@ -118,7 +118,7 @@ $ pwd
 > To keep things manageable, you can put your aliases in a separate file and `source` it from your shell config.
 
 <a id="fzf"></a>
-## 👆 Jump by [`fzf` (Fuzzy Finder)](https://github.com/junegunn/fzf)
+## 🌸 Jump by [`fzf` (Fuzzy Finder)](https://github.com/junegunn/fzf)
 
 To jump with an optional fuzzy finder, use the `-f` / `--fzf` flags.
 
@@ -190,7 +190,7 @@ For inspiration, check out this [detailed `fzf` guide](https://thevaluable.dev/p
 <a id="env"></a>
 ## 🌎 Environment Variables — Check Your Settings
 
-`up -E` / `up --env` lists the environment variables in effect, with color samples for the styles. See [Checking Your Settings](configuration.md#check-settings).
+`up -E` / `up --env` lists the environment variables in effect, with color samples for the styles. See [🌎 Environment Variables — Checking Settings](configuration.md#env).
 
 <a id="verbose"></a>
 ## 📣 Verbose Mode
