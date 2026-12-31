@@ -116,7 +116,7 @@ add_entry() {
 	add_entry /no/such/dir
 	mkdir "$_UP_HISTFILE.lock"
 
-	run -127 up -p # ERR_ACCESS
+	run -127 up -p # _up_err_access
 
 	grep -q /no/such/dir "$_UP_HISTFILE"
 	[ -d "$_UP_HISTFILE.lock" ]
@@ -164,7 +164,7 @@ add_entry() {
 }
 
 @test 'the log is trimmed to its size limit, dropping the oldest' {
-	LOG_SIZE=2
+	_up_log_size=2
 	add_entry /oldest
 	add_entry /older
 
@@ -262,8 +262,8 @@ add_entry() {
 }
 
 @test 'list and frequency work with a space in the history path' {
-	LOG_FILE="$BATS_TEST_TMPDIR/with space/history.log"
-	echo "2000-01-01 00:00:00 $BATS_TEST_TMPDIR/keep" >"$LOG_FILE"
+	_up_log_file="$BATS_TEST_TMPDIR/with space/history.log"
+	echo "2000-01-01 00:00:00 $BATS_TEST_TMPDIR/keep" >"$_up_log_file"
 
 	run up -l
 	[[ "$output" == *"/keep"* ]]

@@ -10,9 +10,9 @@
 # Basic check to check whether a command exists
 _up::is_command_available() {
 	if command -v "$1" &>/dev/null; then
-		return "$EXIT_SUCCESS" # NOTE: Truthiness of exit status
+		return "$_up_exit_success" # NOTE: Truthiness of exit status
 	else
-		return "$EXIT_FAILURE"
+		return "$_up_exit_failure"
 	fi
 }
 
@@ -31,13 +31,13 @@ _up::leave_deleted_dir() {
 	local dir="$PWD"
 	while [[ -n "$dir" && ! -d "$dir" ]]; do dir="${dir%/*}"; done
 	builtin cd -- "${dir:-/}" || return
-	_up::print_msg "current directory was removed: moved to ${PWD_STYLE}$(_up::tildify_path "$PWD")${RESET}"
+	_up::print_msg "current directory was removed: moved to ${_up_pwd_style}$(_up::tildify_path "$PWD")${_up_reset}"
 }
 
 # Displays stdin in a pager, or prints it directly if `_UP_NO_PAGER=true` or
 # stdout isn't a terminal. Tries `_UP_PAGER_PATH` first, if set
 _up::page() {
-	if [[ "$NO_PAGER" == true ]] || [[ ! -t 1 ]]; then
+	if [[ "$_up_no_pager" == true ]] || [[ ! -t 1 ]]; then
 		command cat
 		return
 	fi
@@ -45,16 +45,16 @@ _up::page() {
 	# Array of paginators (commands w/o options)
 	local paginators=("bat" "batcat" "less" "most" "more")
 
-	if [[ -n "$PAGER_PATH" ]]; then
-		if [[ "$(_up::program_path "$PAGER_PATH")" == /* ]]; then
-			paginators=("$PAGER_PATH" "${paginators[@]}")
+	if [[ -n "$_up_pager_path" ]]; then
+		if [[ "$(_up::program_path "$_up_pager_path")" == /* ]]; then
+			paginators=("$_up_pager_path" "${paginators[@]}")
 		else
-			_up::print_msg "pager not found: ${ERR_STYLE}'$PAGER_PATH'${RESET}, using default" >&2
+			_up::print_msg "pager not found: ${_up_err_style}'$_up_pager_path'${_up_reset}, using default" >&2
 		fi
 	fi
 
 	local bat_color=()
-	[[ "$NO_COLOR_MODE" == true ]] && bat_color=(--color=never)
+	[[ "$_up_no_color_mode" == true ]] && bat_color=(--color=never)
 
 	local paginator
 	for paginator in "${paginators[@]}"; do
@@ -72,18 +72,18 @@ _up::page() {
 
 # Handles the flags that change only how output looks, which can appear anywhere:
 # `-n`/`--no-pager` and `-N`/`--no-color`, alone or combined with other flags.
-# Sets NO_PAGER and NO_COLOR_MODE; the remaining arguments go to UP_ARGS
+# Sets _up_no_pager and _up_no_color_mode; the remaining arguments go to UP_ARGS
 _up::extract_output_flags() {
 	local arg
 	UP_ARGS=()
 	for arg in "$@"; do
 		case "$arg" in
-			--no-pager) NO_PAGER=true ;;
-			--no-color) NO_COLOR_MODE=true ;;
+			--no-pager) _up_no_pager=true ;;
+			--no-color) _up_no_color_mode=true ;;
 			--*|*/) UP_ARGS+=("$arg") ;; # trailing slash means directory name
 			-*[nN]*)
-				[[ "$arg" == *n* ]] && NO_PAGER=true
-				[[ "$arg" == *N* ]] && NO_COLOR_MODE=true
+				[[ "$arg" == *n* ]] && _up_no_pager=true
+				[[ "$arg" == *N* ]] && _up_no_color_mode=true
 				arg="${arg//[nN]/}"
 				[[ "$arg" != "-" ]] && UP_ARGS+=("$arg")
 				;;
@@ -94,16 +94,16 @@ _up::extract_output_flags() {
 
 # Blanks the color styles for this run if asked to, by flag or by a non-empty
 # NO_COLOR (https://no-color.org). Bold and underline stay. The caller must
-# first declare its own copies with: eval "$_UP_LOCAL_COLORS"
+# first declare its own copies with: eval "$_up_local_colors"
 _up::apply_color_mode() {
-	[[ -n "$NO_COLOR" ]] && NO_COLOR_MODE=true
-	[[ "$NO_COLOR_MODE" == true ]] || return 0
-	DIR_CHANGE_STYLE=""
-	ERR_STYLE=""
-	OLDPWD_STYLE=""
-	PWD_STYLE=""
-	REGEX_STYLE=""
-	STRIPE_STYLE=""
+	[[ -n "$NO_COLOR" ]] && _up_no_color_mode=true
+	[[ "$_up_no_color_mode" == true ]] || return 0
+	_up_dir_change_style=""
+	_up_err_style=""
+	_up_oldpwd_style=""
+	_up_pwd_style=""
+	_up_regex_style=""
+	_up_stripe_style=""
 }
 
 # Rewrites `fzf` options to draw without color, including preview and key-binding
@@ -125,7 +125,7 @@ _up::remove_leading_zeros() {
 	if [[ "$integer" =~ ^[0-9]+$ ]]; then
 		echo $((10#$integer))
 	else
-		_up::print_msg "did not remove leading zeros from non-integer: ${ERR_STYLE}$integer${RESET}"
+		_up::print_msg "did not remove leading zeros from non-integer: ${_up_err_style}$integer${_up_reset}"
 	fi
 }
 
@@ -208,7 +208,7 @@ _up::stripe_rows() {
 		else
 			padding=""
 			(( width > ${#line} )) && printf -v padding '%*s' "$((width - ${#line}))" ''
-			printf '%b%s%b\n' "$style" "$line$padding" "$RESET"
+			printf '%b%s%b\n' "$style" "$line$padding" "$_up_reset"
 		fi
 	done
 }
@@ -227,7 +227,7 @@ _up::fzf_tilde() {
 	# For `reload(...)` bindings: reprint the list, keeping directories that still exist
 	local -r reload='while IFS= read -r l; do if [ -d "${l%%$(printf "\t")*}" ]; then printf "%s\n" "$l"; fi; done < "$_UP_FZF_LIST"'
 	local FZF_ARGS color_off=()
-	if [[ "$NO_COLOR_MODE" == true ]]; then
+	if [[ "$_up_no_color_mode" == true ]]; then
 		local -x NO_COLOR=1 # For previews and bindings, e.g., `rmd`
 		_up::decolor_fzf_options "$@"
 		set -- "${FZF_ARGS[@]}"
@@ -258,7 +258,7 @@ _up::pick_and_jump() {
 
 	if ! _up::is_command_available "fzf"; then
 		_up::print_msg "\`fzf\` command not found: check installation of fuzzy finder"
-		return "$ERR_ACCESS"
+		return "$_up_err_access"
 	fi
 
 	local paths selected
@@ -275,17 +275,17 @@ _up::pick_and_jump() {
 		_up::print_msg "fzf: no path selected in $list_name"
 		return 0
 	elif [[ "$selected" == "$PWD" ]]; then
-		_up::print_msg "fzf: already in: ${PWD_STYLE}$(_up::tildify_path "$selected")${RESET}"
-		return "$ERR_NO_CHANGE"
+		_up::print_msg "fzf: already in: ${_up_pwd_style}$(_up::tildify_path "$selected")${_up_reset}"
+		return "$_up_err_no_change"
 	fi
 
 	local -r prejump_path="$PWD"
 	if ! builtin cd -- "$selected"; then
-		_up::print_msg "fzf: failed to change to: ${ERR_STYLE}$(_up::tildify_path "$selected")${RESET}"
-		return "$ERR_BAD_ARG"
+		_up::print_msg "fzf: failed to change to: ${_up_err_style}$(_up::tildify_path "$selected")${_up_reset}"
+		return "$_up_err_bad_arg"
 	fi
 	if [[ "$verbose_mode" == true ]]; then
-		_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "fzf: jumped to a path in $list_name"
+		_up::print_verbose _up_verbose_default "$prejump_path" "fzf: jumped to a path in $list_name"
 	fi
 	_up::validate_and_log_history "$prejump_path"
 }

@@ -30,7 +30,7 @@ run_in() {
 STRIPE='printf "short\nmuch longer\nthree\nfour\n" | _up::stripe_rows "<"'
 
 check_alternates() {
-	run_in "$1" 'RESET=">"; '"$STRIPE"
+	run_in "$1" '_up_reset=">"; '"$STRIPE"
 	[ "$status" -eq 0 ]
 	[ "${lines[0]}" = "short" ]
 	[ "${lines[1]}" = "<much longer>" ]
@@ -39,7 +39,7 @@ check_alternates() {
 }
 
 check_narrow_terminal() {
-	run_in "$1" 'RESET=">"; COLUMNS=6; '"$STRIPE"
+	run_in "$1" '_up_reset=">"; COLUMNS=6; '"$STRIPE"
 	[ "${lines[1]}" = "<much longer>" ]
 	[ "${lines[3]}" = "<four  >" ]
 }
@@ -51,14 +51,14 @@ check_empty_style() {
 }
 
 check_variables() {
-	run_in "$1" 'printf "%s\n" "$STRIPE_STYLE"'
+	run_in "$1" 'printf "%s\n" "$_up_stripe_style"'
 	[ "$output" = '\033[0;36m' ]
-	_UP_STRIPE_STYLE='\033[48;5;236m' run_in "$1" 'printf "%s\n" "$STRIPE_STYLE"'
+	_UP_STRIPE_STYLE='\033[48;5;236m' run_in "$1" 'printf "%s\n" "$_up_stripe_style"'
 	[ "$output" = '\033[48;5;236m' ]
-	_UP_NO_STRIPES=true run_in "$1" 'printf "[%s]\n" "$STRIPE_STYLE"; printf "%s\n" "$PWD_STYLE"'
+	_UP_NO_STRIPES=true run_in "$1" 'printf "[%s]\n" "$_up_stripe_style"; printf "%s\n" "$_up_pwd_style"'
 	[ "${lines[0]}" = "[]" ]
 	[ -n "${lines[1]}" ] # Other styles are kept
-	_UP_NO_STYLES=true run_in "$1" 'printf "[%s]\n" "$STRIPE_STYLE"'
+	_UP_NO_STYLES=true run_in "$1" 'printf "[%s]\n" "$_up_stripe_style"'
 	[ "$output" = "[]" ]
 }
 

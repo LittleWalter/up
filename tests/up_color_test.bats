@@ -77,7 +77,7 @@ check_passthru_keeps_flags() {
 # A stand-in `fzf` records what it was given and picks the first path
 FAKE_FZF='fzf() { printf "%s\n" "$@" >"$ROOT/args"; printf "%s" "$NO_COLOR" >"$ROOT/env"; command head -n 1; }
 	export _UP_X=1
-	FZF_PWDOPTS=(--color=fg:#ffffff "--preview=eza --color=always {1}" "--bind=ctrl-t:change-preview(tree -C {1})")
+	_up_fzf_pwdopts=(--color=fg:#ffffff "--preview=eza --color=always {1}" "--bind=ctrl-t:change-preview(tree -C {1})")
 	'
 
 check_fzf() {

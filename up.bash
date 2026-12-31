@@ -24,19 +24,19 @@
 # NOTE: Using `builtin cd -- <path>` to avoid additional line in history
 # if using `up_passthru`
 if [ -n "${BASH_SOURCE[0]}" ]; then
-	UP_ABS_PATH="$(builtin cd -- "$(command dirname "${BASH_SOURCE[0]}")" && pwd)"
+	_up_abs_path="$(builtin cd -- "$(command dirname "${BASH_SOURCE[0]}")" && pwd)"
 else
-	UP_ABS_PATH="$(builtin cd -- "$(command dirname "$0")" && pwd)"
+	_up_abs_path="$(builtin cd -- "$(command dirname "$0")" && pwd)"
 fi
 
 # Source dependencies
-LIBRARY_PATH="$UP_ABS_PATH/up_lib"
-source "$LIBRARY_PATH/up_utils.bash" # Load misc helper functions first
-source "$LIBRARY_PATH/up_environment_vars.bash" # Constant definitions
+_up_library_path="$_up_abs_path/up_lib"
+source "$_up_library_path/up_utils.bash" # Load misc helper functions first
+source "$_up_library_path/up_environment_vars.bash" # Constant definitions
 
-if [[ "$HIST_ENABLED" == true ]]; then # Don't pollute shell config w/ unused functions
-	source "$LIBRARY_PATH/up_history.bash" # Path history logging
-	source "$LIBRARY_PATH/up_wrappers.bash" # `ph` and `up_passthru`
+if [[ "$_up_hist_enabled" == true ]]; then # Don't pollute shell config w/ unused functions
+	source "$_up_library_path/up_history.bash" # Path history logging
+	source "$_up_library_path/up_wrappers.bash" # `ph` and `up_passthru`
 fi
 
 ### Function definitions: print and related helpers ####################
@@ -57,9 +57,9 @@ _up::print_version() {
 _up::print_help_label() {
 	local -r is_title=${2:-false}
 	if $is_title; then
-		echo -e "${LABEL_STYLE}$1${RESET}\n"
+		echo -e "${_up_label_style}$1${_up_reset}\n"
 	else
-		echo -e "\n${LABEL_STYLE}$1${RESET}"
+		echo -e "\n${_up_label_style}$1${_up_reset}"
 	fi
 }
 
@@ -156,7 +156,7 @@ EOF
   _UP_CONFIG_FILE     Path to the optional \`up\` configuration file
                         (Set as: $(_up::tildify_path "$config_path"))
   _UP_NO_PAGER        Always print directly, without a pager (Default: false)
-  _UP_PAGER_PATH      Pager for help and history lists (Set as: ${PAGER_PATH:-auto-detect})
+  _UP_PAGER_PATH      Pager for help and history lists (Set as: ${_up_pager_path:-auto-detect})
 
   PWD Navigation:
     _UP_ALWAYS_IGNORE_CASE  Enable case-insensitive regex by default (Default: false)
@@ -167,8 +167,8 @@ EOF
     _UP_ENABLE_HIST         Enable history file (Default: false)
     _UP_EXCLUDED_PATHS      List of paths to exclude from history as an array
     _UP_FZF_HISTOPTS        Set \`fzf\` options for history as an array
-    _UP_HISTFILE            Path to the history file (Set as: $(_up::tildify_path "$LOG_FILE"))
-    _UP_HISTSIZE            Maximum number of history entries (Set as: $LOG_SIZE)
+    _UP_HISTFILE            Path to the history file (Set as: $(_up::tildify_path "$_up_log_file"))
+    _UP_HISTSIZE            Maximum number of history entries (Set as: $_up_log_size)
 
   Output Styling:
     _UP_DIR_CHANGE_STYLE    Set ANSI styling for the number of directories jumped
@@ -229,22 +229,22 @@ _up::print_msg() {
 
 # Helper: Prints stylized PWD
 _up::print_pwd() {
-	echo -e "pwd: ${PWD_STYLE}$(_up::tildify_path "$PWD")${RESET}"
+	echo -e "pwd: ${_up_pwd_style}$(_up::tildify_path "$PWD")${_up_reset}"
 }
 
 # Helper: Prints stylized OLDPWD or $1=<prejump_path>
 _up::print_oldpwd() {
 	local -r oldpwd=${1:-OLDPWD}
-	echo -e "old: ${OLDPWD_STYLE}$(_up::tildify_path "$oldpwd")${RESET}"
+	echo -e "old: ${_up_oldpwd_style}$(_up::tildify_path "$oldpwd")${_up_reset}"
 }
 
 # Helper: Prints error message concerning history not enabled
 # Returns error exit code, if the history is disabled
 _up::print_history_disabled_warning() {
-	if [[ "$HIST_ENABLED" == false ]]; then
+	if [[ "$_up_hist_enabled" == false ]]; then
 		_up::print_msg "history logging disabled: use \`export _UP_ENABLE_HIST=true\` in your shell config"
 		echo "or use the optional dedicated configuration file (see \`man up\` or \`up --help\` for more details)"
-		return "$ERR_ACCESS"
+		return "$_up_err_access"
 	fi
 }
 
@@ -258,10 +258,10 @@ _up::print_verbose() {
 	_up::print_msg "$3" # always print the message
 
 	case "$1" in
-		VERBOSE_TWO_LINES)
+		_up_verbose_two_lines)
 			_up::print_oldpwd "$oldpwd"
 			;;
-		VERBOSE_DEFAULT|*) # Standard verbose output
+		_up_verbose_default|*) # Standard verbose output
 			_up::print_oldpwd "$oldpwd"
 			_up::print_pwd
 			;;
@@ -301,23 +301,23 @@ _up::cd_by_int() {
 
 	# Attempt to change directory
 	if ! builtin cd -- "$dotted_path"; then # perform `cd`; show error if `cd` fails
-		_up::print_msg "couldn't go up ${ERR_STYLE}$jump_index $dir_pluralized${RESET}…"
-		return "$ERR_ACCESS"
+		_up::print_msg "couldn't go up ${_up_err_style}$jump_index $dir_pluralized${_up_reset}…"
+		return "$_up_err_access"
 	fi
 
 	# Check for no change
 	if [ "$prejump_path" = "$PWD" ]; then
-		_up::print_msg "did not jump ${ERR_STYLE}$jump_index $dir_pluralized${RESET}, already on root…"
-		return "$ERR_NO_CHANGE" # technically not an error, but helpful to indicate to user of no change"
-	elif [[ "$HIST_ENABLED" == true ]]; then
+		_up::print_msg "did not jump ${_up_err_style}$jump_index $dir_pluralized${_up_reset}, already on root…"
+		return "$_up_err_no_change" # technically not an error, but helpful to indicate to user of no change"
+	elif [[ "$_up_hist_enabled" == true ]]; then
 		_up::validate_and_log_history "$prejump_path"
 	fi
 
 	# Verbose mode output on successful dir change
 	if [[ "$verbose_mode" == true ]]; then
 		local dir_string=$(_up::get_dirs_changed_string)
-		local msg="jumped ${DIR_CHANGE_STYLE}$dir_string${RESET}"
-		_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "$msg"
+		local msg="jumped ${_up_dir_change_style}$dir_string${_up_reset}"
+		_up::print_verbose _up_verbose_default "$prejump_path" "$msg"
 	fi
 }
 
@@ -330,24 +330,24 @@ _up::cd_by_dir_exact() {
 
 	# Handle invalid directory case: must be sandwiched between slashes
 	if ! [[ "$PWD" =~ "/$dir_name/" ]]; then
-		_up::print_msg "directory ${ERR_STYLE}'$dir_name'${RESET} does not exist in:"
+		_up::print_msg "directory ${_up_err_style}'$dir_name'${_up_reset} does not exist in:"
 		_up::print_pwd
-		return "$ERR_BAD_ARG"
+		return "$_up_err_bad_arg"
 	fi
 
 	# Attempt to change to the directory
 	if ! builtin cd -- "${PWD%"${PWD##*/"$dir_name"/}"}"; then
-		_up::print_msg "failed to navigate to directory: ${ERR_STYLE}'$dir_name'${RESET}"
-		return "$ERR_ACCESS"
-	elif [[ "$HIST_ENABLED" == true ]]; then
+		_up::print_msg "failed to navigate to directory: ${_up_err_style}'$dir_name'${_up_reset}"
+		return "$_up_err_access"
+	elif [[ "$_up_hist_enabled" == true ]]; then
 		_up::validate_and_log_history "$prejump_path"
 	fi
 
 	# Verbose mode output on successful dir change
 	if [[ "$verbose_mode" == true ]]; then
 		local dir_string=$(_up::get_dirs_changed_string)
-		local msg="jumped ${DIR_CHANGE_STYLE}$dir_string${RESET} to nearest: ${PWD_STYLE}$dir_name${RESET}"
-		_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "$msg"
+		local msg="jumped ${_up_dir_change_style}$dir_string${_up_reset} to nearest: ${_up_pwd_style}$dir_name${_up_reset}"
+		_up::print_verbose _up_verbose_default "$prejump_path" "$msg"
 	fi
 }
 
@@ -413,26 +413,26 @@ _up::cd_by_dir_regex() {
 				# Verbose mode output on successful directory change
 				if [[ "$verbose_mode" == true ]]; then
 					local dir_string=$(_up::get_dirs_changed_string)
-					local msg="jumped ${DIR_CHANGE_STYLE}$dir_string${RESET} to nearest regex: ${REGEX_STYLE}'$dir_regex'${RESET}"
+					local msg="jumped ${_up_dir_change_style}$dir_string${_up_reset} to nearest regex: ${_up_regex_style}'$dir_regex'${_up_reset}"
 					if $ignore_case; then
 						msg="${msg} (case insensitive)"
 					fi
 					_up::print_verbose DEFAULT "$prejump_path" "$msg"
 				fi
-				[[ "$HIST_ENABLED" == true ]] && _up::validate_and_log_history "$prejump_path"
+				[[ "$_up_hist_enabled" == true ]] && _up::validate_and_log_history "$prejump_path"
 				return 0
 			else
-				_up::print_msg "failed to navigate to regex: ${ERR_STYLE}'$dir_regex'${RESET}"
-				return "$ERR_ACCESS"
+				_up::print_msg "failed to navigate to regex: ${_up_err_style}'$dir_regex'${_up_reset}"
+				return "$_up_err_access"
 			fi
 		fi
 		i=$((i - 1))  # Decrement the loop index
 	done
 
 	# If no match is found
-	_up::print_msg "no directory regex matches ${ERR_STYLE}'$dir_regex'${RESET} in:"
+	_up::print_msg "no directory regex matches ${_up_err_style}'$dir_regex'${_up_reset} in:"
 	_up::print_pwd
-	return "$ERR_BAD_ARG"
+	return "$_up_err_bad_arg"
 }
 
 # Jumps to dir name: $1=<directory name|regex|HOME>
@@ -444,19 +444,19 @@ _up::cd_by_dir_name() {
 	if [[ "$dir_name" == "/" ]]; then
 		if [[ "$PWD" == "/" ]]; then
 			_up::print_msg "already on the root…"
-			return "$ERR_NO_CHANGE"
+			return "$_up_err_no_change"
 		fi
 		if ! builtin cd -- "/"; then
 			_up::print_msg "failed to navigate to root"
-			return "$ERR_ACCESS"
-		elif [[ "$HIST_ENABLED" == true ]]; then
+			return "$_up_err_access"
+		elif [[ "$_up_hist_enabled" == true ]]; then
 			_up::validate_and_log_history "$prejump_path"
 		fi
 		# Verbose mode output on successful dir change
 		if [[ "$verbose_mode" == true ]]; then
 			local dir_string=$(_up::get_dirs_changed_string)
-			local msg="jumped ${DIR_CHANGE_STYLE}$dir_string${RESET} to root: ${PWD_STYLE}$PWD${RESET}"
-			_up::print_verbose VERBOSE_TWO_LINES "$prejump_path" "$msg"
+			local msg="jumped ${_up_dir_change_style}$dir_string${_up_reset} to root: ${_up_pwd_style}$PWD${_up_reset}"
+			_up::print_verbose _up_verbose_two_lines "$prejump_path" "$msg"
 		fi
 		return 0
 	fi
@@ -465,22 +465,22 @@ _up::cd_by_dir_name() {
 	if [[ "$dir_name" == "$HOME" || "$dir_name" == "~" ]]; then
 		if [[ "$PWD" == "$HOME" ]]; then
 			_up::print_msg "already in the HOME directory"
-			return "$ERR_NO_CHANGE"
+			return "$_up_err_no_change"
 		fi
 		if ! builtin cd -- "$HOME"; then
-			_up::print_msg "failed to navigate to HOME: ${ERR_STYLE}$HOME${RESET}"
-			return "$ERR_ACCESS"
-		elif [[ "$HIST_ENABLED" == true ]]; then
+			_up::print_msg "failed to navigate to HOME: ${_up_err_style}$HOME${_up_reset}"
+			return "$_up_err_access"
+		elif [[ "$_up_hist_enabled" == true ]]; then
 			_up::validate_and_log_history "$prejump_path"
 		fi
 		# Verbose mode output on successful dir change
 		if [[ "$verbose_mode" == true ]]; then
-			local msg="changed to HOME: ${PWD_STYLE}$PWD${RESET}"
+			local msg="changed to HOME: ${_up_pwd_style}$PWD${_up_reset}"
 			if [[ "$prejump_path" == "$HOME"* ]]; then
 				local -r dir_string=$(_up::get_dirs_changed_string)
-				msg="jumped ${DIR_CHANGE_STYLE}$dir_string${RESET} to HOME: ${PWD_STYLE}$PWD${RESET}"
+				msg="jumped ${_up_dir_change_style}$dir_string${_up_reset} to HOME: ${_up_pwd_style}$PWD${_up_reset}"
 			fi
-			_up::print_verbose VERBOSE_TWO_LINES "$prejump_path" "$msg"
+			_up::print_verbose _up_verbose_two_lines "$prejump_path" "$msg"
 		fi
 		return 0
 	fi
@@ -511,7 +511,7 @@ _up::filter_ancestors_with_fzf() {
 	# Verify that fzf is installed
 	if ! _up::is_command_available "fzf"; then
 		_up::print_msg "\`fzf\` command not found: check installation of fuzzy finder"
-		return "$ERR_ACCESS"
+		return "$_up_err_access"
 	fi
 
 	# Constuct array of ancestor full paths
@@ -524,7 +524,7 @@ _up::filter_ancestors_with_fzf() {
 	paths+=("/") # Add root directory
 
 	# Use fzf for interactive fuzzy selection
-	local -r selected_path=$(printf "%s\n" "${paths[@]}" | _up::fzf_tilde "${FZF_PWDOPTS[@]}")
+	local -r selected_path=$(printf "%s\n" "${paths[@]}" | _up::fzf_tilde "${_up_fzf_pwdopts[@]}")
 	_up::leave_deleted_dir
 
 	# Handle case where no selection is made
@@ -539,38 +539,38 @@ _up::filter_ancestors_with_fzf() {
 		if [[ "$selected_path" != "$prejump_path" ]]; then
 			if builtin cd -- "$selected_path" && [[ "$verbose_mode" == true ]]; then
 				local -r dir_string=$(_up::get_dirs_changed_string)
-				local -r msg="fzf: jumped ${DIR_CHANGE_STYLE}$dir_string${RESET}"
-				_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "$msg"
+				local -r msg="fzf: jumped ${_up_dir_change_style}$dir_string${_up_reset}"
+				_up::print_verbose _up_verbose_default "$prejump_path" "$msg"
 			fi
-			if [[ "$HIST_ENABLED" == true ]]; then
+			if [[ "$_up_hist_enabled" == true ]]; then
 				_up::validate_and_log_history "$prejump_path"
 			fi
 		else
 			_up::print_msg "fzf: did not jump up tree"
-			return "$ERR_NO_CHANGE"
+			return "$_up_err_no_change"
 		fi
 	else
-		_up::print_msg "fzf: invalid ancestor path: ${ERR_STYLE}$selected_path${RESET}"
-		return "$ERR_ACCESS"
+		_up::print_msg "fzf: invalid ancestor path: ${_up_err_style}$selected_path${_up_reset}"
+		return "$_up_err_access"
 	fi
 }
 
 ### `up <int|dir name|regex>` ##########################################
 
 up() {
-	local NO_PAGER="$NO_PAGER" # Changes last for this invocation only
+	local _up_no_pager="$_up_no_pager" # Changes last for this invocation only
 	local UP_ARGS
-	eval "$_UP_LOCAL_COLORS"
+	eval "$_up_local_colors"
 	_up::extract_output_flags "$@"
 	set -- "${UP_ARGS[@]}"
-	local configured_styles=("$DIR_CHANGE_STYLE" "$ERR_STYLE" "$OLDPWD_STYLE"
-		"$PWD_STYLE" "$REGEX_STYLE" "$STRIPE_STYLE") # For `--env`, before blanking
+	local configured_styles=("$_up_dir_change_style" "$_up_err_style" "$_up_oldpwd_style"
+		"$_up_pwd_style" "$_up_regex_style" "$_up_stripe_style") # For `--env`, before blanking
 	_up::apply_color_mode
 
 	# Check if `cd` is available
 	if ! _up::is_command_available "cd"; then
 		_up::print_msg "\`cd\` command not found"
-		return "$ERR_ACCESS"
+		return "$_up_err_access"
 	fi
 
 	# Default verbose to the environment variable, if defined, otherwise false
@@ -590,12 +590,12 @@ up() {
 	fi
 
 	# Process flags
-	local flag_type="$FLAG_DEFAULT"
+	local flag_type=default
 	local hist_action=""
 	if ! [[ "$1" =~ /$ ]]; then # directory args always end in slash
 		local prejump_path="$PWD"
 		if [[ "$1" == "-" ]] && builtin cd -; then
-			[[ "$HIST_ENABLED" == true ]] && _up::validate_and_log_history "$prejump_path"
+			[[ "$_up_hist_enabled" == true ]] && _up::validate_and_log_history "$prejump_path"
 			return 0
 		fi
 		while [[ "$1" =~ ^- ]]; do
@@ -649,13 +649,13 @@ up() {
 					change_dir_arg="${1:-1}"
 					;;
 				-y|--yank)
-					_up::print_history_disabled_warning || return "$ERR_ACCESS"
+					_up::print_history_disabled_warning || return "$_up_err_access"
 					flag_type=YANK_HIST
 					shift # Consume flag
 					change_dir_arg="${1:-1}"
 					;;
 				-Y|--yank-full)
-					_up::print_history_disabled_warning || return "$ERR_ACCESS"
+					_up::print_history_disabled_warning || return "$_up_err_access"
 					flag_type=YANK_HIST_FULL
 					shift # Consume flag
 					change_dir_arg="${1:-1}"
@@ -751,11 +751,11 @@ up() {
 								flag_type=HIST_JUMP
 								;;
 							y)
-								_up::print_history_disabled_warning || return "$ERR_ACCESS"
+								_up::print_history_disabled_warning || return "$_up_err_access"
 								flag_type=YANK_HIST
 								;;
 							Y)
-								_up::print_history_disabled_warning || return "$ERR_ACCESS"
+								_up::print_history_disabled_warning || return "$_up_err_access"
 								flag_type=YANK_HIST_FULL
 								;;
 							f)
@@ -804,8 +804,8 @@ up() {
 								[[ "$match_mode" == MATCH_EXACT ]] && match_mode=MATCH_REGEX
 								;;
 							*)
-								_up::print_msg "unknown flag: ${ERR_STYLE}-$char${RESET}"
-								return "$ERR_BAD_ARG"
+								_up::print_msg "unknown flag: ${_up_err_style}-$char${_up_reset}"
+								return "$_up_err_bad_arg"
 								;;
 						esac
 						i=$((i + 1))
@@ -822,7 +822,7 @@ up() {
 	fi
 
 	# Directory change happens here: where the action's actually at!
-	if [[ "$flag_type" -ne $FLAG_DEFAULT ]]; then
+	if [[ "$flag_type" != default ]]; then
 		_up::secondary_processing_flags "$change_dir_arg"
 	# Check if the arg is an integer, then jump up the desired number
 	elif [[ "$change_dir_arg" =~ ^[0-9]+$ ]]; then

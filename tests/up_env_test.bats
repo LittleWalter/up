@@ -38,7 +38,7 @@ check_complete() {
 	for name in $(grep -ohE '\$\{#?_UP_[A-Z_]+' "$REPO/up.bash" "$REPO"/up_lib/*.bash |
 		grep -oE '_UP_[A-Z_]+' | sort -u); do
 		case "$name" in
-			_UP_VERSION|_UP_CHANGED_DATE|_UP_LOCAL_COLORS|_UP_FZF_LIST|_UP_FZF_RELOAD) continue ;;
+			_UP_VERSION|_UP_CHANGED_DATE|_up_local_colors|_UP_FZF_LIST|_UP_FZF_RELOAD) continue ;;
 		esac
 		has_line "  $name " || { echo "missing: $name"; return 1; }
 	done

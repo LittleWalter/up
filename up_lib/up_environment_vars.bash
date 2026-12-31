@@ -10,59 +10,47 @@
 
 ### Non-environment constants: avoid magic values in logic ######################
 
+# NOTE: `up` is sourced, so its variables live in your shell. Name them like so:
+#   _UP_NAME  settings for users to change (and the version info)
+#   _up_name  internal globals
+#   name      everything else, declared with `local` inside a function
 _UP_VERSION="1.1.0"
 _UP_CHANGED_DATE="December 29, 2026"
 
-EXIT_SUCCESS=0
-EXIT_FAILURE=1
+_up_exit_success=0
+_up_exit_failure=1
 
 # Error exit code constants
-ERR_BAD_ARG=2     # invalid argument passed
-ERR_ACCESS=127    # inaccessible directory or `cd` or other command
-ERR_NO_CHANGE=3   # no directory change
+_up_err_bad_arg=2     # invalid argument passed
+_up_err_access=127    # inaccessible directory or `cd` or other command
+_up_err_no_change=3   # no directory change
 
 # Verbose mode constants
-VERBOSE_TWO_LINES=2
-VERBOSE_DEFAULT=3
-
-# Match type constants: for named dirs
-MATCH_EXACT=1
-MATCH_REGEX=2
-MATCH_START=3
-MATCH_END=4
-
-# Flag processing constants for non-default behavior (0 or 1 args)
-FLAG_DEFAULT=0
-HIST_JUMP=1
-HIST_FZF=2
-RECENT_HIST_FZF=3
-PWD_FZF=4
-MOST_FREQ_FZF=5
-YANK_HIST=6
-YANK_HIST_FULL=7
+_up_verbose_two_lines=2
+_up_verbose_default=3
 
 ### Helpers for loading constants ###############################################
 
 # Assign empty string to all styling constants
 _up::reset_styling() {
-	BOLD=""
-	UNDERLINE=""
-	LABEL_STYLE=""
-	DIR_CHANGE_STYLE=""
-	ERR_STYLE=""
-	OLDPWD_STYLE=""
-	PWD_STYLE=""
-	REGEX_STYLE=""
-	STRIPE_STYLE=""
-	RESET=""
+	_up_bold=""
+	_up_underline=""
+	_up_label_style=""
+	_up_dir_change_style=""
+	_up_err_style=""
+	_up_oldpwd_style=""
+	_up_pwd_style=""
+	_up_regex_style=""
+	_up_stripe_style=""
+	_up_reset=""
 }
 
 # Run with `eval` inside a function: gives it local copies of the color styles,
 # which `_up::apply_color_mode` can blank without changing the shell's settings
-_UP_LOCAL_COLORS='local NO_COLOR_MODE="${NO_COLOR_MODE:-false}"
-	local DIR_CHANGE_STYLE="$DIR_CHANGE_STYLE" ERR_STYLE="$ERR_STYLE"
-	local OLDPWD_STYLE="$OLDPWD_STYLE" PWD_STYLE="$PWD_STYLE"
-	local REGEX_STYLE="$REGEX_STYLE" STRIPE_STYLE="$STRIPE_STYLE"'
+_up_local_colors='local _up_no_color_mode="${_up_no_color_mode:-false}"
+	local _up_dir_change_style="$_up_dir_change_style" _up_err_style="$_up_err_style"
+	local _up_oldpwd_style="$_up_oldpwd_style" _up_pwd_style="$_up_pwd_style"
+	local _up_regex_style="$_up_regex_style" _up_stripe_style="$_up_stripe_style"'
 
 # Initialize fzf options:
 # Ctrl-P toggles preview; Ctrl-J/Ctrl-K PGDN/PGUP in preview
@@ -90,7 +78,7 @@ _up::initialize_fzf_options() {
 	fi
 
 	# Initialize default FZF options for history and PWD
-	FZF_HISTOPTS_DEFAULT=(
+	_up_fzf_histopts_default=(
 		--height=50%
 		--layout=reverse
 		--prompt="󰜊 Path: "
@@ -106,7 +94,7 @@ _up::initialize_fzf_options() {
 		--preview-label="[ 󰈍 ^L   ^T   ^I   ^J   ^K ]"
 	)
 
-	FZF_PWDOPTS_DEFAULT=(
+	_up_fzf_pwdopts_default=(
 		--height=50%
 		--layout=reverse
 		--prompt=" Path: "
@@ -122,8 +110,8 @@ _up::initialize_fzf_options() {
 	)
 
 	# Override with user-defined environment options if set
-	FZF_HISTOPTS=("${_UP_FZF_HISTOPTS[@]:-${FZF_HISTOPTS_DEFAULT[@]}}")
-	FZF_PWDOPTS=("${_UP_FZF_PWDOPTS[@]:-${FZF_PWDOPTS_DEFAULT[@]}}")
+	_up_fzf_histopts=("${_UP_FZF_HISTOPTS[@]:-${_up_fzf_histopts_default[@]}}")
+	_up_fzf_pwdopts=("${_UP_FZF_PWDOPTS[@]:-${_up_fzf_pwdopts_default[@]}}")
 }
 
 # Parses and processes key-value pairs in configuration file, if the file exists.
@@ -136,6 +124,7 @@ _up::load_config_file() {
 	if [ -f "$config_file" ]; then
 		declare -a current_array=()
 		local inside_array=false
+		local line var_name var_value current_value
 
 		while IFS= read -r line || [ -n "$line" ]; do
 			# Trim leading whitespace using parameter expansion
@@ -160,7 +149,7 @@ _up::load_config_file() {
 			if [ "$inside_array" = true ] && echo "$trimmed_line" | command grep -qE '^\)[[:space:]]*(#.*)?$'; then
 				inside_array=false
 				eval "$var_name=(\"\${current_array[@]}\")" # Export array as variable
-				unset current_array
+				current_array=()
 				continue
 			fi
 
@@ -194,24 +183,24 @@ _up::load_config_file() {
 
 _up::load_config_file # Load config settings first
 
-LOG_FILE="${_UP_HISTFILE:-${XDG_CACHE_HOME:-$HOME/.cache}/up_history.log}"
+_up_log_file="${_UP_HISTFILE:-${XDG_CACHE_HOME:-$HOME/.cache}/up_history.log}"
 
-HIST_ENABLED=${_UP_ENABLE_HIST:-false}
+_up_hist_enabled=${_UP_ENABLE_HIST:-false}
 
 # Create the log file if it doesn't exist
-if [[ ! -f "$LOG_FILE" ]] && [[ "$HIST_ENABLED" == true ]]; then
-	command mkdir -p "$(command dirname "$LOG_FILE")"  # Create the directory if it doesn't exist
-	command touch "$LOG_FILE"
+if [[ ! -f "$_up_log_file" ]] && [[ "$_up_hist_enabled" == true ]]; then
+	command mkdir -p "$(command dirname "$_up_log_file")"  # Create the directory if it doesn't exist
+	command touch "$_up_log_file"
 fi
 
-LOG_SIZE_DEFAULT=250
-LOG_SIZE=${_UP_HISTSIZE:-$LOG_SIZE_DEFAULT}
+_up_log_size_default=250
+_up_log_size=${_UP_HISTSIZE:-$_up_log_size_default}
 
 # Preferred pager (command name or full path); empty means auto-detect
-PAGER_PATH="${_UP_PAGER_PATH:-}"
+_up_pager_path="${_UP_PAGER_PATH:-}"
 
 # Skip the pager for all output
-NO_PAGER=${_UP_NO_PAGER:-false}
+_up_no_pager=${_UP_NO_PAGER:-false}
 
 # `fzf` (interactive fuzzy finder)
 _up::initialize_fzf_options
@@ -221,17 +210,17 @@ if [[ "${_UP_NO_STYLES:-false}" == true ]]; then
 	_up::reset_styling
 else
 	# REF: For fallback color definitions see https://gist.github.com/jonsuh/3c89c004888dfc7352be
-	BOLD="\033[1m"
-	UNDERLINE="\033[4m"
-	LABEL_STYLE="${BOLD}${UNDERLINE}"
-	DIR_CHANGE_STYLE="${_UP_DIR_CHANGE_STYLE:-${ORANGE:-\033[0;33m}}"
-	ERR_STYLE="${_UP_ERR_STYLE:-${RED:-\033[0;31m}}"
-	OLDPWD_STYLE="${_UP_OLDPWD_STYLE:-${LIGHTGRAY:-\033[1;37m}}"
-	PWD_STYLE="${_UP_PWD_STYLE:-${LIGHTGREEN:-\033[0;32m}}"
-	REGEX_STYLE="${_UP_REGEX_STYLE:-${CYAN:-\033[0;36m}}"
-	STRIPE_STYLE="${_UP_STRIPE_STYLE:-\033[0;36m}"
-	[[ "${_UP_NO_STRIPES:-false}" == true ]] && STRIPE_STYLE=""
-	RESET="\033[0m"
+	_up_bold="\033[1m"
+	_up_underline="\033[4m"
+	_up_label_style="${_up_bold}${_up_underline}"
+	_up_dir_change_style="${_UP_DIR_CHANGE_STYLE:-${ORANGE:-\033[0;33m}}"
+	_up_err_style="${_UP_ERR_STYLE:-${RED:-\033[0;31m}}"
+	_up_oldpwd_style="${_UP_OLDPWD_STYLE:-${LIGHTGRAY:-\033[1;37m}}"
+	_up_pwd_style="${_UP_PWD_STYLE:-${LIGHTGREEN:-\033[0;32m}}"
+	_up_regex_style="${_UP_REGEX_STYLE:-${CYAN:-\033[0;36m}}"
+	_up_stripe_style="${_UP_STRIPE_STYLE:-\033[0;36m}"
+	[[ "${_UP_NO_STRIPES:-false}" == true ]] && _up_stripe_style=""
+	_up_reset="\033[0m"
 fi
 
 ### `up -E`/`--env`: report the settings in effect ##############################
@@ -297,7 +286,7 @@ _up::env_style() {
 	fi
 
 	_up::env_row "$name" "${code:-none}" "$note"
-	printf '      sample: %b%s%b\n' "$active" "$sample" "${active:+$RESET}"
+	printf '      sample: %b%s%b\n' "$active" "$sample" "${active:+$_up_reset}"
 }
 
 # Lists every environment variable `up` reads, with the values in effect.
@@ -315,35 +304,35 @@ _up::print_env() {
 	_up::env_value _UP_ALWAYS_VERBOSE "${_UP_ALWAYS_VERBOSE:-false}"
 	_up::env_row _UP_CONFIG_FILE "$(_up::tildify_path "$config_file")" "$config_note"
 	_up::env_value _UP_NO_PAGER "${_UP_NO_PAGER:-false}"
-	_up::env_row _UP_PAGER_PATH "${PAGER_PATH:-auto-detect}" "$(_up::env_origin _UP_PAGER_PATH)"
+	_up::env_row _UP_PAGER_PATH "${_up_pager_path:-auto-detect}" "$(_up::env_origin _UP_PAGER_PATH)"
 
 	_up::print_help_label "PWD NAVIGATION"
 	_up::env_value _UP_ALWAYS_IGNORE_CASE "${_UP_ALWAYS_IGNORE_CASE:-false}"
 	_up::env_value _UP_REGEX_DEFAULT "${_UP_REGEX_DEFAULT:-false}"
-	_up::env_array _UP_FZF_PWDOPTS "${FZF_PWDOPTS[@]}"
+	_up::env_array _UP_FZF_PWDOPTS "${_up_fzf_pwdopts[@]}"
 
 	_up::print_help_label "PATH HISTORY"
-	_up::env_value _UP_ENABLE_HIST "$HIST_ENABLED" loaded
+	_up::env_value _UP_ENABLE_HIST "$_up_hist_enabled" loaded
 	if (( ${#_UP_EXCLUDED_PATHS[@]} )); then
 		_up::env_array _UP_EXCLUDED_PATHS "${_UP_EXCLUDED_PATHS[@]}" | _up::tildify_paths
 	else
 		_up::env_row _UP_EXCLUDED_PATHS "none" "$(_up::env_origin _UP_EXCLUDED_PATHS)"
 	fi
-	_up::env_array _UP_FZF_HISTOPTS "${FZF_HISTOPTS[@]}"
-	_up::env_row _UP_HISTFILE "$(_up::tildify_path "$LOG_FILE")" "$(_up::env_origin _UP_HISTFILE)"
-	_up::env_value _UP_HISTSIZE "$LOG_SIZE" loaded
+	_up::env_array _UP_FZF_HISTOPTS "${_up_fzf_histopts[@]}"
+	_up::env_row _UP_HISTFILE "$(_up::tildify_path "$_up_log_file")" "$(_up::env_origin _UP_HISTFILE)"
+	_up::env_value _UP_HISTSIZE "$_up_log_size" loaded
 
 	_up::print_help_label "OUTPUT STYLING"
 	_up::env_row NO_COLOR "${NO_COLOR:--}" "$no_color_note"
 	_up::env_value _UP_NO_STYLES "${_UP_NO_STYLES:-false}"
 	_up::env_value _UP_NO_STRIPES "${_UP_NO_STRIPES:-false}"
-	[[ "$NO_COLOR_MODE" == true ]] && echo "  Color is off for this run, so samples are plain."
-	_up::env_style _UP_DIR_CHANGE_STYLE "$1" "$DIR_CHANGE_STYLE" "jumped 2 dirs"
-	_up::env_style _UP_ERR_STYLE "$2" "$ERR_STYLE" "unknown flag: -z"
-	_up::env_style _UP_OLDPWD_STYLE "$3" "$OLDPWD_STYLE" "old: ~/projects/up/tests"
-	_up::env_style _UP_PWD_STYLE "$4" "$PWD_STYLE" "pwd: ~/projects"
-	_up::env_style _UP_REGEX_STYLE "$5" "$REGEX_STYLE" "'^proj'"
-	_up::env_style _UP_STRIPE_STYLE "$6" "$STRIPE_STYLE" "    42  2026-12-28 15:23:00 ~/Developer/shell/up  "
+	[[ "$_up_no_color_mode" == true ]] && echo "  Color is off for this run, so samples are plain."
+	_up::env_style _UP_DIR_CHANGE_STYLE "$1" "$_up_dir_change_style" "jumped 2 dirs"
+	_up::env_style _UP_ERR_STYLE "$2" "$_up_err_style" "unknown flag: -z"
+	_up::env_style _UP_OLDPWD_STYLE "$3" "$_up_oldpwd_style" "old: ~/projects/up/tests"
+	_up::env_style _UP_PWD_STYLE "$4" "$_up_pwd_style" "pwd: ~/projects"
+	_up::env_style _UP_REGEX_STYLE "$5" "$_up_regex_style" "'^proj'"
+	_up::env_style _UP_STRIPE_STYLE "$6" "$_up_stripe_style" "    42  2026-12-28 15:23:00 ~/Developer/shell/up  "
 
 	_up::print_help_label "RELATED (used by the shell and other tools)"
 	_up::env_row XDG_CONFIG_HOME "$(_up::tildify_path "${XDG_CONFIG_HOME:-$HOME/.config}")" "$(_up::env_origin XDG_CONFIG_HOME)"

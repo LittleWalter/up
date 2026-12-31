@@ -9,9 +9,9 @@
 
 # Prints the history logging status
 _up::print_history_status() {
-	if [[ "$HIST_ENABLED" == true ]]; then
-		local -r log_file_formatted="$PWD_STYLE$(_up::tildify_path "$LOG_FILE")$RESET"
-		_up::print_msg "history enabled at: $log_file_formatted (max size $LOG_SIZE)"
+	if [[ "$_up_hist_enabled" == true ]]; then
+		local -r log_file_formatted="$_up_pwd_style$(_up::tildify_path "$_up_log_file")$_up_reset"
+		_up::print_msg "history enabled at: $log_file_formatted (max size $_up_log_size)"
 	else
 		_up::print_msg "history disabled; set \`export _UP_ENABLE_HIST=true\` in shell config"
 	fi
@@ -39,16 +39,16 @@ _up::log_history() {
 	done
 
 	# Append log entry to the log file, if not excluded
-	echo "$timestamp $log_entry" >> "$LOG_FILE"
+	echo "$timestamp $log_entry" >> "$_up_log_file"
 
 	# Trim the log file
-	command tail -n "$LOG_SIZE" "$LOG_FILE" > "$LOG_FILE.tmp" && command mv "$LOG_FILE.tmp" "$LOG_FILE"
+	command tail -n "$_up_log_size" "$_up_log_file" > "$_up_log_file.tmp" && command mv "$_up_log_file.tmp" "$_up_log_file"
 }
 
 # Lock the history log. `mkdir` is atomic, so only one shell can succeed.
 # A lock older than a minute is treated as left over from an interrupted shell.
 _up::lock_history() {
-	local -r lock_dir="${LOG_FILE}.lock"
+	local -r lock_dir="${_up_log_file}.lock"
 	local attempts=0
 
 	if [[ -n "$(command find "$lock_dir" -prune -mmin +1 2>/dev/null)" ]]; then
@@ -59,30 +59,30 @@ _up::lock_history() {
 		attempts=$((attempts + 1))
 		if [[ "$attempts" -ge 10 ]]; then
 			_up::print_msg "failed to lock history file; if no other shell is using it, remove: $(_up::tildify_path "$lock_dir")"
-			return "$ERR_ACCESS"
+			return "$_up_err_access"
 		fi
 		command sleep 0.1
 	done
 }
 
 _up::unlock_history() {
-	command rmdir "${LOG_FILE}.lock" 2>/dev/null
+	command rmdir "${_up_log_file}.lock" 2>/dev/null
 }
 
 # Checks to see if path changed before adding line to history
 # $1=<prejump_path>
 _up::validate_and_log_history() {
-	[[ "$HIST_ENABLED" != true ]] && return 0
+	[[ "$_up_hist_enabled" != true ]] && return 0
 
 	local -r prejump_path="$1"
 	local -r log_entry="$PWD"
 
 	if [[ "$log_entry" != "$prejump_path" ]]; then
-		_up::lock_history || return "$ERR_ACCESS"
+		_up::lock_history || return "$_up_err_access"
 		_up::log_history "$log_entry"
 		_up::unlock_history
 	else
-		return "$ERR_NO_CHANGE"
+		return "$_up_err_no_change"
 	fi
 }
 
@@ -90,18 +90,18 @@ _up::validate_and_log_history() {
 # NOTE: Paths come from directory names, so only ever test them with `[[ -d ]]`
 # and never pass them to another shell
 _up::prune_history() {
-	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "no history file found to prune…" && return 0
+	[[ ! -f "$_up_log_file" ]] && _up::print_msg "no history file found to prune…" && return 0
 
 	local -r original_count=$(_up::history_count)
 	[[ "$original_count" -eq 0 ]] && _up::print_msg "no history entries to prune, file empty…" && return 0
 
-	_up::lock_history || return "$ERR_ACCESS"
+	_up::lock_history || return "$_up_err_access"
 
-	local -r temp_file="${LOG_FILE}.tmp"
+	local -r temp_file="${_up_log_file}.tmp"
 	local line entry_path removed
 	local line_number=0 stripe=""
 	removed=()
-	[[ -t 1 ]] && stripe="$STRIPE_STYLE" # Only color what goes to a terminal
+	[[ -t 1 ]] && stripe="$_up_stripe_style" # Only color what goes to a terminal
 
 	while IFS= read -r line || [[ -n "$line" ]]; do
 		line_number=$((line_number + 1))
@@ -111,17 +111,17 @@ _up::prune_history() {
 		elif [[ "$verbose_mode" == true ]]; then
 			removed+=("$line_number: $entry_path")
 		fi
-	done < "$LOG_FILE" 3>| "$temp_file"
+	done < "$_up_log_file" 3>| "$temp_file"
 
 	if (( ${#removed[@]} )); then
 		echo "History Line: Invalid Path"
 		printf '%s\n' "${removed[@]}" | _up::stripe_rows "$stripe"
 	fi
 
-	if ! command mv -f "$temp_file" "$LOG_FILE"; then
+	if ! command mv -f "$temp_file" "$_up_log_file"; then
 		_up::unlock_history
 		_up::print_msg "failed to prune the history file"
-		return "$ERR_ACCESS"
+		return "$_up_err_access"
 	fi
 	_up::unlock_history
 
@@ -129,11 +129,11 @@ _up::prune_history() {
 	local -r new_count=$(_up::history_count)
 	local -r count_diff=$((original_count - new_count))
 	if [[ "$count_diff" -eq 0 ]]; then
-		_up::print_msg "nothing pruned: all ${DIR_CHANGE_STYLE}$original_count${RESET} entries are valid paths (max: $LOG_SIZE)"
+		_up::print_msg "nothing pruned: all ${_up_dir_change_style}$original_count${_up_reset} entries are valid paths (max: $_up_log_size)"
 	else
 		[[ "$verbose_mode" == true ]] && echo "" # Whitespace to separate removed paths list
 		local -r pluralized_path=$(_up::pluralize "path" "$count_diff")
-		_up::print_msg "pruned history: removed ${ERR_STYLE}$count_diff invalid $pluralized_path${RESET} (${DIR_CHANGE_STYLE}$new_count remaining${RESET}, max: $LOG_SIZE)"
+		_up::print_msg "pruned history: removed ${_up_err_style}$count_diff invalid $pluralized_path${_up_reset} (${_up_dir_change_style}$new_count remaining${_up_reset}, max: $_up_log_size)"
 	fi
 }
 
@@ -144,7 +144,7 @@ _up::split_history() {
 	command awk -v cutoff="$1" -v side="$2" '
 		{ is_old = (($1 " " $2) < cutoff) }
 		(side == "old") == is_old
-	' "$LOG_FILE"
+	' "$_up_log_file"
 }
 
 # Asks a yes/no question, defaulting to no: $1=<question>
@@ -159,7 +159,7 @@ _up::confirm() {
 # $1=<integer>(min|h|d|m)
 _up::clear_history() {
 	local -r timeframe="$1"
-	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "No history file available…" && return 0
+	[[ ! -f "$_up_log_file" ]] && _up::print_msg "No history file available…" && return 0
 	local -r original_count=$(_up::history_count)
 	[[ "$original_count" -eq 0 ]] && _up::print_msg "no history entries to clear…" && return 0
 
@@ -168,7 +168,7 @@ _up::clear_history() {
 	if [[ -n "$timeframe" ]]; then
 		if ! [[ "$timeframe" =~ ^[0-9]+(min|h|d|m)$ ]]; then
 			_up::print_msg "invalid timeframe format: use <integer>(min|h|d|m), e.g., '15min', '5h', '2d', etc."
-			return "$ERR_BAD_ARG"
+			return "$_up_err_bad_arg"
 		fi
 		local seconds
 		case "$timeframe" in
@@ -178,7 +178,7 @@ _up::clear_history() {
 			*m) seconds=$((10#${timeframe%m} * 2592000)) ;; # ~30 days per month
 		esac
 		cutoff=$(command perl -MPOSIX -e 'print strftime("%Y-%m-%d %H:%M:%S", localtime(time - $ARGV[0]))' "$seconds")
-		[[ -z "$cutoff" ]] && _up::print_msg "could not compute the cutoff time" && return "$ERR_ACCESS"
+		[[ -z "$cutoff" ]] && _up::print_msg "could not compute the cutoff time" && return "$_up_err_access"
 	fi
 	local -r older_than="${timeframe:+ older than $timeframe}"
 
@@ -191,7 +191,7 @@ _up::clear_history() {
 	# Confirm before locking, so other shells aren't blocked at the prompt
 	if [[ "$verbose_mode" == true ]]; then
 		local stripe=""
-		[[ -t 1 ]] && stripe="$STRIPE_STYLE"
+		[[ -t 1 ]] && stripe="$_up_stripe_style"
 		{
 			echo "Removing $removed_count $(_up::pluralize "entry" "$removed_count"):"
 			_up::split_history "$cutoff" old | _up::tildify_paths | _up::stripe_rows "$stripe"
@@ -199,15 +199,15 @@ _up::clear_history() {
 		_up::confirm "Confirm clear of path history entries$older_than" || return 0
 	fi
 
-	_up::lock_history || return "$ERR_ACCESS"
-	if ! { _up::split_history "$cutoff" new >| "${LOG_FILE}.tmp" && command mv -f "${LOG_FILE}.tmp" "$LOG_FILE"; }; then
+	_up::lock_history || return "$_up_err_access"
+	if ! { _up::split_history "$cutoff" new >| "${_up_log_file}.tmp" && command mv -f "${_up_log_file}.tmp" "$_up_log_file"; }; then
 		_up::unlock_history
 		_up::print_msg "failed to clear the history file"
-		return "$ERR_ACCESS"
+		return "$_up_err_access"
 	fi
 	_up::unlock_history
 
-	_up::print_msg "cleared ${DIR_CHANGE_STYLE}$removed_count history $(_up::pluralize "entry" "$removed_count")${RESET}$older_than: $(_up::tildify_path "$LOG_FILE")"
+	_up::print_msg "cleared ${_up_dir_change_style}$removed_count history $(_up::pluralize "entry" "$removed_count")${_up_reset}$older_than: $(_up::tildify_path "$_up_log_file")"
 }
 
 # Runs `clear` or `prune` once all flags are read, so flag order doesn't matter.
@@ -224,8 +224,8 @@ _up::run_hist_action() {
 		elif [[ "$action" == clear && "$arg" != -* && -z "$timeframe" ]]; then
 			timeframe="$arg"
 		else
-			_up::print_msg "unexpected argument, nothing changed: ${ERR_STYLE}'$arg'${RESET}"
-			return "$ERR_BAD_ARG"
+			_up::print_msg "unexpected argument, nothing changed: ${_up_err_style}'$arg'${_up_reset}"
+			return "$_up_err_bad_arg"
 		fi
 	done
 
@@ -238,29 +238,29 @@ _up::run_hist_action() {
 
 # Number of entries (lines) in the history log file
 _up::history_count() {
-	[[ -f "$LOG_FILE" ]] && command wc -l < "$LOG_FILE" | command xargs && return 0
+	[[ -f "$_up_log_file" ]] && command wc -l < "$_up_log_file" | command xargs && return 0
 	echo "0" # history file doesn't exist
 }
 
-# Print current size of history log w/ horizonal bar, percentage, and count/LOG_SIZE
+# Print current size of history log w/ horizonal bar, percentage, and count/_up_log_size
 _up::print_history_size() {
 	local -r current=$(_up::history_count)
-	local -r max=${LOG_SIZE}
+	local -r max=${_up_log_size}
 	local -r scale=20
 	local -r percent=$((current * scale / max))
 	# Construct the bar
 	local -r completed_bar="$(printf '%*s' "$percent" | command tr ' ' '=')"
 	local -r incomplete_bar="$(printf '%*s' "$((scale - percent))" | command tr ' ' '.')"
-	local -r bar="[${DIR_CHANGE_STYLE}$completed_bar${RESET}$incomplete_bar]"
+	local -r bar="[${_up_dir_change_style}$completed_bar${_up_reset}$incomplete_bar]"
 
-	_up::print_msg "history size: ${bar} $((current * 100 / max))% (${DIR_CHANGE_STYLE}${current}${RESET}/${max})"
-	[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
+	_up::print_msg "history size: ${bar} $((current * 100 / max))% (${_up_dir_change_style}${current}${_up_reset}/${max})"
+	[[ "$_up_hist_enabled" == false ]] && _up::print_history_status
 }
 
 # Print the paths visited by frequency w/ pagination
 _up::print_paths_by_frequency() {
-	if [[ -f "$LOG_FILE" ]] && [[ "$(_up::history_count)" -ne 0 ]]; then
-		local -r most_freq_command="command awk '{print substr(\$0, index(\$0, \$3))}' \"\$LOG_FILE\" | command sort | command uniq -c | command sort -nr"
+	if [[ -f "$_up_log_file" ]] && [[ "$(_up::history_count)" -ne 0 ]]; then
+		local -r most_freq_command="command awk '{print substr(\$0, index(\$0, \$3))}' \"\$_up_log_file\" | command sort | command uniq -c | command sort -nr"
 		_up::run_with_pagination "PATHS BY FREQUENCY" "$most_freq_command"
 	elif [[ "$(_up::history_count)" -eq 0 ]]; then
 		_up::print_msg "history file is empty…"
@@ -275,13 +275,13 @@ _up::run_with_pagination() {
 	local -r title="$1"
 	local -r base_command="$2"
 	local stripe=""
-	[[ -t 1 ]] && stripe="$STRIPE_STYLE" # Only color what goes to a terminal
+	[[ -t 1 ]] && stripe="$_up_stripe_style" # Only color what goes to a terminal
 
 	{
 		_up::print_help_label "$title"
 		eval "$base_command" | _up::tildify_paths | _up::stripe_rows "$stripe"
 	} | _up::page
-	[[ "$HIST_ENABLED" == false ]] && { echo ""; _up::print_history_status; }
+	[[ "$_up_hist_enabled" == false ]] && { echo ""; _up::print_history_status; }
 }
 
 # Print the history log file w/ pagination
@@ -289,10 +289,10 @@ _up::show_history() {
 	local -r count=$(_up::history_count)
 	if [ "$count" -eq 0 ]; then
 		_up::print_msg "no history entries…"
-		[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
-	elif [[ -f "$LOG_FILE" ]]; then
+		[[ "$_up_hist_enabled" == false ]] && _up::print_history_status
+	elif [[ -f "$_up_log_file" ]]; then
 		# Display a numbered list of history entries in reverse order
-		local -r base_history_command="command nl -b a <(command tac \"\$LOG_FILE\")"
+		local -r base_history_command="command nl -b a <(command tac \"\$_up_log_file\")"
 		_up::run_with_pagination "PATH HISTORY" "$base_history_command"
 	else
 		_up::print_msg "no history file available…"
@@ -308,7 +308,7 @@ _up::write_tty() {
 # which travels back over SSH. There's no reply, so success means it was sent
 # $1=<text>
 _up::copy_with_osc52() {
-	[[ -n "$(_up::program_path base64)" ]] || return "$ERR_ACCESS"
+	[[ -n "$(_up::program_path base64)" ]] || return "$_up_err_access"
 	local encoded
 	encoded=$(printf '%s' "$1" | command base64 | command tr -d '\n')
 	_up::write_tty $'\033]52;c;'"$encoded"$'\a'
@@ -343,7 +343,7 @@ _up::copy_to_clipboard() {
 	fi
 
 	# Over SSH, fall back to the terminal, e.g., if `DISPLAY` is stale
-	[[ "$is_ssh" == true ]] || return "$ERR_ACCESS"
+	[[ "$is_ssh" == true ]] || return "$_up_err_access"
 	_up::copy_with_osc52 "$1" || return
 	sent_by_osc52=true
 }
@@ -354,32 +354,32 @@ _up::yank_from_history() {
 	local -r path_format="$2" # "full" keeps HOME spelled out
 
 	if [[ "$(_up::history_count)" -eq 0 ]]; then
-		_up::print_msg "${ERR_STYLE}no history entries to copy${RESET}"
-		return "$EXIT_FAILURE"
+		_up::print_msg "${_up_err_style}no history entries to copy${_up_reset}"
+		return "$_up_exit_failure"
 	elif ! [[ "$index" =~ ^[0-9]+$ ]]; then
-		_up::print_msg "not a valid history index: ${ERR_STYLE}'$index'${RESET}"
-		return "$ERR_BAD_ARG"
+		_up::print_msg "not a valid history index: ${_up_err_style}'$index'${_up_reset}"
+		return "$_up_err_bad_arg"
 	elif (( 10#$index < 1 || 10#$index > $(_up::history_count) )); then
-		_up::print_msg "history index is out of range: ${ERR_STYLE}$index${RESET}"
-		return "$ERR_BAD_ARG"
+		_up::print_msg "history index is out of range: ${_up_err_style}$index${_up_reset}"
+		return "$_up_err_bad_arg"
 	fi
 
 	local -r line_number=$(_up::reverse_history_index "$index")
-	local dir="$(command sed "${line_number}q;d" "$LOG_FILE" | command cut -d' ' -f3-)"
+	local dir="$(command sed "${line_number}q;d" "$_up_log_file" | command cut -d' ' -f3-)"
 	[[ "$path_format" == full ]] || dir="$(_up::tildify_path "$dir")"
 
 	# No trailing newline, so pasting at a prompt doesn't run anything
 	local sent_by_osc52=false
 	if ! _up::copy_to_clipboard "$dir"; then
-		_up::print_msg "${ERR_STYLE}couldn't copy to the clipboard${RESET}: needs a working pbcopy, wl-copy, xclip, xsel, clip.exe, or termux-clipboard-set, or an SSH session in a terminal"
-		return "$ERR_ACCESS"
+		_up::print_msg "${_up_err_style}couldn't copy to the clipboard${_up_reset}: needs a working pbcopy, wl-copy, xclip, xsel, clip.exe, or termux-clipboard-set, or an SSH session in a terminal"
+		return "$_up_err_access"
 	fi
 
 	if [[ "$verbose_mode" == true ]]; then
 		# The path is printed with `%s`, so backslashes in names stay as they are
 		local action="copied to clipboard"
 		[[ "$sent_by_osc52" == true ]] && action="sent to your terminal's clipboard"
-		printf 'up: %s: %b%s%b\n' "$action" "$PWD_STYLE" "$dir" "${PWD_STYLE:+$RESET}"
+		printf 'up: %s: %b%s%b\n' "$action" "$_up_pwd_style" "$dir" "${_up_pwd_style:+$_up_reset}"
 	fi
 }
 
@@ -394,15 +394,15 @@ _up::reverse_history_index() {
 	echo $((count - index + 1))
 }
 
-# Jump to a history path in LOG_FILE: $1=<history line number>
+# Jump to a history path in _up_log_file: $1=<history line number>
 _up::jump_from_history() {
 	local -r index="$1"
 	local -r prejump_path="$PWD"
 
 	# Validate index input as integer value
 	if ! [[ "$index" =~ ^[0-9]+$ ]]; then
-		_up::print_msg "not a valid history index: ${ERR_STYLE}'$index'${RESET}"
-		return "$ERR_BAD_ARG"
+		_up::print_msg "not a valid history index: ${_up_err_style}'$index'${_up_reset}"
+		return "$_up_err_bad_arg"
 	fi
 
 	# Get the total number of lines in the log file
@@ -410,30 +410,30 @@ _up::jump_from_history() {
 
 	# Check if the index is within the valid range
 	if (( 10#$index < 1 || 10#$index > total_lines )); then # 10#: "08" isn't octal
-		_up::print_msg "history index is out of range: ${ERR_STYLE}$index${RESET}"
-		return "$ERR_BAD_ARG"
+		_up::print_msg "history index is out of range: ${_up_err_style}$index${_up_reset}"
+		return "$_up_err_bad_arg"
 	fi
 
 	local -r reversed_index=$(_up::reverse_history_index "$index")
 
 	# Extract the directory path from the history file
-	local dir="$(command sed "${reversed_index}q;d" "$LOG_FILE" | command cut -d' ' -f3-)" # log is space delimited
+	local dir="$(command sed "${reversed_index}q;d" "$_up_log_file" | command cut -d' ' -f3-)" # log is space delimited
 
 	if [[ "$dir" == "$PWD" ]]; then
-		_up::print_msg "already in: ${PWD_STYLE}$(_up::tildify_path "$dir")${RESET}"
-		return "$ERR_NO_CHANGE"
+		_up::print_msg "already in: ${_up_pwd_style}$(_up::tildify_path "$dir")${_up_reset}"
+		return "$_up_err_no_change"
 	# Check if the directory exists, then jump to it
 	elif [[ -d "$dir" ]]; then
 		builtin cd -- "$dir" || _up::print_msg \
-			"failed to jump to ${ERR_STYLE}$(_up::tildify_path "$dir")${RESET}"
+			"failed to jump to ${_up_err_style}$(_up::tildify_path "$dir")${_up_reset}"
 		_up::validate_and_log_history "$prejump_path"
 		if [[ "$verbose_mode" == true ]]; then
-			local -r msg="jumped to ${DIR_CHANGE_STYLE}index $index${RESET} in history (line $reversed_index)"
-			_up::print_verbose VERBOSE_DEFAULT "$prejump_path" "$msg"
+			local -r msg="jumped to ${_up_dir_change_style}index $index${_up_reset} in history (line $reversed_index)"
+			_up::print_verbose _up_verbose_default "$prejump_path" "$msg"
 		fi
 	else
-		_up::print_msg "path does not exist: ${ERR_STYLE}$(_up::tildify_path "$dir")${RESET}"
-		return "$ERR_BAD_ARG"
+		_up::print_msg "path does not exist: ${_up_err_style}$(_up::tildify_path "$dir")${_up_reset}"
+		return "$_up_err_bad_arg"
 	fi
 }
 
@@ -442,26 +442,26 @@ _up::filter_history_with_fzf() {
 	local -r prejump_path="$PWD"
 
 	# Warn user if history logging is off…
-	[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
+	[[ "$_up_hist_enabled" == false ]] && _up::print_history_status
 
 	if ! _up::is_command_available "fzf"; then
 		_up::print_msg "\`fzf\` command not found: check installation of fuzzy finder"
-		return "$ERR_ACCESS"
+		return "$_up_err_access"
 	elif [[ "$(_up::history_count)" -eq 0 ]]; then
 		_up::print_msg "no history entries…"
 		return 0
 	fi
 
-	_up::pick_and_jump "history" "${FZF_HISTOPTS[@]}" \
-		< <(command tac "$LOG_FILE" | command awk '{print substr($0, index($0, $3))}')
+	_up::pick_and_jump "history" "${_up_fzf_histopts[@]}" \
+		< <(command tac "$_up_log_file" | command awk '{print substr($0, index($0, $3))}')
 }
 
 # Filters history by recency: $1=<time string by hours or days, e.g., "15min", "2h", "3d">
 _up::recent_paths() {
 	local -r timeframe="$1" # Accepts timeframe (e.g., "1h", "24h")
-	[[ ! -f "$LOG_FILE" ]] && _up::print_msg "no history file available…" && return 0
+	[[ ! -f "$_up_log_file" ]] && _up::print_msg "no history file available…" && return 0
 	# Warn user if history logging is off…
-	[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
+	[[ "$_up_hist_enabled" == false ]] && _up::print_history_status
 
 	# Convert timeframe to seconds
 	local seconds=0
@@ -470,7 +470,7 @@ _up::recent_paths() {
 		*h) seconds=$(( ${timeframe%h} * 3600 )) ;;    # Hours
 		*d) seconds=$(( ${timeframe%d} * 86400 )) ;;   # Days
 		*m) seconds=$(( ${timeframe%m} * 2592000 )) ;; # Months (approx. 30 days per month)
-		*) _up::print_msg "invalid timeframe format: use <integer>(min|h|d|m), e.g., '10min', '2h', '1d', etc." && return "$ERR_BAD_ARG" ;;
+		*) _up::print_msg "invalid timeframe format: use <integer>(min|h|d|m), e.g., '10min', '2h', '1d', etc." && return "$_up_err_bad_arg" ;;
 	esac
 
 	# Current time and cutoff time (in UNIX seconds)
@@ -500,7 +500,7 @@ _up::recent_paths() {
 				}
 			}
 		}
-	' "$cutoff_time" < "$LOG_FILE" | command sort -rn
+	' "$cutoff_time" < "$_up_log_file" | command sort -rn
 }
 
 # Filter existing paths in the history log and given timeframe using fzf, change into the selected directory
@@ -512,12 +512,12 @@ _up::filter_recent_history_with_fzf() {
 		_up::print_msg "no time unit: defaulting to ${timeframe_arg}h timeframe"
 		timeframe_arg="${timeframe_arg}h"
 	elif [[ ! "$timeframe_arg" =~ ^[0-9]+("min"|h|d|m)$ ]]; then
-		_up::print_msg "invalid timeframe argument, not in form of <integer>[min|h|d|m]: ${ERR_STYLE}'$timeframe_arg'${RESET}"
-		return "$ERR_BAD_ARG"
+		_up::print_msg "invalid timeframe argument, not in form of <integer>[min|h|d|m]: ${_up_err_style}'$timeframe_arg'${_up_reset}"
+		return "$_up_err_bad_arg"
 	fi
 
 	# Warn user if history logging is off…
-	[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
+	[[ "$_up_hist_enabled" == false ]] && _up::print_history_status
 
 	if [[ "$(_up::history_count)" -eq 0 ]]; then
 		_up::print_msg "no history entries…"
@@ -534,7 +534,7 @@ _up::filter_recent_history_with_fzf() {
 	fi
 
 	# Append the timeframe to the fzf header
-	local FZF_RECENT_HISTOPTS=("${FZF_HISTOPTS[@]}") # Create a copy of the fzf options
+	local FZF_RECENT_HISTOPTS=("${_up_fzf_histopts[@]}") # Create a copy of the fzf options
 	local -r timeframe_header="  󰥌 ${timeframe_arg} ago"
 	local i
 	# Replace the header line for one-time use
@@ -554,7 +554,7 @@ _up::filter_recent_history_with_fzf() {
 		done
 	else
 		_up::print_msg "unsupported shell detected"
-		return "$ERR_ACCESS"
+		return "$_up_err_access"
 	fi
 
 	_up::pick_and_jump "the last $timeframe_arg" "${FZF_RECENT_HISTOPTS[@]}" \
@@ -566,18 +566,18 @@ _up::filter_most_frequent_paths() {
 	local -r prejump_path="$PWD"
 
 	# Warn user if history logging is off…
-	[[ "$HIST_ENABLED" == false ]] && _up::print_history_status
+	[[ "$_up_hist_enabled" == false ]] && _up::print_history_status
 
 	if ! _up::is_command_available "fzf"; then
 		_up::print_msg "\`fzf\` command not found: check installation of fuzzy finder"
-		return "$ERR_ACCESS"
+		return "$_up_err_access"
 	elif [[ "$(_up::history_count)" -eq 0 ]]; then
 		_up::print_msg "no history entries…"
 		return 0
 	fi
 
-	_up::pick_and_jump "most frequent paths" "${FZF_HISTOPTS[@]}" \
-		< <(command awk '{print substr($0, index($0, $3))}' "$LOG_FILE" |
+	_up::pick_and_jump "most frequent paths" "${_up_fzf_histopts[@]}" \
+		< <(command awk '{print substr($0, index($0, $3))}' "$_up_log_file" |
 			command sort | command uniq -c | command sort -nr |
 			command awk '{print substr($0, index($0, $2))}')
 }

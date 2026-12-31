@@ -54,8 +54,8 @@ EOF
 	command cat <<EOF
   _UP_ENABLE_HIST     Enable history file (Default: false)
   _UP_EXCLUDED_PATHS  List of paths to exclude from history as an array
-  _UP_HISTFILE        Path to the history file (Set as: $(_up::tildify_path "$LOG_FILE"))
-  _UP_HISTSIZE        Maximum number of history entries (Set as: $LOG_SIZE)
+  _UP_HISTFILE        Path to the history file (Set as: $(_up::tildify_path "$_up_log_file"))
+  _UP_HISTSIZE        Maximum number of history entries (Set as: $_up_log_size)
 EOF
 }
 
@@ -65,8 +65,8 @@ EOF
 #      `alias z='up_passthru z'` (zoxide support)
 up_passthru() {
 	# Only checked first, so the wrapped command keeps its own `-n` flags
-	local NO_PAGER="$NO_PAGER"
-	eval "$_UP_LOCAL_COLORS"
+	local _up_no_pager="$_up_no_pager"
+	eval "$_up_local_colors"
 	while [[ "$1" =~ ^(-[nN]+|--no-pager|--no-color)$ ]]; do
 		_up::extract_output_flags "$1"
 		shift
@@ -94,8 +94,8 @@ up_passthru() {
 
 	# Check if the command exists
 	if ! _up::is_command_available "$main_command"; then
-		_up::print_msg "command ${ERR_STYLE}'$main_command'${RESET} not valid for directory changes"
-		return "$ERR_ACCESS"
+		_up::print_msg "command ${_up_err_style}'$main_command'${_up_reset} not valid for directory changes"
+		return "$_up_err_access"
 	fi
 
 	# Handle directory changes, keeping the command's exit status
@@ -175,8 +175,8 @@ EOF
   _UP_ENABLE_HIST     Enable history file (Default: false)
   _UP_EXCLUDED_PATHS  List of paths to exclude from history as an array
   _UP_FZF_HISTOPTS    Set \`fzf\` options for history as an array
-  _UP_HISTFILE        Path to the history file (Set as: $(_up::tildify_path "$LOG_FILE"))
-  _UP_HISTSIZE        Maximum number of history entries (Set as: $LOG_SIZE)
+  _UP_HISTFILE        Path to the history file (Set as: $(_up::tildify_path "$_up_log_file"))
+  _UP_HISTSIZE        Maximum number of history entries (Set as: $_up_log_size)
 EOF
 }
 
@@ -184,16 +184,16 @@ EOF
 # functionality of `up`; esp. useful for pairing w/ `up_passthru` for global
 # path history
 ph() {
-	local NO_PAGER="$NO_PAGER" # Changes last for this invocation only
+	local _up_no_pager="$_up_no_pager" # Changes last for this invocation only
 	local UP_ARGS
-	eval "$_UP_LOCAL_COLORS"
+	eval "$_up_local_colors"
 	_up::extract_output_flags "$@"
 	set -- "${UP_ARGS[@]}"
 	_up::apply_color_mode
 
 	local verbose_mode=${_UP_ALWAYS_VERBOSE:-false}
 	# Process flags
-	local flag_type=FLAG_DEFAULT
+	local flag_type=default
 	local hist_action=""
 	while [[ "$1" =~ ^- ]]; do
 		case "$1" in
@@ -207,7 +207,7 @@ ph() {
 				return 0
 				;;
 			-l|--list)
-				up --list-hist # Print contents of LOG_FILE
+				up --list-hist # Print contents of _up_log_file
 				return 0
 				;;
 			-L|--list-freq)
@@ -313,8 +313,8 @@ ph() {
 							verbose_mode=true
 							;;
 						*)
-							_up::print_msg "ph: unknown flag: ${ERR_STYLE}-$char${RESET}"
-							return $ERR_BAD_ARG
+							_up::print_msg "ph: unknown flag: ${_up_err_style}-$char${_up_reset}"
+							return $_up_err_bad_arg
 							;;
 					esac
 					i=$((i + 1))
@@ -329,7 +329,7 @@ ph() {
 		return $?
 	fi
 
-	if [[ "$flag_type" -ne $FLAG_DEFAULT ]]; then
+	if [[ "$flag_type" != default ]]; then
 		_up::secondary_processing_flags "$1"
 	elif [ -n "$1" ]; then
 		# Jump to specified history index
