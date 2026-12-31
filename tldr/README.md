@@ -1,13 +1,19 @@
 [← Back to the main README](../README.md)
 
-# `tldr` Pages
+📜 **Contents:** 📖 [View the Pages](#view) · 🔀 [Client Differences](#clients) · ⌨️ [Installing Custom Pages in `tldr`](#manual-installation)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/tldr_pages-dark.svg">
+  <img src="../assets/tldr_pages-light.svg" alt="tldr pages" width="980">
+</picture>
 
 Short, example-based companions to `man up`, in the style of [tldr pages](https://tldr.sh) ([GitHub](https://github.com/tldr-pages/tldr)): [`up`](./up.page.md) and [`ph`](./ph.page.md).
 
 > [!NOTE]
 > These pages cover common examples only. For every option, see the [`up` man page](../man/).
 
-## View the Pages
+<a id="view"></a>
+## 📖 View the Pages
 
 Every client below installs a command named `tldr`, and each can render a page straight from a file. From the repo root:
 
@@ -18,7 +24,8 @@ tldr --render tldr/ph.page.md
 
 Run `tldr --version` to see which client you have.
 
-## Client Differences
+<a id="clients"></a>
+## 🔀 Client Differences
 
 | Client | Render a file | `tldr up` for these pages |
 | --- | --- | --- |
@@ -29,9 +36,10 @@ Run `tldr --version` to see which client you have.
 > [!NOTE]
 > `-r` means "render" in `tlrc`, but "raw output" in `tealdeer`. Use `--render`, which works in all three.
 
-## Installing Custom Pages in `tealdeer`
+<a id="tealdeer"></a>
+## ⌨️ Installing Custom Pages in `tealdeer`
 
-With `tealdeer` 1.7.0+, you can view the custom-defined pages by name:
+With [`tealdeer`](https://github.com/tealdeer-rs/tealdeer) 1.7.0+, you can view the custom-defined pages by name:
 
 1. Run `tldr --version` to check for custom page support.
 2. Run `tldr --show-paths` to find your custom pages directory. The default is `~/.local/share/tealdeer/pages/`.
@@ -39,3 +47,6 @@ With `tealdeer` 1.7.0+, you can view the custom-defined pages by name:
 4. Run `tldr up` or `tldr ph`.
 
 If the pages change, copy the files again after updating `up`.
+
+> [!TIP]
+> See the [official documentation](https://docs.tealdeer.org) of `tealdeer` for more information.

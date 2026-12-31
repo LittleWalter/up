@@ -5,7 +5,7 @@
 </h1>
 -->
 
-📜 **Contents:** ▶️ [Demos](#demos) · ⭐ [Features](#features) · ⚙️ [Installation](#installation) · ⌨️ [Usage](#usage) · 🕘 [Path History](#path-history) · 🎨 [Configuration](#configuration) · 🧹 [Uninstall](#uninstall)
+📜 **Contents:** ▶️ [Demos](#demos) · ⭐ [Features](#features) · ⚙️ [Installation](#installation) · ⌨️ [Usage](#usage) · 🕘 [Path History](#path-history) · 🎛️ [Configuration](#configuration) · 🧹 [Uninstall](#uninstall)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/up_penrose_stairs-dark.svg">
@@ -54,14 +54,15 @@
 
 ### Requirements
 
-| Tool | Used for | Required? |
+| Tools | Used for | Required? |
 | --- | --- | --- |
 | Bash or Zsh | Everything | Yes |
 | [`fzf`](https://github.com/junegunn/fzf) | Interactive jumps: `-f`, `-F`, `-R`, `-m` | Optional |
 | [`eza`](https://github.com/eza-community/eza) | Icon-rich `tree` and `ls` previews in `fzf` | Optional |
 | [`tree`](https://oldmanprogrammer.net/source.php?dir=projects/tree) | `fzf` directory previews when `eza` is not installed | Optional |
 | `ls`, `stat` | `fzf` preview panes | Standard tools |
-| [Nerd Font](https://www.nerdfonts.com/) | Icons in the default `fzf` headers and `eza` output | Optional |
+| `pbcopy` (macOS), `wl-copy` (Wayland), `xclip` or `xsel` (X11), `clip.exe` (Windows), `termux-clipboard-set` (Android) | Copy to system clipboard | Optional, but required for copying path history to clipboard |
+| [Nerd Font](https://www.nerdfonts.com/) | Icons in the default `fzf` headers and `eza` output | Optional, but recommended |
 | [`rmd`](bin/README.md) (bundled in `bin/`) | Deleting paths from `fzf` with a key binding, as in the [sample configuration](docs/configuration.md#configuration-file-format) | Optional |
 
 Versions, standard tools, and supported terminals: **[Requirements](docs/requirements.md)**
@@ -146,7 +147,8 @@ More examples, aliases, and `fzf` options: **[Usage guide](docs/usage.md)**
 Turn it on in your shell config:
 
 ```sh
-export _UP_ENABLE_HIST=true  # Use `alias <command_name>=up_passthru <command_name>` to capture `cd`, `zoxide`, etc.
+# Use `alias <command_name>=up_passthru <command_name>` to capture `cd`, `zoxide`, etc.
+export _UP_ENABLE_HIST=true
 ```
 
 ```sh
@@ -171,9 +173,9 @@ up -vc 6m       # Show and confirm removal of history items over 6 months
 To log jumps made with other commands too, and history-related usage: **[Path History guide](docs/history.md)**
 
 <a id="configuration"></a>
-## 🎨 Configuration
+## 🎛️ Configuration
 
-Set `_UP_*` variables in your shell config or in `~/.config/up/up_settings.conf`. See the **[Configuration guide](docs/configuration.md)** for styles and paging, or borrow one of the [color themes](examples/themes/README.md).
+Set `_UP_*` variables in your shell config or in `~/.config/up/up_settings.conf` (default). See the **[Configuration guide](docs/configuration.md)** for styles and paging, or borrow one of the [color themes](examples/themes/README.md).
 
 > [!TIP]
 > Refer to the [sample configuration file](./examples/up_settings.conf) for inspiration.

@@ -137,7 +137,6 @@ NOTE: Visit counts are not displayed in this view. To see the visit counts, use 
 Remove missing paths from history.
 .sp
 Add the verbose mode option to display the removed paths, in either order. For example, \fB-vp\fR or \fB-pv\fR.
-.sp
 .TP
 .B \-y, --yank [index]
 Copy a path from history to the system clipboard, without changing directory.
@@ -870,8 +869,6 @@ Simplify navigation by adding aliases to your shell configuration file. Examples
 \fBalias year='up -R 12m'\fR     # Pick paths accessed within the last year in `fzf`
 .br
 \fBalias recent=month\fR         # Synonym for `month`
-.br
-\fBalias tpwd='_up::tildify_path "$PWD"'\fR # Prefix PWD with `~` if in HOME
 .sp
 Check for conflicts using \fBcommand -v <alias>\fR.
 .sp
@@ -906,6 +903,8 @@ if command -v up &>/dev/null; then
     alias recent='up -R 1d'   # List paths accessed in the last 24 hours
     alias y='up -vy'          # Copy path to clipboard and show it
   fi
+  # Miscellaneous
+  alias tpwd='_up::tildify_path "$PWD"' # Prefix PWD with `~` if in HOME
 fi
 .fi
 .IP \(bu 2

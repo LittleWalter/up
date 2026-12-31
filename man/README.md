@@ -1,13 +1,19 @@
 [← Back to the main README](../README.md)
 
-# `up` Man Page
+📜 **Contents:** ⚙️ [Install Script](#install) · 🎛️ [Options](#options) · ⌨️ [Manual Installation](#manual-installation) · ✔️ [Verify](#verify)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/man_pages-dark.svg">
+  <img src="../assets/man_pages-light.svg" alt="man pages" width="980">
+</picture>
 
 The optional `up` man page covers usage and options in more depth than the main README or `up --help`.
 
 > [!NOTE]
 > The `up` man page is meant to be exhaustive. For the short version, see the [`tldr` pages](../tldr/).
 
-## Installation
+<a id="install"></a>
+## ⚙️ Install Script
 
 Use the installation script, or copy `up.1` into place yourself.
 
@@ -22,7 +28,8 @@ bash install_man_pages.bash
 
 The script lets you install the man page system-wide or for your user account only.
 
-### Script Options
+<a id="options"></a>
+## 🎛️ Options
 
 The install script also accepts options, so it can run without prompts:
 
@@ -37,7 +44,8 @@ The install script also accepts options, so it can run without prompts:
 
 For a user install, `man` must be able to find `~/.local/share/man`. The script checks your `manpath` and prints the `export MANPATH=...` line only if it is needed.
 
-### Manual Installation
+<a id="manual-installation"></a>
+## ⌨️ Manual Installation
 
 For your user account only:
 
@@ -59,7 +67,8 @@ On Linux, you can also update the search index used by `apropos` and `whatis`:
 sudo mandb    # After a system-wide installation
 ```
 
-## Verifying Installation
+<a id="verify"></a>
+## ✔️ Verifying Installation
 
 ```sh
 man up

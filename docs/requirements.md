@@ -116,9 +116,11 @@ Help and history lists use the first of these found, in order: [`bat`](https://g
 <a id="terminal-emulators"></a>
 ## `>_` Terminal Emulators
 
-Any ANSI-compatible terminal should work. Only **Alacritty** and **WezTerm** have been tested with these scripts. The rest reportedly work with Nerd Fonts, though most need one installed and selected.[^terminal-icons]
+Any ANSI-compatible terminal should work. Only **Alacritty** and **WezTerm** have been tested with these scripts. The rest reportedly work with Nerd Fonts, though most need one installed and selected.
 
-[^terminal-icons]: Terminal icons belong to their respective projects and are only shown for indentification.
+Here’s a running list of interesting terminal emulators.[^terminal-icons]
+
+[^terminal-icons]: Terminal icons belong to their respective projects and are only shown for identification.
 
 ### Free and Open Source
 

@@ -35,6 +35,15 @@ That said, LLMs are pretty great at cleaning up grammar, catching typos, and rep
 
 With the exception of simple, to-the-point documentation, the trick is making sure the output still reflects your voice, tone, and general verbiage. (Not to mention the overuse of em dashes and bullet points.) You don’t want the clankers zapping all the personality out of your prose. 🤖⚡️ In that sense, it’s best to think of these advanced chatbots as fancy autocorrect, more or less like what you’d find in a word processor or [LanguageTool](https://languagetool.org/).
 
+#### __[2026-12-30]__
+
+* __Documentation__:
+    - Added the missing SVG banners for the remaining READMEs.
+    - Changed the placeholder text for [`docs/history.md`](./docs/history.md): “One loop, never stuck” → “The Path History Cycle”, to match the straightforward titles of the other pages.
+    - Collapsed the `up_passthru --help` and `ph --help` screenshots in [`docs/history.md`](./docs/history.md) to reduce scrolling.
+    - Added tables of contents and section icons to the [examples](./examples/README.md) and [themes](./examples/themes/README.md) READMEs.
+    - Updated the `up.1` aliases to use single quotes and added `y` (`up -vy`) for copying a path.
+
 #### __[2026-12-29]__
 
 * __New:__

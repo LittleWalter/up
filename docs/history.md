@@ -1,6 +1,6 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · `⁀➴` [Jump](#jump) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 👆 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
+📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · `⁀➴` [Jump](#jump) · 📋 [Copy](#yank) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 👆 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/up_penrose_triangle-dark.svg">
@@ -16,7 +16,7 @@ Path history is disabled by default.
 Choose which directory-changing commands to track using [`up_passthru`](#up-passthru), otherwise paths are only recorded with `up`.
 
 <a id="enable"></a>
-## 🎚️  Enable Path History
+## 🎚️ Enable Path History
 
 To enable path history tracking in up, add the following to your `.bashrc`, `.zshrc`, or `.zshenv`:
 
@@ -86,7 +86,14 @@ Every second row is striped to make long lists easier to scan. See [Row Striping
 <a id="jump"></a>
 ## `⁀➴` Jump to a Specific History Index
 
-### Copy a Path to the Clipboard
+To jump to an index, use the `-j` / `--jump-hist` flags:
+
+```sh
+$ up -j 34 # jump to the 34th most recent tracked path
+```
+
+<a id="yank"></a>
+## 📋 Copy a Path to the Clipboard
 
 `-y` / `--yank` copies a history path without changing directory. It takes the same index as `-j`; without one, it copies the most recent entry.
 
@@ -97,15 +104,7 @@ up: copied to clipboard: /home/mwallace/projects/up
 $ ph --yank 3  # Same copy with `ph`
 ```
 
-The full path is copied with no trailing newline. It's an error if history is disabled or empty. It also works over SSH. See [Clipboard](requirements.md#clipboard) for the supported tools and terminal setup.
-
-### Jump to a Path
-
-To jump to an index, use the `-j` / `--jump-hist` flags:
-
-```sh
-$ up -j 34 # jump to the 34th most recent tracked path
-```
+The full path is copied with no trailing newline. It’s an error if history is disabled or empty. It also works over SSH. See [Clipboard](requirements.md#clipboard) for the supported tools and terminal setup.
 
 <a id="log-size"></a>
 ## 📏 History Log File Size
@@ -282,10 +281,10 @@ alias n='up_passthru n'       # nnn
 alias lf='up_passthru lfcd'   # lf
 
 # Your own functions (define them before the alias)
-mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
+mkcd() { mkdir -p -- "$1" && cd -- "$1"; }        # make path & cd into it
 alias mkcd='up_passthru mkcd'
 
-cdg() { cd "$(git rev-parse --show-toplevel)"; }   # jump to Git repo root
+cdg() { cd "$(git rev-parse --show-toplevel)"; }  # jump to Git repo root
 alias cdg='up_passthru cdg'
 ```
 

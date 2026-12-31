@@ -1,10 +1,21 @@
 [← Back to the main README](../README.md)
 
-# Usage
+📜 **Contents:** `⁀➴` [Index](#index) · 📛 [Name](#name) · `.*` [Regex](#regex) · 👆 [`fzf`](#fzf) · ✅ [Env](#env) · 📣 [Verbose](#verbose) · 🏠 [Home & Prev](#home)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/usage-dark.svg">
+  <img src="../assets/usage-light.svg" alt="Usage" width="980">
+</picture>
+
+<details>
+<summary>⛶ <b>`up --help` Screenshot</b></summary>
 
 ![up --help screenshot](../assets/up_help_screenshot.jpg "`up --help` has detailed usage information")
 
-## Jump by Index
+</details>
+
+<a id="index"></a>
+## `⁀➴` Jump by Ancestor Index
 
 ```sh
 $ up <optional: integer>
@@ -28,7 +39,8 @@ $ pwd
 /Volumes/WD_SSD_1TB
 ```
 
-## Jump to a Directory Name
+<a id="name"></a>
+## 📛 Jump by Directory Name
 
 ### Display the Autocomplete List
 
@@ -45,7 +57,9 @@ To autocomplete the only directory that starts with `Pic`:
 $ up Pic<tab>
 $ up Pictures/
 ```
-## Jump to Directory Name Using Regex
+
+<a id="regex"></a>
+## `.*` Jump by Regex of Directory Name
 
 - **`-i` / `--ignore-case`**: Perform case-insensitive regex jumps with the `-s`, `-e`, and `-r` flags.
 - **`-s` / `--starts-with`**: Jump to the nearest directory that starts with a given regex pattern.
@@ -70,7 +84,6 @@ $ up -i ssd
 $ pwd
 /Volumes/WD_SSD_1TB
 ```
-
 
 ### `_UP_REGEX_DEFAULT` Environment Variable
 
@@ -104,7 +117,8 @@ $ pwd
 >
 > To keep things manageable, you can put your aliases in a separate file and `source` it from your shell config.
 
-## Jump by [`fzf` (Fuzzy Finder)](https://github.com/junegunn/fzf)
+<a id="fzf"></a>
+## 👆 Jump by [`fzf` (Fuzzy Finder)](https://github.com/junegunn/fzf)
 
 To jump with an optional fuzzy finder, use the `-f` / `--fzf` flags.
 
@@ -173,11 +187,13 @@ export _UP_FZF_PWDOPTS
 
 For inspiration, check out this [detailed `fzf` guide](https://thevaluable.dev/practical-guide-fzf-example/).
 
-## Check Your Settings
+<a id="env"></a>
+## ✅ Check Your Settings
 
 `up -E` / `up --env` lists the environment variables in effect, with color samples for the styles. See [Checking Your Settings](configuration.md#checking-your-settings).
 
-## Verbose Mode
+<a id="verbose"></a>
+## 📣 Verbose Mode
 
 Just like the `cd` command, `up` will generally not output text upon successful execution.
 
@@ -212,7 +228,8 @@ Prefer verbose mode every time without polluting your aliases? Add the following
 export _UP_ALWAYS_VERBOSE=true
 ```
 
-## Navigate to `HOME` and Previous Paths
+<a id="home"></a>
+## 🏠 Navigate to `HOME` and Previous Paths
 
 For the sake of completeness, navigating to your `HOME` and previous paths are included.
 
