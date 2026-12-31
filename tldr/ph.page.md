@@ -43,3 +43,7 @@
 - Copy the nth most recent path in history to the system clipboard:
 
 `ph -y {{42}}`
+
+- Same, but copy the full path instead of abbreviating home with `~`:
+
+`ph -Y {{42}}`

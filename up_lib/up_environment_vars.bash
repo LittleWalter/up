@@ -39,6 +39,7 @@ RECENT_HIST_FZF=3
 PWD_FZF=4
 MOST_FREQ_FZF=5
 YANK_HIST=6
+YANK_HIST_FULL=7
 
 ### Helpers for loading constants ###############################################
 

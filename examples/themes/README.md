@@ -30,7 +30,7 @@ Themes need a terminal with 24-bit color. Light themes are meant for light termi
 
 These are unofficial adaptations of each palette for `up`. The Source column links to the original project or source repository.
 
-To compare all themes on one page, see [Theme Previews](../README.md#theme-previews).
+To compare all themes on one page, see [Theme Previews](../README.md#themes).
 
 | Theme | File | Preview | Source |
 | --- | --- | --- | --- |

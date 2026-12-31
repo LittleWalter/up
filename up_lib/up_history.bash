@@ -351,6 +351,7 @@ _up::copy_to_clipboard() {
 # Copy a history path to the clipboard: $1=<history index, 1 is most recent>
 _up::yank_from_history() {
 	local -r index="$1"
+	local -r path_format="$2" # "full" keeps HOME spelled out
 
 	if [[ "$(_up::history_count)" -eq 0 ]]; then
 		_up::print_msg "${ERR_STYLE}no history entries to copy${RESET}"
@@ -364,7 +365,8 @@ _up::yank_from_history() {
 	fi
 
 	local -r line_number=$(_up::reverse_history_index "$index")
-	local -r dir="$(command sed "${line_number}q;d" "$LOG_FILE" | command cut -d' ' -f3-)"
+	local dir="$(command sed "${line_number}q;d" "$LOG_FILE" | command cut -d' ' -f3-)"
+	[[ "$path_format" == full ]] || dir="$(_up::tildify_path "$dir")"
 
 	# No trailing newline, so pasting at a prompt doesn't run anything
 	local sent_by_osc52=false

@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# `-y`/`--yank`, in Bash and Zsh. A stand-in `pbcopy` replaces the clipboard.
+# `-y`/`--yank` and `-Y`/`--yank-full`, in Bash and Zsh. A stand-in `pbcopy` replaces the clipboard.
 
 setup() {
 	export REPO="${REPO:-$BATS_TEST_DIRNAME/..}"
@@ -60,6 +60,25 @@ check_index_and_verbose() {
 	done
 	run_in "$1" 'ph -y 3'
 	copied /first
+}
+
+check_tilde_and_full() {
+	printf '2026-12-29 00:00:0%s\n' "1 $HOME" "2 $HOME/a b" "3 ${HOME}2/x" >"$_UP_HISTFILE"
+	local cmd
+	for cmd in "up -y 2" "ph -y 2"; do
+		run_in "$1" "$cmd"
+		copied '~/a b'
+	done
+	for cmd in "up -Y 2" "up --yank-full 2" "up -vY 2" "up -Yv 2" "ph -Y 2" "ph --yank-full 2" "ph -vY 2"; do
+		rm -f "$ROOT/clipboard"
+		run_in "$1" "$cmd"
+		[ "$status" -eq 0 ]
+		copied "$HOME/a b"
+	done
+	run_in "$1" 'up -y 3'
+	copied '~'
+	run_in "$1" 'up -y' # Only looks like HOME
+	copied "${HOME}2/x"
 }
 
 check_bad_index() {
@@ -165,3 +184,5 @@ check_ssh_without_terminal() {
 @test "zsh: -y reports a clipboard failure" { check_tool_failure zsh; }
 @test "bash: -y with -N and an aliased tool" { check_no_color_and_alias bash; }
 @test "zsh: -y with -N and an aliased tool" { check_no_color_and_alias zsh; }
+@test "bash: -y abbreviates HOME, -Y does not" { check_tilde_and_full bash; }
+@test "zsh: -y abbreviates HOME, -Y does not" { check_tilde_and_full zsh; }

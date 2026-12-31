@@ -155,7 +155,8 @@ EOF
   -r, --recent       Open \`fzf\` for recent valid paths by <integer>(min|h|d|m)
   -s, --size         Display the current history size
   -v, --verbose      Print additional information about directory changes, etc.
-  -y, --yank         Copy a history path to the clipboard by index
+  -y, --yank         Copy a history path, with \`~\` for HOME, by index
+  -Y, --yank-full    Same as \`--yank\`, but copy the full path
 EOF
 	_up::print_help_label "EXAMPLES"
 	command cat <<EOF
@@ -167,6 +168,7 @@ EOF
   ph -r 2h   Opens \`fzf\` for valid paths accessed in the last 2 hours
   ph -r      Opens \`fzf\` for valid paths accessed in the last hour (default)
   ph -y 2    Copies the 2nd most recent path to the clipboard
+  ph -Y 2    Same, without abbreviating HOME
 EOF
 	_up::print_help_label "RELATED ENVIRONMENT VARIABLES"
 	command cat <<EOF
@@ -240,6 +242,10 @@ ph() {
 				flag_type=YANK_HIST
 				shift # Consume flag
 				;;
+			-Y|--yank-full)
+				flag_type=YANK_HIST_FULL
+				shift # Consume flag
+				;;
 			-m|--fzf-freq)
 				flag_type=MOST_FREQ_FZF
 				shift # Consume flag
@@ -285,6 +291,9 @@ ph() {
 							;;
 						y)
 							flag_type=YANK_HIST
+							;;
+						Y)
+							flag_type=YANK_HIST_FULL
 							;;
 						m)
 							flag_type=MOST_FREQ_FZF

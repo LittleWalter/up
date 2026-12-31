@@ -1,6 +1,6 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** 📖 [View the Pages](#view) · 🔀 [Client Differences](#clients) · ⌨️ [Installing Custom Pages in `tldr`](#manual-installation)
+📜 **Contents:** 📖 [View the Pages](#view) · 🔀 [Client Differences](#clients) · ⌨️ [Installing Custom Pages in `tealdeer`](#tealdeer)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/tldr_pages-dark.svg">

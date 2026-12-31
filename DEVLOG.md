@@ -37,7 +37,12 @@ With the exception of simple, to-the-point documentation, the trick is making su
 
 #### __[2026-12-30]__
 
+* __New:__
+    - Added `-Y` / `--yank-full` to `up` and `ph` to copy the full path to the clipboard.
+* __Changed:__
+    - `-y` / `--yank` now copies the path with `~` in place of your home directory.
 * __Documentation__:
+    - Fixed links that pointed to old anchor names.
     - Added the missing SVG banners for the remaining READMEs.
     - Changed the placeholder text for [`docs/history.md`](./docs/history.md): “One loop, never stuck” → “The Path History Cycle”, to match the straightforward titles of the other pages.
     - Collapsed the `up_passthru --help` and `ph --help` screenshots in [`docs/history.md`](./docs/history.md) to reduce scrolling.
@@ -395,8 +400,8 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
     - [x] `-N` / `--no-color`: Skip ANSI color output for this invocation
         - [x] Respect global [`NO_COLOR`](https://no-color.org)
     - [ ] `-X` / `--skip-log`: Skip/eXclude path history logging for this invocation
-    - [ ] `-y` / `--yank`: Copy tildifed path to system clipboard
-    - [ ] `-Y` / `--yank-full`: Copy the full path to system clipboard
+    - [x] `-y` / `--yank`: Copy tildifed path to system clipboard
+    - [x] `-Y` / `--yank-full`: Copy the full path to system clipboard
     - [ ] `-?` / `--find`: Search path history as a convenience for grepping
     - [ ] `--remove`: Remove path history by index, range, or regex w/ confirmation
     - [ ] `--force`: Skip confirmation

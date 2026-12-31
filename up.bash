@@ -113,7 +113,8 @@ EOF
       -l, --list-hist    List the history of paths w/ pagination, ordered by recency
       -m, --fzf-freq     Open \`fzf\` for the most frequently visited historic paths
       -p, --prune-hist   Remove missing paths from history
-      -y, --yank         Copy a history path to the clipboard by index
+      -y, --yank         Copy a history path, with \`~\` for HOME, by index
+      -Y, --yank-full    Same as \`--yank\`, but copy the full path
 EOF
 	_up::print_help_label "EXAMPLES"
 	command cat <<EOF
@@ -132,6 +133,7 @@ EOF
   up -E          Check your settings and preview your colors
   up -y          Copy the most recent path in history to the clipboard
   up -vy 3       Copy the 3rd most recent path and show it
+  up -Y          Copy the most recent path without abbreviating HOME
 EOF
 	_up::print_help_label "EDGE CASES"
 	command cat <<EOF
@@ -652,6 +654,12 @@ up() {
 					shift # Consume flag
 					change_dir_arg="${1:-1}"
 					;;
+				-Y|--yank-full)
+					_up::print_history_disabled_warning || return "$ERR_ACCESS"
+					flag_type=YANK_HIST_FULL
+					shift # Consume flag
+					change_dir_arg="${1:-1}"
+					;;
 				-f|--fzf)
 					flag_type=PWD_FZF
 					shift # Consume flag
@@ -745,6 +753,10 @@ up() {
 							y)
 								_up::print_history_disabled_warning || return "$ERR_ACCESS"
 								flag_type=YANK_HIST
+								;;
+							Y)
+								_up::print_history_disabled_warning || return "$ERR_ACCESS"
+								flag_type=YANK_HIST_FULL
 								;;
 							f)
 								flag_type=PWD_FZF

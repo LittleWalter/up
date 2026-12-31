@@ -86,8 +86,8 @@ _up() {
 		local f
 		for f in $(compgen -W "--clear --ends-with --env --exact --fzf --fzf-freq --fzf-hist
 			--fzf-recent --help --hist-status --ignore-case --jump-hist --list-freq
-			--list-hist --no-color --no-pager --prune-hist --regex --size --starts-with --verbose --yank
-			--version -c -e -E -f -F -h -H -i -j -l -L -m -n -N -p -r -R -s -S -v -V -x -y" -- "${COMP_WORDS[COMP_CWORD]}"); do
+			--list-hist --no-color --no-pager --prune-hist --regex --size --starts-with --verbose --yank --yank-full
+			--version -c -e -E -f -F -h -H -i -j -l -L -m -n -N -p -r -R -s -S -v -V -x -y -Y" -- "${COMP_WORDS[COMP_CWORD]}"); do
 			COMPREPLY+=("$f ") # Trailing space, since `up` completes with `nospace`
 		done
 		((${#COMPREPLY[@]})) && return 0
@@ -103,7 +103,7 @@ _up() {
 	local basenames=() dir flag basename candidate
 
 	# List of flags (and combos) that should not trigger completions
-	local no_completion_flags=(-E --env -h --help -f -vf -fv --fzf -F -vF -Fv --fzf-hist -H --hist-status -L --list-freq -R -vR -Rv --fzf-recent -S --size -c -vc --clear -j --jump-hist -l --list-hist -m -vm -mv --fzf-freq -p -vp -pv --prune-hist -cv -y -vy -yv --yank)
+	local no_completion_flags=(-E --env -h --help -f -vf -fv --fzf -F -vF -Fv --fzf-hist -H --hist-status -L --list-freq -R -vR -Rv --fzf-recent -S --size -c -vc --clear -j --jump-hist -l --list-hist -m -vm -mv --fzf-freq -p -vp -pv --prune-hist -cv -y -vy -yv --yank -Y -vY -Yv --yank-full)
 
 	# If the previous word is a flag from the no_completion_flags list, skip completions
 	for flag in "${no_completion_flags[@]}"; do
@@ -169,7 +169,8 @@ if [[ -n "$ZSH_VERSION" ]]; then
 				{-N,--no-color}':Turn off color for this run'
 				{-v,--verbose}':Show more detail'
 				{-V,--version}':Print version'
-				{-y,--yank}':Copy a history path to the clipboard'
+				{-y,--yank}':Copy a history path to the clipboard, with ~ for HOME'
+				{-Y,--yank-full}':Copy a full history path to the clipboard'
 			)
 			_describe 'flag' flags
 		else
@@ -196,7 +197,8 @@ if [[ -n "$ZSH_VERSION" ]]; then
 			{-s,--size}':Show history size'
 			{-v,--verbose}':Show more detail'
 			{-V,--version}':Print version'
-			{-y,--yank}':Copy a history path to the clipboard'
+			{-y,--yank}':Copy a history path to the clipboard, with ~ for HOME'
+			{-Y,--yank-full}':Copy a full history path to the clipboard'
 		)
 		_describe 'flag' flags
 	}
@@ -230,7 +232,7 @@ if [[ -n "$ZSH_VERSION" ]]; then
 	compdef _up_passthru_zsh up_passthru
 else
 	complete -W "--clear --fzf --fzf-freq --help --hist-status --jump --list
-		--list-freq --no-color --no-pager --prune --recent --size --verbose --version --yank" ph
+		--list-freq --no-color --no-pager --prune --recent --size --verbose --version --yank --yank-full" ph
 
 	_up_passthru_bash() {
 		local cur="${COMP_WORDS[COMP_CWORD]}" start=1

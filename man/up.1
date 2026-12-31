@@ -141,7 +141,7 @@ Add the verbose mode option to display the removed paths, in either order. For e
 .B \-y, --yank [index]
 Copy a path from history to the system clipboard, without changing directory.
 The index is the same as for \fB\-j\fR and \fB\-l\fR. Without one, the most recent entry is copied.
-The full path is copied, with no trailing newline.
+A path in your home directory is copied with \fB~\fR in place of \fB$HOME\fR, with no trailing newline.
 Add \fB\-v\fR to print what was copied. Also accepted by \fBph\fR.
 .sp
 It's an error if history is disabled or empty. Uses the first available of \fBpbcopy\fR,
@@ -150,7 +150,10 @@ It's an error if history is disabled or empty. Uses the first available of \fBpb
 In an SSH session, \fBup\fR uses \fBxclip\fR or \fBxsel\fR with X11 forwarding, and otherwise sends an OSC 52
 escape sequence so your local terminal sets its clipboard. Your terminal must support and allow it,
 and \fBup\fR can't tell whether it did. In \fBtmux\fR, add \fBset \-s set\-clipboard on\fR to \fI~/.tmux.conf\fR.
-.sp
+.TP
+.B \-Y, --yank-full [index]
+Like \fB\-y\fR, but copy the full path. Use it when the path will be quoted, since shells don't expand a quoted \fB~\fR.
+Also accepted by \fBph\fR.
 .SH HISTORY LOG FILE
 The history log file is a plain text file that tracks recently accessed paths and their associated human-readable timestamps. Each entry in the log follows the format:
 .IP
@@ -242,6 +245,9 @@ Copy the most recent path in history to the clipboard.
 .TP
 .B up -vy 3
 Copy the 3rd most recent path and show it.
+.TP
+.B up -Y
+Copy the most recent path in history without abbreviating your home directory.
 .sp
 .SS EDGE CASES
 When a directory name is an integer or matches a command option, append a trailing \fB/\fR to avoid ambiguity.

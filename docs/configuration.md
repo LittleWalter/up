@@ -1,6 +1,6 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** ⚙️ [Check Settings](#check-settings) · 🐚 [Shell Config](#shell-config) · 📄 [Config File](#config-file) · 🫟  [Style Environment Variables](#style-environment-variables)  · 📟  [Paging](#paging)
+📜 **Contents:** 🌎 [Env](#env) · 🐚 [Shell Config](#shell-config) · 📄 [Config File](#config-file) · 🫟  [Style Environment Variables](#style-environment-variables)  · 📟  [Paging](#paging)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/configuration-dark.svg">
@@ -11,8 +11,8 @@
 
 For a complete list of available environment variables and their default values, refer to `up --help` or consult the optional man page.
 
-<a id="check-settings"></a>
-## ⚙️ Checking Settings
+<a id="env"></a>
+## ⚙️ Environment Variables — Checking Settings
 
 Use `-E` / `--env` to see what `up` is using right now:
 

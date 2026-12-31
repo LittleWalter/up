@@ -61,7 +61,7 @@
 | [`eza`](https://github.com/eza-community/eza) | Icon-rich `tree` and `ls` previews in `fzf` | Optional |
 | [`tree`](https://oldmanprogrammer.net/source.php?dir=projects/tree) | `fzf` directory previews when `eza` is not installed | Optional |
 | `ls`, `stat` | `fzf` preview panes | Standard tools |
-| `pbcopy` (macOS), `wl-copy` (Wayland), `xclip` or `xsel` (X11), `clip.exe` (Windows), `termux-clipboard-set` (Android) | Copy to system clipboard | Optional, but required for copying path history to clipboard |
+| [`pbcopy`](https://man.freebsd.org/cgi/man.cgi?manpath=macOS+13.6.5&query=pbcopy&sektion=1) (macOS/BSD), `wl-copy` (Wayland), `xclip` or `xsel` (X11), `clip.exe` (Windows), `termux-clipboard-set` (Android) | Copy to system clipboard | Optional, but required for copying path history to clipboard |
 | [Nerd Font](https://www.nerdfonts.com/) | Icons in the default `fzf` headers and `eza` output | Optional, but recommended |
 | [`rmd`](bin/README.md) (bundled in `bin/`) | Deleting paths from `fzf` with a key binding, as in the [sample configuration](docs/configuration.md#configuration-file-format) | Optional |
 
@@ -164,8 +164,9 @@ up -m           # Same, but w/ interactive fzf picker
 ph -m           # Same, just a synonym
 
 # Copy, clean, and clear history entries
-up --yank       # Copy latest path to clipboard
+up --yank       # Copy latest path to clipboard, as ~/…
 up -y 3         # Copy the 3rd most recent path to clipboard
+up -Y           # Copy the latest path in full
 up -p           # Prune paths that no longer exist on filesystem
 up -vc 6m       # Show and confirm removal of history items over 6 months
 ```

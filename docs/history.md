@@ -95,16 +95,18 @@ $ up -j 34 # jump to the 34th most recent tracked path
 <a id="yank"></a>
 ## 📋 Copy a Path to the Clipboard
 
-`-y` / `--yank` copies a history path without changing directory. It takes the same index as `-j`; without one, it copies the most recent entry.
+`-y` / `--yank` copies a history path without changing directory, with `~` in place of your home directory. `-Y` / `--yank-full` copies the full path instead. Both take the same index as `-j`; without one, they copy the most recent entry.
 
 ```sh
 $ up -y        # Copy the most recent path
 $ up -vy 3     # Copy the 3rd most recent path and show it
+up: copied to clipboard: ~/projects/up
+$ up -vY 3     # Same entry, full path
 up: copied to clipboard: /home/mwallace/projects/up
-$ ph --yank 3  # Same copy with `ph`
+$ ph --yank 3  # Same as `up -y 3`, with `ph`
 ```
 
-The full path is copied with no trailing newline. It’s an error if history is disabled or empty. It also works over SSH. See [Clipboard](requirements.md#clipboard) for the supported tools and terminal setup.
+The path is copied with no trailing newline. Paths outside your home directory are the same with either flag. A quoted `~` isn’t expanded by the shell, so use `-Y` if you plan to paste the path inside quotes. It’s an error if history is disabled or empty. It also works over SSH. See [Clipboard](requirements.md#clipboard) for the supported tools and terminal setup.
 
 <a id="log-size"></a>
 ## 📏 History Log File Size

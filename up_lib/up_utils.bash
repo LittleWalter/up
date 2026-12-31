@@ -315,6 +315,9 @@ _up::secondary_processing_flags() {
 		YANK_HIST)
 			_up::yank_from_history "$hist_arg" # Arg should be a history index
 			;;
+		YANK_HIST_FULL)
+			_up::yank_from_history "$hist_arg" full
+			;;
 	esac
 	return $?
 }

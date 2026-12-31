@@ -60,7 +60,7 @@ The default `fzf` options were tested with version 0.61.1 and later. Older versi
 
 ### Clipboard
 
-`-y` / `--yank` uses the first of these that fits:
+`-y` / `--yank` and `-Y` / `--yank-full` use the first of these that fits:
 
 | Tool | Where |
 | --- | --- |
@@ -72,7 +72,7 @@ The default `fzf` options were tested with version 0.61.1 and later. Older versi
 
 #### Over SSH
 
-`-y` copies to the machine you're sitting at, even if the server is headless. With X11 forwarding it uses `xclip` or `xsel`. Otherwise it sends an [OSC 52](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) escape sequence through the connection (using `base64`), and your local terminal sets its clipboard. Nothing needs installing on your end, but the terminal has to cooperate:
+`-y` and `-Y` copy to the machine you're sitting at, even if the server is headless. With X11 forwarding it uses `xclip` or `xsel`. Otherwise it sends an [OSC 52](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) escape sequence through the connection (using `base64`), and your local terminal sets its clipboard. Nothing needs installing on your end, but the terminal has to cooperate:
 
 | Local terminal | OSC 52 |
 | --- | --- |

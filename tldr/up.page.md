@@ -44,6 +44,10 @@
 
 `up -E`
 
-- Copy the nth most recent path in history to the system clipboard:
+- Copy the nth most recent path in history to the system clipboard, with `~` for home:
 
 `up -y {{42}}`
+
+- Same, but copy the full path:
+
+`up -Y {{42}}`

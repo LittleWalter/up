@@ -1,6 +1,6 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** `⁀➴` [Index](#index) · 📛 [Name](#name) · `.*` [Regex](#regex) · 👆 [`fzf`](#fzf) · ✅ [Env](#env) · 📣 [Verbose](#verbose) · 🏠 [Home & Prev](#home)
+📜 **Contents:** `⁀➴` [Index](#index) · 📛 [Name](#name) · `.*` [Regex](#regex) · 👆 [`fzf`](#fzf) · 🌎 [Env](#env) · 📣 [Verbose](#verbose) · 🏠 [Home & Prev](#home)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/usage-dark.svg">
@@ -188,9 +188,9 @@ export _UP_FZF_PWDOPTS
 For inspiration, check out this [detailed `fzf` guide](https://thevaluable.dev/practical-guide-fzf-example/).
 
 <a id="env"></a>
-## ✅ Check Your Settings
+## 🌎 Environment Variables — Check Your Settings
 
-`up -E` / `up --env` lists the environment variables in effect, with color samples for the styles. See [Checking Your Settings](configuration.md#checking-your-settings).
+`up -E` / `up --env` lists the environment variables in effect, with color samples for the styles. See [Checking Your Settings](configuration.md#check-settings).
 
 <a id="verbose"></a>
 ## 📣 Verbose Mode
