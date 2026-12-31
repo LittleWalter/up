@@ -187,7 +187,7 @@ Set `_UP_*` variables in your shell config or in `~/.config/up/up_settings.conf`
 `up` installs no background services: remove the lines you added to your config and delete the files.
 
 <details>
-<summary><b>Show Uninstall Steps</b></summary>
+<summary>🗑️ <b>Uninstall Steps</b></summary>
 
 1. Remove the `source` lines for `up.bash` and `up_completion.bash` from your `.bashrc`, `.bash_profile`, or `.zshrc`, along with any `up_passthru` aliases and `_UP_*` variables you added.
 2. Remove the man pages, if you installed them (do this before deleting the repository, since the script lives there). This removes the `rmd` man page too:
