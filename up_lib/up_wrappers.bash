@@ -145,6 +145,7 @@ EOF
   -V, --version      Print \`up --version\` information
   -c, --clear        Clear all history entries or filtered by <integer>(min|h|d|m)
   -f, --fzf          Open \`fzf\` for all valid history entries, if available
+  -g, --find         List history paths matching a <regex>
   -h, --help         Print help
   -j, --jump         Jump to a path in history by its most recent index
   -l, --list         List the history of paths w/ pagination, ordered by recency
@@ -165,6 +166,7 @@ EOF
   ph 5       Jumps to 5th most recent path in history
   ph -j 17   Jumps to 17th most recent path using optional flag
   ph --list  Lists the history of paths with pagination
+  ph -g src  Lists history paths matching 'src' (regex)
   ph -r 2h   Opens \`fzf\` for valid paths accessed in the last 2 hours
   ph -r      Opens \`fzf\` for valid paths accessed in the last hour (default)
   ph -y 2    Copies the 2nd most recent path to the clipboard
@@ -230,6 +232,10 @@ ph() {
 				_up::print_history_status
 				return 0
 				;;
+			-g|--find)
+				flag_type=HIST_FIND
+				shift # Consume flag; the regex is left in $1
+				;;
 			-j|--jump)
 				flag_type=HIST_JUMP
 				shift # Consume flag
@@ -283,6 +289,9 @@ ph() {
 						p)
 							hist_action=prune
 							;;
+						g)
+							flag_type=HIST_FIND
+							;;
 						j)
 							flag_type=HIST_JUMP
 							;;
@@ -329,7 +338,9 @@ ph() {
 		return $?
 	fi
 
-	if [[ "$flag_type" != default ]]; then
+	if [[ "$flag_type" == HIST_FIND ]]; then
+		_up::find_history "$1" "${_UP_ALWAYS_IGNORE_CASE:-false}"
+	elif [[ "$flag_type" != default ]]; then
 		_up::secondary_processing_flags "$1"
 	elif [ -n "$1" ]; then
 		# Jump to specified history index

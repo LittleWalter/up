@@ -1,6 +1,6 @@
 [← Back to the main README](../README.md)
 
-📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · `⁀➴` [Jump](#jump) · 📋 [Copy](#yank) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 🌸 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
+📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · 🔎 [Search](#find) · `⁀➴` [Jump](#jump) · 📋 [Copy](#yank) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 🌸 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/up_penrose_triangle-dark.svg">
@@ -82,6 +82,21 @@ $ up --list-freq
 ```
 
 Every second row is striped to make long lists easier to scan. See [Row Striping](configuration.md#row-striping) to change the color or turn it off.
+
+<a id="find"></a>
+## 🔎 Search the History
+
+`-g` / `--find-hist` lists the history entries whose path matches a regex, as searched by `grep -E`. With `ph`, use `-g` / `--find`:
+
+```sh
+$ up -g 'projects/.*/tests$'  # Paths ending in `tests`, somewhere under `projects`
+$ up -ig readme               # Ignore case
+$ ph --find up
+```
+
+Each result keeps its index from `-l`, so you can follow up with `-j` to jump there or `-y` to copy it.
+
+Paths are matched as stored, starting at `/`, although they’re shown with `~` in place of your home directory. Quote the regex so your shell doesn’t expand it.
 
 <a id="jump"></a>
 ## `⁀➴` Jump to a Specific History Index

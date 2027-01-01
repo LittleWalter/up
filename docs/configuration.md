@@ -105,7 +105,7 @@ Set ANSI escape sequences in your shell configuration file (i.e., `.bashrc`, `.z
 
 ### Row Striping
 
-The history list (`-l`), the frequency list (`-L`), and the paths shown by `-v` with `--clear` or `--prune-hist` alternate between plain and styled rows. Striped rows are padded to the longest line, so a background color forms even bars:
+The history list (`-l`), the search results (`-g`), the frequency list (`-L`), and the paths shown by `-v` with `--clear` or `--prune-hist` alternate between plain and styled rows. Striped rows are padded to the longest line, so a background color forms even bars:
 
 ```bash
 export _UP_STRIPE_STYLE="\033[48;2;51;52;70m"  # Background stripe for Catppuccin Mocha

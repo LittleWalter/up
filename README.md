@@ -162,6 +162,8 @@ ph              # Same, but calling w/ path history wrapper
 up -R 2h        # Pick paths from the last two hours
 ph 5            # Jump to the 5th most recent path
 up -j 5         # Same, but using `up` directly
+up -g src       # List history paths matching a regex
+
 up -L           # List path history by frequency
 up -m           # Same, but w/ interactive fzf picker
 ph -m           # Same, just a synonym

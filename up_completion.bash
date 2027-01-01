@@ -84,10 +84,10 @@ _up() {
 	# Flag completion (Bash; Zsh handles flags in `_up_zsh`)
 	if [[ "${COMP_WORDS[COMP_CWORD]}" == -* ]]; then
 		local f
-		for f in $(compgen -W "--clear --ends-with --env --exact --fzf --fzf-freq --fzf-hist
+		for f in $(compgen -W "--clear --ends-with --env --exact --find-hist --fzf --fzf-freq --fzf-hist
 			--fzf-recent --help --hist-status --ignore-case --jump-hist --list-freq
 			--list-hist --no-color --no-pager --prune-hist --regex --size --starts-with --verbose --yank --yank-full
-			--version -c -e -E -f -F -h -H -i -j -l -L -m -n -N -p -r -R -s -S -v -V -x -y -Y" -- "${COMP_WORDS[COMP_CWORD]}"); do
+			--version -c -e -E -f -F -g -h -H -i -j -l -L -m -n -N -p -r -R -s -S -v -V -x -y -Y" -- "${COMP_WORDS[COMP_CWORD]}"); do
 			COMPREPLY+=("$f ") # Trailing space, since `up` completes with `nospace`
 		done
 		((${#COMPREPLY[@]})) && return 0
@@ -103,7 +103,7 @@ _up() {
 	local basenames=() dir flag basename candidate
 
 	# List of flags (and combos) that should not trigger completions
-	local no_completion_flags=(-E --env -h --help -f -vf -fv --fzf -F -vF -Fv --fzf-hist -H --hist-status -L --list-freq -R -vR -Rv --fzf-recent -S --size -c -vc --clear -j --jump-hist -l --list-hist -m -vm -mv --fzf-freq -p -vp -pv --prune-hist -cv -y -vy -yv --yank -Y -vY -Yv --yank-full)
+	local no_completion_flags=(-E --env -h --help -f -vf -fv --fzf -F -vF -Fv --fzf-hist -H --hist-status -L --list-freq -R -vR -Rv --fzf-recent -S --size -c -vc --clear -j --jump-hist -l --list-hist -m -vm -mv --fzf-freq -p -vp -pv --prune-hist -cv -g -ig -gi --find-hist -y -vy -yv --yank -Y -vY -Yv --yank-full)
 
 	# If the previous word is a flag from the no_completion_flags list, skip completions
 	for flag in "${no_completion_flags[@]}"; do
@@ -156,6 +156,7 @@ if [[ -n "$ZSH_VERSION" ]]; then
 				{-x,--exact}':Jump to an exact directory name'
 				{-c,--clear}':Clear history, all or by timeframe'
 				{-F,--fzf-hist}':Pick from all valid history in fzf'
+				{-g,--find-hist}':List history paths matching a regex'
 				{-H,--hist-status}':Show history logging status'
 				{-j,--jump-hist}':Jump to a path by history index'
 				{-l,--list-hist}':List history by recency'
@@ -185,6 +186,7 @@ if [[ -n "$ZSH_VERSION" ]]; then
 			{-c,--clear}':Clear history, all or by timeframe'
 			{-f,--fzf}':Pick from all valid history in fzf'
 			{-m,--fzf-freq}':Pick from most frequent paths in fzf'
+			{-g,--find}':List history paths matching a regex'
 			{-h,--help}':Print help'
 			{-H,--hist-status}':Show history logging status'
 			{-j,--jump}':Jump to a path by history index'
@@ -231,7 +233,7 @@ if [[ -n "$ZSH_VERSION" ]]; then
 	}
 	compdef _up_passthru_zsh up_passthru
 else
-	complete -W "--clear --fzf --fzf-freq --help --hist-status --jump --list
+	complete -W "--clear --find --fzf --fzf-freq --help --hist-status --jump --list
 		--list-freq --no-color --no-pager --prune --recent --size --verbose --version --yank --yank-full" ph
 
 	_up_passthru_bash() {

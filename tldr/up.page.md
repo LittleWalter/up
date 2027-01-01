@@ -28,6 +28,10 @@
 
 `up -R {{1h}}`
 
+- List history paths matching a regex:
+
+`up -g {{regex}}`
+
 - Review and clear history older than a timeframe:
 
 `up -vc {{2d}}`

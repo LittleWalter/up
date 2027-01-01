@@ -284,6 +284,47 @@ _up::run_with_pagination() {
 	[[ "$_up_hist_enabled" == false ]] && { echo ""; _up::print_history_status; }
 }
 
+# Lists the history entries whose full path matches a regex. Each keeps its
+# index, so it works with `-j` and `-y`. $1=<extended regex> $2=<ignore case?>
+_up::find_history() {
+	local -r pattern="$1"
+	local grep_case=()
+	[[ "$2" == true ]] && grep_case=(-i)
+
+	if [[ -z "$pattern" ]]; then
+		_up::print_msg "no regex to search the history for"
+		return "$_up_err_bad_arg"
+	elif [[ "$(_up::history_count)" -eq 0 ]]; then
+		_up::print_msg "no history entries…"
+		return "$_up_exit_failure"
+	fi
+
+	# Search only the paths, newest first, so `grep`'s line number is the index
+	local found grep_status
+	found="$(command tac "$_up_log_file" | command cut -d' ' -f3- |
+		command grep -n -E "${grep_case[@]}" -e "$pattern" 2>/dev/null)"
+	grep_status=$?
+
+	if [[ "$grep_status" -eq 1 ]]; then
+		_up::print_msg "no history matches: ${_up_err_style}'$pattern'${_up_reset}"
+		return "$_up_exit_failure"
+	elif [[ "$grep_status" -ne 0 ]]; then
+		_up::print_msg "invalid regex: ${_up_err_style}'$pattern'${_up_reset}"
+		return "$_up_err_bad_arg"
+	fi
+
+	# Number the entries as `--list-hist` does, then keep the ones that matched.
+	# The indexes are space-separated: BSD `awk -v` rejects newlines
+	local -r indexes="$(printf '%s\n' "$found" | command cut -d: -f1 | command tr '\n' ' ')"
+	local -r entries="$(command tac "$_up_log_file" | command nl -b a |
+		command awk -v list="$indexes" '
+			BEGIN { count = split(list, items, " "); for (i = 1; i <= count; i++) wanted[items[i]] = 1 }
+			NR in wanted')"
+
+	_up::run_with_pagination "HISTORY MATCHES" 'printf "%s\n" "$entries"'
+	return 0
+}
+
 # Print the history log file w/ pagination
 _up::show_history() {
 	local -r count=$(_up::history_count)

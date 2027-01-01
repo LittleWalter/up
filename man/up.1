@@ -120,6 +120,14 @@ If no argument is provided, all history entries will be removed.
 .sp
 Add the verbose mode option (\fB-v\fR or \fB--verbose\fR) to the clear option (\fB-c\fR) to display and confirm the removed paths. The order does not matter: \fB-vc\fR, \fB-cv\fR, and \fB--clear \-\-verbose\fR all ask first.
 .TP
+.B \-g, --find-hist <regex>
+List the history entries whose full path matches an extended regular expression, as searched by \fBgrep \-E\fR.
+Each entry keeps its index, for use with \fB\-j\fR and \fB\-y\fR.
+Add \fB\-i\fR to ignore case, as in \fBup \-ig src\fR. In \fBph\fR, the long flag is \fB\-\-find\fR.
+.sp
+Paths are matched as stored, starting at \fB/\fR, although they are shown with \fB~\fR for \fB$HOME\fR.
+Quote the regex so your shell doesn't expand it. To start one with a hyphen, write it as \fB[\-]\fR.
+.TP
 .B \-j, --jump-hist <index>
 Jump to a path in history by its most recent index.
 .sp

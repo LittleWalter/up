@@ -109,6 +109,7 @@ EOF
       -R, --fzf-recent   Open \`fzf\` for recent valid paths by <integer>(min|h|d|m)
       -S, --size         Display the current history size
       -c, --clear        Clear all history entries or filtered by <integer>(min|h|d|m)
+      -g, --find-hist    List history paths matching a <regex>; add \`-i\` to ignore case
       -j, --jump-hist    Jump to a path in history by its most recent index
       -l, --list-hist    List the history of paths w/ pagination, ordered by recency
       -m, --fzf-freq     Open \`fzf\` for the most frequently visited historic paths
@@ -130,6 +131,7 @@ EOF
   up -R 1h       Open \`fzf\` for valid paths accessed in the last hour
   up --clear     Clear all history entries without confirmation
   up -vc 2d      List history entries older than 2 days, confirm before clearing
+  up -ig src     List history paths matching 'src', ignoring case
   up -E          Check your settings and preview your colors
   up -y          Copy the most recent path in history to the clipboard
   up -vy 3       Copy the 3rd most recent path and show it
@@ -648,6 +650,11 @@ up() {
 					_up::print_history_status
 					return 0
 					;;
+				-g|--find-hist)
+					_up::print_history_disabled_warning || return "$_up_err_access"
+					flag_type=HIST_FIND
+					shift # Consume flag; the regex is left in $1
+					;;
 				-j|--jump-hist)
 					_up::print_history_disabled_warning || return 0
 					flag_type=HIST_JUMP
@@ -752,6 +759,10 @@ up() {
 								_up::print_history_disabled_warning || return 0
 								hist_action=prune
 								;;
+							g)
+								_up::print_history_disabled_warning || return "$_up_err_access"
+								flag_type=HIST_FIND
+								;;
 							j)
 								_up::print_history_disabled_warning || return 0
 								flag_type=HIST_JUMP
@@ -828,7 +839,9 @@ up() {
 	fi
 
 	# Directory change happens here: where the action's actually at!
-	if [[ "$flag_type" != default ]]; then
+	if [[ "$flag_type" == HIST_FIND ]]; then
+		_up::find_history "$1" "$ignore_case" # Not `change_dir_arg`, which defaults to 1
+	elif [[ "$flag_type" != default ]]; then
 		_up::secondary_processing_flags "$change_dir_arg"
 	# Check if the arg is an integer, then jump up the desired number
 	elif [[ "$change_dir_arg" =~ ^[0-9]+$ ]]; then

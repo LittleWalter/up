@@ -24,6 +24,10 @@
 
 `ph -l`
 
+- List history paths matching a regex:
+
+`ph -g {{regex}}`
+
 - Review and clear entries older than a timeframe in the form <integer>[min|h|d|m]:
 
 `ph -vc {{6m}}`
