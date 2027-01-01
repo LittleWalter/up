@@ -266,7 +266,7 @@ ph() {
 					char=$(echo "$combined_flags" | command cut -c $((i + 1)))
 					case "$char" in
 						h) # Help nested in the shortened flags
-							_up::print_ph_help | _up::page
+							_up::print_ph_help | _up::page help
 							return 0
 							;;
 						l)

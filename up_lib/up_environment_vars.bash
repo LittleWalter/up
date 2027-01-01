@@ -14,8 +14,8 @@
 #   _UP_NAME  settings for users to change (and the version info)
 #   _up_name  internal globals
 #   name      everything else, declared with `local` inside a function
-_UP_VERSION="1.1.0"
-_UP_CHANGED_DATE="December 29, 2026"
+_UP_VERSION="1.2.0"
+_UP_CHANGED_DATE="December 31, 2026"
 
 _up_exit_success=0
 _up_exit_failure=1

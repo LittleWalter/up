@@ -42,7 +42,7 @@ With the exception of simple, to-the-point documentation, the trick is making su
 * __New:__
    - Added color support on `-h`/`--help` output for `bat`/`batcat`. Works with `bat` v0.27.0; inconsistent on v0.22.1.
 * __Documentation__:
-    - `up --help` now describes `NO_COLOR` like the other variables, with `Default: unset`.
+    - `up --help` now describes `NO_COLOR` like the other variables, with `not set` or `set`.
     - Added SVG banners for [`tests/README.md`](./tests/README.md) and a new [`docs/README.md`](./docs/README.md) that indexes the documentation pages.
     - Moved SVG banners into [`assets/banners/`](./assets/banners/); was starting to look cluttered.
 * __Tests:__

@@ -148,6 +148,11 @@ EOF
 	elif [ -f "$HOME/.config/up/up_settings.conf" ]; then
 		config_path="$HOME/.config/up/up_settings.conf"
 	fi
+	# NO_COLOR status
+	local no_color_status="set"
+	if [[ $(_up::env_origin "NO_COLOR") == "default" ]]; then
+		no_color_status="not set"
+	fi
 	_up::print_help_label "ENVIRONMENT"
 	command cat <<EOF
   Run \`up -E\` to see the values in effect.
@@ -179,7 +184,8 @@ EOF
     _UP_REGEX_STYLE         Set ANSI styling for regex patterns
     _UP_STRIPE_STYLE        Set ANSI styling for every second row of history lists
     _UP_NO_STRIPES          Disable row striping only (Default: false)
-    NO_COLOR                Turn off color if set to any value (Default: unset)
+    NO_COLOR                Turn off color if set to any value ($no_color_status)
+                              SEE: https://no-color.org
 EOF
 	_up::print_help_label "RELATED COMMANDS"
 	command cat <<EOF

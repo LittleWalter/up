@@ -54,13 +54,16 @@
 
 ### Requirements
 
+Core `up` functionality works without most of the following CLI tools.
+
 | Tools | Used for | Required? |
 | --- | --- | --- |
 | Bash or Zsh | Everything | Yes |
-| [`fzf`](https://github.com/junegunn/fzf) | Interactive jumps: `-f`, `-F`, `-R`, `-m` | Optional |
+| [`fzf`](https://github.com/junegunn/fzf) | Interactive jumps: `-f`, `-F`, `-R`, `-m` | Optional, but recommended for interactivity |
 | [`eza`](https://github.com/eza-community/eza) | Icon-rich `tree` and `ls` previews in `fzf` | Optional |
 | [`tree`](https://oldmanprogrammer.net/source.php?dir=projects/tree) | `fzf` directory previews when `eza` is not installed | Optional |
 | `ls`, `stat` | `fzf` preview panes | Standard tools |
+| [`bat`](https://github.com/sharkdp/bat), [`less`](https://en.wikipedia.org/wiki/Less_(Unix)), [`most`](https://en.wikipedia.org/wiki/Most_(Unix)), [`more`](https://en.wikipedia.org/wiki/More_(command)) | Paging through long output | Optional; `cat` used as fallback |
 | [`pbcopy`](https://man.freebsd.org/cgi/man.cgi?query=pbcopy&apropos=0&sektion=1&manpath=macOS+27.3.1&format=html) (macOS), [`wl-copy`](https://github.com/bugaevc/wl-clipboard) (Wayland), [`xclip`](https://github.com/astrand/xclip) or [`xsel`](https://github.com/kfish/xsel) (X11/BSD), [`clip.exe`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clip) (Windows), [`termux-clipboard-set`](https://wiki.termux.com/wiki/Termux-clipboard-set) (Android) | Copy to system clipboard | Optional, but required for copying path history to clipboard |
 | [Nerd Font](https://www.nerdfonts.com/) | Icons in the default `fzf` headers and `eza` output | Optional, but recommended |
 | [`rmd`](bin/README.md) (bundled in `bin/`) | Deleting paths from `fzf` with a key binding, as in the [sample](examples/up_settings.conf) [configuration](docs/configuration.md#configuration-file-format) | Optional |
@@ -89,7 +92,7 @@ echo 'source ~/.local/share/shell/up/up_completion.bash' >> ~/.zshrc
 
 ### Optional Extras
 
-- [Man pages](man/README.md): `bash ~/.local/share/shell/up/man/install_man_pages.bash`
+- [`man` pages](man/README.md): `bash ~/.local/share/shell/up/man/install_man_pages.bash`
 - [`tldr` pages](tldr/README.md): quick examples of `up` and `ph`
 - [`rmd`](bin/README.md): a safer `rm -rf`, handy for deleting paths from `fzf`
 
