@@ -1,4 +1,4 @@
-[← Back to the main README](../README.md)
+← 📙 [Documentation](README.md)
 
 📜 **Contents:** `⁀➴` [Index](#index) · 📛 [Name](#name) · `.*` [Regex](#regex) · 🌸 [`fzf`](#fzf) · 🌎 [Env](#env) · 📣 [Verbose](#verbose) · 🏠 [Home & Prev](#home)
 
@@ -10,7 +10,7 @@
 <details>
 <summary>⛶ <b>`up --help` Screenshot</b></summary>
 
-![up --help screenshot](../assets/up_help_screenshot.jpg "`up --help` has detailed usage information")
+![up --help screenshot](../assets/screenshots/up_help_screenshot.jpg "`up --help` has detailed usage information")
 
 </details>
 

@@ -40,11 +40,14 @@ With the exception of simple, to-the-point documentation, the trick is making su
 🎉 NYE changes!
 
 * __New:__
-   - Added color support on `-h`/`--help` output for `bat`/`batcat`. Works with `bat` v0.27.0; inconsistent on v0.22.1.
+    - Added `-g` / `--find-hist` to `up` and `-g` / `--find` to `ph` to search path history by regex. Matches keep their index, so you can follow up with `-j` or `-y`. `up -ig` ignores case. Added [tests](./tests/up_find_test.bats).
+    - Added color to `-h` / `--help` output, including `ph` and `up_passthru`, when using `bat` / `batcat`. Works with `bat` v0.27.0; inconsistent on v0.22.1.
 * __Documentation__:
     - `up --help` now describes `NO_COLOR` like the other variables, with `not set` or `set`.
     - Added SVG banners for [`tests/README.md`](./tests/README.md) and a new [`docs/README.md`](./docs/README.md) that indexes the documentation pages.
-    - Moved SVG banners into [`assets/banners/`](./assets/banners/); was starting to look cluttered.
+    - Moved SVG banners into [`assets/banners/`](./assets/banners/), moved screenshots into [`assets/screenshots`](./assets/screenshots/); was starting to look cluttered.
+    - [`README.md`](./README.md): Noted that core features work without most of the CLI tools, and added the supported pagers to the requirements table.
+    - Polished the terminal descriptions and punctuation in [`docs/requirements.md`](./docs/requirements.md).
 * __Tests:__
     - Tightened the [yank tests](./tests/up_yank_test.bats): they now check exact exit statuses, fail explicitly inside loops, and print expected vs. actual output when a copy doesn't match.
 
@@ -419,13 +422,13 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
     - [ ] `-X` / `--skip-log`: Skip/eXclude path history logging for this invocation
     - [x] `-y` / `--yank`: Copy tildifed path to system clipboard
     - [x] `-Y` / `--yank-full`: Copy the full path to system clipboard
-    - [ ] `-?` / `--find`: Search path history as a convenience for grepping
+    - [x] `-g` / `--find`: Search path history as a convenience for grepping
     - [ ] `--remove`: Remove path history by index, range, or regex w/ confirmation
     - [ ] `--force`: Skip confirmation
     - [x] `-E` / `--env`: Display relevant environment variables
-- [ ] Add more color to output
-    - [ ] Lists should stripe path history to increase readability
-    - [ ] Add color to `-h` / `--help` output just like `bat`!
+- [x] Add more color to output
+    - [x] Lists should stripe path history to increase readability
+    - [x] Add color to `-h` / `--help` output just like `bat`!
 - [x] Add an `examples/` directory with a complete `_up_settings.conf` sample
     - [x] Place themes to `examples/themes/` to copy and paste; this avoids the logic needed to theme switching
     - [x] Add color definitions for the most popular color schemes
@@ -434,7 +437,7 @@ There may be skill-related limitations: I’m not a Bash scripting expert.
 - [x] Improve and reorganize the documentation
 - [x] Add optional `rmd` script so that `fzf` can safely delete paths
 - [x] Add more tab completions for flags — the surface area of these scripts are fairly large!
-- [ ] For `-S` / `--size`: Add history log file size using in base 2 (kibibyte/KiB = 1024 bytes)
+- [ ] For `-S` / `--size`: Add history log file size using base 2 (kibibyte/KiB = 1024 bytes)
 
 #### March 2025
 

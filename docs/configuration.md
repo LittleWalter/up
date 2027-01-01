@@ -1,4 +1,4 @@
-[← Back to the main README](../README.md)
+← 📙 [Documentation](README.md)
 
 📜 **Contents:** 🌎 [Env](#env) · 🐚 [Shell Config](#shell-config) · 📄 [Config File](#config-file) · 🫟  [Style Environment Variables](#style-environment-variables)  · 📟  [Paging](#paging)
 
@@ -23,11 +23,7 @@ up --env -n    # Without the pager
 
 It lists every variable `up` reads, the value in effect, and whether it is set (by your shell or the configuration file) or a default. Style variables also show a line of sample text, which makes it quick to try out a theme. An excerpt:
 
-```text
-  _UP_HISTSIZE            250  (default)
-  _UP_PWD_STYLE           \033[0;32m  (default)
-      sample: pwd: ~/projects
-```
+![`up --env` excerpt](../assets/screenshots/up_env_styling_screenshot.jpg)
 
 In your terminal, the sample is drawn in that style, unless color is off (`-N` or `NO_COLOR`). Most settings are read when `up` loads, so reload your shell after changing one.
 
@@ -83,7 +79,7 @@ Variables are expanded automatically (e.g., `$HOME` becomes `/home/user`). If a 
 <a id="style-environment-variables"></a>
 ## 🫟 Style Environment Variables
 
-![up example using the Catppuccin Mocha theme for style output](../assets/up_catppuccin_mocha_theme_example.jpg "Style example: Catppuccin Mocha theme in WezTerm")
+![up example using the Catppuccin Mocha theme for style output](../assets/screenshots/up_catppuccin_mocha_theme_example.jpg "Style example: Catppuccin Mocha theme in WezTerm")
 ___Example:___ _The dark pastel tones of Catppuccin Mocha_
 
 Define output styles to tailor how directory changes, errors, and other terminal messages appear. Setting environment variables allows you to enhance readability and match colors to your terminal theme.

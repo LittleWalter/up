@@ -27,14 +27,14 @@
 <a id="demos"></a>
 ## ▶️ Bash & Zsh Demos
 
-![vhs animation showing the up script in action](assets/up_vhs_demo_animation.gif "See `up` in action using charmbracelet’s `vhs` tool in Bash!")
+![vhs animation showing the up script in action](assets/demos/up_vhs_demo_animation.gif "See `up` in action using charmbracelet’s `vhs` tool in Bash!")
 
 📼 *Animated GIF generated programmatically with [`vhs`](https://github.com/charmbracelet/vhs).*
 
 <details>
 <summary><b>🎥 Zsh Demo</b></summary>
 
-![Manually recorded animation of the up script in action](assets/up_example_use_animation.gif "See `up` in action with a handcrafted screengrab using Zsh!")
+![Manually recorded animation of the up script in action](assets/demos/up_example_use_animation.gif "See `up` in action with a handcrafted screengrab using Zsh!")
 
 *Animated GIF captured manually with [LICEcap](https://www.cockos.com/licecap/).*
 
@@ -140,7 +140,7 @@ More examples, aliases, and `fzf` options → ⌨️ **[Usage guide](docs/usage.
 <details>
 <summary>⛶ <b>`up --help` Screenshot</b></summary>
 
-![up --help screenshot](assets/up_help_screenshot.jpg "`up --help` has detailed usage information")
+![up --help screenshot](assets/screenshots/up_help_screenshot.jpg "`up --help` has detailed usage information")
 
 </details>
 

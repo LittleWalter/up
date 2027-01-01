@@ -1,4 +1,4 @@
-[← Back to the main README](../README.md)
+← 📙 [Documentation](README.md)
 
 📜 **Contents:** 🐚 [Shell](#shell) · 🛠️ [Standard Tools](#standard-tools) · 🧩 [Optional Tools](#optional-tools) · `>_` [Terminal Emulators](#terminal-emulators) · 💻 [Development](#development)
 

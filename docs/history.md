@@ -1,4 +1,4 @@
-[← Back to the main README](../README.md)
+← 📙 [Documentation](README.md)
 
 📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · 🔎 [Search](#find) · `⁀➴` [Jump](#jump) · 📋 [Copy](#yank) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 🌸 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
 
@@ -269,7 +269,7 @@ To capture and track global path histories, use the `up_passthru` helper functio
 <details>
 <summary>⛶  <b>`up_passthru --help` Screenshot</b></summary>
 
-![`up_passthru --help` Screenshot](../assets/up_passthru_screenshot.jpg "`up_passthru --help` screenshot")
+![`up_passthru --help` Screenshot](../assets/screenshots/up_passthru_screenshot.jpg "`up_passthru --help` screenshot")
 
 </details>
 
@@ -314,7 +314,7 @@ If you are tracking path history of `cd`, `zoxide`, `jump`, etc., using `up_pass
 <details>
 <summary>⛶  <b>`ph --help` Screenshot</b></summary>
 
-![ph --help screenshot](../assets/ph_help_screenshot.jpg "`ph --help` is an `up` wrapper for path history")
+![ph --help screenshot](../assets/screenshots/ph_help_screenshot.jpg "`ph --help` is an `up` wrapper for path history")
 
 </details>
 
