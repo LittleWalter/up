@@ -225,6 +225,21 @@ fi
 
 ### `up -E`/`--env`: report the settings in effect ##############################
 
+# Cuts a long value so its row fits the screen: $1=<value> $2=<note beside it>
+_up::fit_value() {
+	local value="${1//$'\n'/ }" # One row, even for multiline options
+	local width=${COLUMNS:-80}
+	(( width > 0 )) || width=80 # Zsh reports 0 without a terminal
+	local room=$(( width - 30 - ${#2} )) # Indent, name column, and "  (note)"
+	(( room > 10 )) || room=10
+
+	if (( ${#value} > room )); then
+		printf '%s…' "${value:0:$((room - 1))}"
+	else
+		printf '%s' "$value"
+	fi
+}
+
 # One `name  value  (note)` row: $1=<name> $2=<value> $3=<note>
 _up::env_row() {
 	printf '  %-24s%s  (%s)\n' "$1" "$2" "$3"
@@ -329,14 +344,28 @@ _up::print_env() {
 	[[ "$_up_no_color_mode" == true ]] && echo "  Color is off for this run, so samples are plain."
 	_up::env_style _UP_DIR_CHANGE_STYLE "$1" "$_up_dir_change_style" "jumped 2 dirs"
 	_up::env_style _UP_ERR_STYLE "$2" "$_up_err_style" "unknown flag: -z"
-	_up::env_style _UP_OLDPWD_STYLE "$3" "$_up_oldpwd_style" "old: ~/projects/up/tests"
-	_up::env_style _UP_PWD_STYLE "$4" "$_up_pwd_style" "pwd: ~/projects"
+	_up::env_style _UP_OLDPWD_STYLE "$3" "$_up_oldpwd_style" "~/Documents/Invoices"
+	_up::env_style _UP_PWD_STYLE "$4" "$_up_pwd_style" "/Volumes/WD_SSD_1TB/Pictures"
 	_up::env_style _UP_REGEX_STYLE "$5" "$_up_regex_style" "'^proj'"
 	_up::env_style _UP_STRIPE_STYLE "$6" "$_up_stripe_style" "    42  2026-12-28 15:23:00 ~/Developer/shell/up  "
 
 	_up::print_help_label "RELATED (used by the shell and other tools)"
-	_up::env_row XDG_CONFIG_HOME "$(_up::tildify_path "${XDG_CONFIG_HOME:-$HOME/.config}")" "$(_up::env_origin XDG_CONFIG_HOME)"
-	_up::env_row XDG_CACHE_HOME "$(_up::tildify_path "${XDG_CACHE_HOME:-$HOME/.cache}")" "$(_up::env_origin XDG_CACHE_HOME)"
+	_up::env_row BAT_THEME "${BAT_THEME:-not set}" "$(_up::env_origin BAT_THEME)"
+	_up::env_row EZA_COLORS "${EZA_COLORS:-not set}" "$(_up::env_origin EZA_COLORS)"
+	_up::env_row EZA_CONFIG_DIR "$(_up::tildify_path "${EZA_CONFIG_DIR:-$HOME/.config/eza}")" "$(_up::env_origin EZA_CONFIG_DIR)"
 	_up::env_row FZF_DEFAULT_OPTS "${FZF_DEFAULT_OPTS:-none}" "$(_up::env_origin FZF_DEFAULT_OPTS)"
+	note="$(_up::env_origin LS_COLORS)"
+	_up::env_row LS_COLORS "$(_up::fit_value "${LS_COLORS:-not set}" "$note")" "$note"
+	_up::env_row TERM "${TERM:-not set}" "$(_up::env_origin TERM)"
+	_up::env_row XDG_CACHE_HOME "$(_up::tildify_path "${XDG_CACHE_HOME:-\`up\` uses $HOME/.cache}")" "$(_up::env_origin XDG_CACHE_HOME)"
+	_up::env_row XDG_CONFIG_HOME "$(_up::tildify_path "${XDG_CONFIG_HOME:-\`up\` uses $HOME/.config}")" "$(_up::env_origin XDG_CONFIG_HOME)"
+
+	_up::print_help_label "XDG BASE DIRECTORY (not used by \`up\`)"
+	_up::env_row XDG_CACHE_DIRS "$(_up::tildify_path "${XDG_CACHE_DIRS:-not set}")" "$(_up::env_origin XDG_CACHE_DIRS)"
+	_up::env_row XDG_DATA_DIRS "$(_up::tildify_path "${XDG_DATA_DIRS:-not set}")" "$(_up::env_origin XDG_DATA_DIRS)"
+	_up::env_row XDG_DATA_HOME "$(_up::tildify_path "${XDG_DATA_HOME:-not set}")" "$(_up::env_origin XDG_DATA_HOME)"
+	_up::env_row XDG_RUNTIME_HOME "$(_up::tildify_path "${XDG_RUNTIME_HOME:-not set}")" "$(_up::env_origin XDG_RUNTIME_HOME)"
+	_up::env_row XDG_STATE_HOME "$(_up::tildify_path "${XDG_STATE_HOME:-not set}")" "$(_up::env_origin XDG_STATE_HOME)"
+
 	echo -e "\nMost settings are read when \`up\` loads: \`source\` your shell config after modification."
 }

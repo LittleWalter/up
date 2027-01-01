@@ -1,6 +1,6 @@
 ← 📙 [Documentation](README.md)
 
-📜 **Contents:** `⁀➴` [Index](#index) · 📛 [Name](#name) · `.*` [Regex](#regex) · 🌸 [`fzf`](#fzf) · 🌎 [Env](#env) · 📣 [Verbose](#verbose) · 🏠 [Home & Prev](#home)
+📜 **Contents:** `⁀➴` [Index](#index) · 📛 [Name](#name) · `.*` [Regex](#regex) · 🌸 [`fzf`](#fzf) · 🌎 [Env](#env) · 📣 [Verbose](#verbose) · 🏡 [Home & Prev](#home)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/usage-dark.svg">
@@ -8,7 +8,7 @@
 </picture>
 
 <details>
-<summary>⛶ <b>`up --help` Screenshot</b></summary>
+<summary>❓ <b>`up --help` Screenshot</b></summary>
 
 ![up --help screenshot](../assets/screenshots/up_help_screenshot.jpg "`up --help` has detailed usage information")
 
@@ -60,6 +60,8 @@ $ up Pictures/
 
 <a id="regex"></a>
 ## `.*` Jump by Regex of Directory Name
+
+Patterns are [POSIX extended regular expressions](https://en.wikibooks.org/wiki/Regular_Expressions/POSIX-Extended_Regular_Expressions), as in `grep -E`, matched against each directory name.
 
 - **`-i` / `--ignore-case`**: Perform case-insensitive regex jumps with the `-s`, `-e`, and `-r` flags.
 - **`-s` / `--starts-with`**: Jump to the nearest directory that starts with a given regex pattern.
@@ -229,7 +231,7 @@ export _UP_ALWAYS_VERBOSE=true
 ```
 
 <a id="home"></a>
-## 🏠 Navigate to `HOME` and Previous Paths
+## 🏡 Navigate to `HOME` and Previous Paths
 
 For the sake of completeness, navigating to your `HOME` and previous paths are included.
 

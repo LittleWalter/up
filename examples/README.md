@@ -1,4 +1,4 @@
-[← Back to the main README](../README.md)
+← 🏠 [Home](../README.md)
 
 📜 **Contents:** ⚙️ [Install](#installing) · ⚠️ [Before You Use It](#before) · 🛠️ [Optional Tools](#optional) · 📝 [Editing](#editing) · 🫟 [Theme Previews](#themes)
 

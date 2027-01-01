@@ -1,4 +1,4 @@
-[← Back to the main README](../README.md)
+← 🏠 [Home](../README.md)
 
 📜 **Contents:** 📖 [View the Pages](#view) · 🔀 [Client Differences](#clients) · ⌨️ [Installing Custom Pages in `tealdeer`](#tealdeer)
 

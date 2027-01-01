@@ -100,7 +100,8 @@ Sleep 1s
 Enter
 Sleep 3s
 
-Type "cd -"
+Type "up -  # same as `cd -` (OLDPWD)"
+Sleep 1s
 Enter
 Sleep 1s
 
@@ -127,18 +128,20 @@ Sleep 4s
 Enter
 Sleep 2s
 
-Type "ph  # jump through your path history"
+Type "up -l  # list all path history, if enabled"
+Sleep 1s
+Enter
+Sleep 2s
+
+Type "ph -v  # jump through your path history"
 Sleep 1s
 Enter
 Sleep 2s
 
 Type@200ms "zsh"
-Sleep 2s
-Enter
-
-Type "pwd"
-Enter
 Sleep 1s
+Enter
+Sleep 2s
 
 Type "# Use the `up_passthru` helper to capture all path changes"
 Enter

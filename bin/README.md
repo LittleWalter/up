@@ -1,4 +1,4 @@
-[← Back to the main README](../README.md)
+← 🏠 [Home](../README.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/banners/standalone_scripts-dark.svg">

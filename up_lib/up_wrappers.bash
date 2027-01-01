@@ -31,10 +31,10 @@ EOF
 	_up::print_help_label "FLAGS"
 	command cat <<EOF
   -H, --hist-status  Display the status of history logging
+  -N, --no-color     Turn off color in \`up\` output (must come before the command)
   -V, --version      Print \`up --version\` information
   -h, --help         Print help
   -n, --no-pager     Print help without a pager (must come before the command)
-  -N, --no-color     Turn off color (must come before the command)
 EOF
 	_up::print_help_label "EXAMPLES"
 	command cat <<EOF

@@ -32,7 +32,7 @@
 📼 *Animated GIF generated programmatically with [`vhs`](https://github.com/charmbracelet/vhs).*
 
 <details>
-<summary><b>🎥 Zsh Demo</b></summary>
+<summary>🎥 <b>Zsh Demo</b></summary>
 
 ![Manually recorded animation of the up script in action](assets/demos/up_example_use_animation.gif "See `up` in action with a handcrafted screengrab using Zsh!")
 
@@ -63,7 +63,7 @@ Core `up` functionality works without most of the following CLI tools.
 | [`eza`](https://github.com/eza-community/eza) | Icon-rich `tree` and `ls` previews in `fzf` | Optional |
 | [`tree`](https://oldmanprogrammer.net/source.php?dir=projects/tree) | `fzf` directory previews when `eza` is not installed | Optional |
 | `ls`, `stat` | `fzf` preview panes | Standard tools |
-| [`bat`](https://github.com/sharkdp/bat), [`less`](https://en.wikipedia.org/wiki/Less_(Unix)), [`most`](https://en.wikipedia.org/wiki/Most_(Unix)), [`more`](https://en.wikipedia.org/wiki/More_(command)) | Paging through long output | Optional; `cat` used as fallback |
+| [`bat`](https://github.com/sharkdp/bat)/`batcat`, [`less`](https://en.wikipedia.org/wiki/Less_(Unix)), [`most`](https://en.wikipedia.org/wiki/Most_(Unix)), [`more`](https://en.wikipedia.org/wiki/More_(command)) | Paging through long output | Optional; `cat` used as fallback |
 | [`pbcopy`](https://man.freebsd.org/cgi/man.cgi?query=pbcopy&apropos=0&sektion=1&manpath=macOS+27.3.1&format=html) (macOS), [`wl-copy`](https://github.com/bugaevc/wl-clipboard) (Wayland), [`xclip`](https://github.com/astrand/xclip) or [`xsel`](https://github.com/kfish/xsel) (X11/BSD), [`clip.exe`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clip) (Windows), [`termux-clipboard-set`](https://wiki.termux.com/wiki/Termux-clipboard-set) (Android) | Copy to system clipboard | Optional, but required for copying path history to clipboard |
 | [Nerd Font](https://www.nerdfonts.com/) | Icons in the default `fzf` headers and `eza` output | Optional, but recommended |
 | [`rmd`](bin/README.md) (bundled in `bin/`) | Deleting paths from `fzf` with a key binding, as in the [sample](examples/up_settings.conf) [configuration](docs/configuration.md#configuration-file-format) | Optional |
@@ -80,6 +80,25 @@ echo 'source ~/.local/share/shell/up/up_completion.bash' >> ~/.bashrc
 
 On macOS, you may need `~/.bash_profile` instead of `~/.bashrc`.
 
+<details>
+<summary>🤚 <b>Manual Bash Installation</b></summary>
+
+
+Clone the repo to your desired path:
+
+```sh
+git clone https://github.com/LittleWalter/up ~/.local/share/shell/up
+```
+
+Add to your config (`.bashrc`):
+
+```sh
+source ~/.local/share/shell/up/up.bash
+source ~/.local/share/shell/up/up_completion.bash
+```
+
+</details>
+
 ### Zsh
 
 ```sh
@@ -90,9 +109,31 @@ echo 'source ~/.local/share/shell/up/up.bash' >> ~/.zshrc
 echo 'source ~/.local/share/shell/up/up_completion.bash' >> ~/.zshrc
 ```
 
+<details>
+<summary>🤚 <b>Manual Zsh Installation</b></summary>
+
+Clone the repo to your desired path:
+
+```sh
+git clone https://github.com/LittleWalter/up ~/.local/share/shell/up
+```
+
+Add to your config (`.zshrc`):
+
+```sh
+# Enable Zsh completion w/ Bash completion compatibility
+autoload -U +X compinit && compinit
+autoload -U +X bashcompinit && bashcompinit
+
+source ~/.local/share/shell/up/up.bash
+source ~/.local/share/shell/up/up_completion.bash
+```
+
+</details>
+
 ### Optional Extras
 
-- [`man` pages](man/README.md): `bash ~/.local/share/shell/up/man/install_man_pages.bash`
+- [`man` pages](man/README.md): `cd ~/.local/share/shell/up/man/ && bash install_man_pages.bash`
 - [`tldr` pages](tldr/README.md): quick examples of `up` and `ph`
 - [`rmd`](bin/README.md): a safer `rm -rf`, handy for deleting paths from `fzf`
 
@@ -138,7 +179,7 @@ man up          # Optional manual page (recommended)
 More examples, aliases, and `fzf` options → ⌨️ **[Usage guide](docs/usage.md)**
 
 <details>
-<summary>⛶ <b>`up --help` Screenshot</b></summary>
+<summary>❓ <b>`up --help` Screenshot</b></summary>
 
 ![up --help screenshot](assets/screenshots/up_help_screenshot.jpg "`up --help` has detailed usage information")
 
@@ -154,26 +195,35 @@ Turn it on in your shell config:
 export _UP_ENABLE_HIST=true
 ```
 
+Or within the [configuration file](docs/configuration.md#config-file):
 ```sh
-# List and pick history entries
-up -l           # List path history by recency
-up -F           # Same, but w/ interactive fzf picker
-ph              # Same, but calling w/ path history wrapper 
-up -R 2h        # Pick paths from the last two hours
-ph 5            # Jump to the 5th most recent path
-up -j 5         # Same, but using `up` directly
-up -g src       # List history paths matching a regex
+_UP_ENABLE_HIST=true
+```
 
-up -L           # List path history by frequency
-up -m           # Same, but w/ interactive fzf picker
-ph -m           # Same, just a synonym
+```sh
+# List and pick from all history entries
+up -l             # List path history by recency
+up -F             # Same, but w/ interactive fzf picker
+ph                # Same, but calling w/ `ph` (path history) wrapper
+up -R 2h          # Pick paths from the last two hours
+ph 5              # Jump to the 5th most recent path
+up -j 5           # Same, but using `up` directly
+
+# List and pick by frequency (no path duplication)
+up -L             # List path history by frequency
+up -m             # Same, but w/ interactive fzf picker
+ph -m             # Same, just a synonym
+
+# Search history items (uses `grep -E`)
+up -g config      # List history paths matching a regex
+ph --find config  # Same, using `ph` wrapper
 
 # Copy, clean, and clear history entries
-up --yank       # Copy latest path to clipboard, as ~/…
-up -y 3         # Copy the 3rd most recent path to clipboard
-up -Y           # Copy the latest path in full
-up -p           # Prune paths that no longer exist on filesystem
-up -vc 6m       # Show and confirm removal of history items over 6 months
+up --yank         # Copy latest path to clipboard, as ~/…
+up -y 3           # Copy the 3rd most recent path to clipboard
+up -Y             # Copy the latest path in full
+up -p             # Prune paths that no longer exist on filesystem
+up -vc 6m         # Show and confirm removal of history items over 6 months
 ```
 
 To log jumps made with other commands and history-related usage → 🕘 **[Path History guide](docs/history.md)**

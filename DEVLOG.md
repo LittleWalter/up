@@ -1,3 +1,5 @@
+← 🏠 [Home](README.md)
+
 📜 **Contents:** 🏃[Motivation & Goals](#motivation-and-goals) · ✏️ [Entries](#entries) · 🐞 [Known Issues](#known-issues) · ✅ [TODOs](#todos) · 💡 [Ideas](#ideas) · 🍿 [Credits](#credits)
 
 <picture>
@@ -39,6 +41,7 @@ With the exception of simple, to-the-point documentation, the trick is making su
 
 🎉 NYE changes!
 
+* Bumping version number to `1.2.0` — enough changes to tag, release, and use before continued development. Now I might have to be careful of needless [feature creep](https://en.wikipedia.org/wiki/Feature_creep)…
 * __New:__
     - Added `-g` / `--find-hist` to `up` and `-g` / `--find` to `ph` to search path history by regex. Matches keep their index, so you can follow up with `-j` or `-y`. `up -ig` ignores case. Added [tests](./tests/up_find_test.bats).
     - Added color to `-h` / `--help` output, including `ph` and `up_passthru`, when using `bat` / `batcat`. Works with `bat` v0.27.0; inconsistent on v0.22.1.

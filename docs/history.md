@@ -1,6 +1,6 @@
 ← 📙 [Documentation](README.md)
 
-📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · 🔎 [Search](#find) · `⁀➴` [Jump](#jump) · 📋 [Copy](#yank) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 🌸 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
+📜 **Contents:** 🎚️ [Enable](#enable) · ❌ [Exclusions](#exclude) · `⫶☰` [List](#list) · `⁀➴` [Jump](#jump) · 🔎 [Find](#find) · 📋 [Copy](#yank) · 📏 [Size](#log-size) · 🗑️ [Clear & Prune](#clear-and-prune) · 🌸 [`fzf`](#fzf) · 📦 [Wrappers](#wrappers)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/up_penrose_triangle-dark.svg">
@@ -83,34 +83,35 @@ $ up --list-freq
 
 Every second row is striped to make long lists easier to scan. See [Row Striping](configuration.md#row-striping) to change the color or turn it off.
 
-<a id="find"></a>
-## 🔎 Search the History
+<a id="jump"></a>
+## `⁀➴` Jump to a Specific History Index
 
-`-g` / `--find-hist` lists the history entries whose path matches a regex, as searched by `grep -E`. With `ph`, use `-g` / `--find`:
+`-j` / `--jump-hist` changes directory to a given history index from `-l` / `--list-hist`. Use `ph` to skip the flag.
+
+```sh
+$ up -j 42  # Jump to the 34th most recent tracked path
+$ ph 42     # Same, but with `ph` wrapper
+```
+
+<a id="find"></a>
+## 🔎 Find History Entries w/ Regex
+
+`-g` / `--find-hist` lists the history entries whose path matches a regex, as searched by [`grep -E`](https://en.wikibooks.org/wiki/Regular_Expressions/POSIX-Extended_Regular_Expressions) (`--extended-regexp`). With `ph`, use `-g` / `--find`:
 
 ```sh
 $ up -g 'projects/.*/tests$'  # Paths ending in `tests`, somewhere under `projects`
-$ up -ig readme               # Ignore case
-$ ph --find up
+$ up -ig downloads            # Ignore case
+$ ph --find up                # Paths containing `up`
 ```
 
 Each result keeps its index from `-l`, so you can follow up with `-j` to jump there or `-y` to copy it.
 
 Paths are matched as stored, starting at `/`, although they’re shown with `~` in place of your home directory. Quote the regex so your shell doesn’t expand it.
 
-<a id="jump"></a>
-## `⁀➴` Jump to a Specific History Index
-
-To jump to an index, use the `-j` / `--jump-hist` flags:
-
-```sh
-$ up -j 34 # jump to the 34th most recent tracked path
-```
-
 <a id="yank"></a>
 ## 📋 Copy a Path to the Clipboard
 
-`-y` / `--yank` copies a history path without changing directory, with `~` in place of your home directory. `-Y` / `--yank-full` copies the full path instead. Both take the same index as `-j`; without one, they copy the most recent entry.
+`-y` / `--yank` copies a history path without changing directory, with `~` in place of your home directory. `-Y` / `--yank-full` copies the full path instead. Both take the same index as `-j`; without one, they copy the most recent entry (last logged directory change).
 
 ```sh
 $ up -y        # Copy the most recent path
@@ -267,7 +268,7 @@ By default, `up` only tracks its own path history when `_UP_ENABLE_HIST=true` is
 To capture and track global path histories, use the `up_passthru` helper function by adding aliases to `.bashrc` and `.zshrc`.
 
 <details>
-<summary>⛶  <b>`up_passthru --help` Screenshot</b></summary>
+<summary>🖼️ <b>`up_passthru --help` Screenshot</b></summary>
 
 ![`up_passthru --help` Screenshot](../assets/screenshots/up_passthru_screenshot.jpg "`up_passthru --help` screenshot")
 
@@ -312,7 +313,7 @@ alias cdg='up_passthru cdg'
 If you are tracking path history of `cd`, `zoxide`, `jump`, etc., using `up_passthru`, this is a more intuitive interface.
 
 <details>
-<summary>⛶  <b>`ph --help` Screenshot</b></summary>
+<summary>🖼️ <b>`ph --help` Screenshot</b></summary>
 
 ![ph --help screenshot](../assets/screenshots/ph_help_screenshot.jpg "`ph --help` is an `up` wrapper for path history")
 

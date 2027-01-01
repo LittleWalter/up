@@ -1,4 +1,4 @@
-[← Back to the main README](../README.md)
+← 🏠 [Home](../README.md)
 
 📜 **Contents:** 🧪 [Test Files](#tests) · ✅ [Requirements](#requirements) · 🏃‍♂️ [Running](#running) · 🔒 [History Log](#safety) · ✏️ [Writing](#writing) · 🙈 [Not Covered](#not-covered)
 

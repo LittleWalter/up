@@ -1,4 +1,4 @@
-[← Back to the main README](../README.md)
+← 🏠 [Home](../README.md)
 
 📜 **Contents:** ⚙️ [Install Script](#install) · 🎛️ [Options](#options) · ⌨️ [Manual Installation](#manual-installation) · ✔️ [Verify](#verify)
 

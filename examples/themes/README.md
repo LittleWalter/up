@@ -1,4 +1,4 @@
-[← Back to the Config Examples README](../README.md)
+← 💡 [Config Examples](../README.md)
 
 📜 **Contents:** ⌨️ [Usage](#usage) · 🌸 [`fzf` Colors](#fzf) · 🫟 [Themes](#themes)
 
