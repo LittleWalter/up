@@ -151,7 +151,7 @@ source ~/.local/share/shell/up/up_completion.bash
 > export XDG_CACHE_HOME="$HOME/.cache"        # Data that's safe to delete
 > ```
 >
-> See [XDG Base Directory on the ArchWiki](https://wiki.archlinux.org/title/XDG_Base_Directory) for more.
+> See [XDG Base Directory variables](https://specifications.freedesktop.org/basedir/latest/#variables) for more.
 
 <a id="usage"></a>
 ## ⌨️ Usage

@@ -37,6 +37,22 @@ That said, LLMs are pretty great at cleaning up grammar, catching typos, and rep
 
 With the exception of simple, to-the-point documentation, the trick is making sure the output still reflects your voice, tone, and general verbiage. (Not to mention the overuse of em dashes and bullet points.) You don’t want the clankers zapping all the personality out of your prose. 🤖⚡️ In that sense, it’s best to think of these advanced chatbots as fancy autocorrect, more or less like what you’d find in a word processor or [LanguageTool](https://languagetool.org/).
 
+### January 2027
+
+#### __[2027-01-01]__
+
+🥳 Happy New Year! Getting ready to freeze next release.
+
+* __New:__
+    - `up -E` / `--env` now also shows related variables from the shell and other tools (`BAT_THEME`, `EZA_COLORS`, `LS_COLORS`, `TERM`, and friends), trimming `LS_COLORS` to fit the screen, plus the XDG variables that `up` doesn’t use.
+* __Documentation__:
+    - [`README.md`](./README.md): Added manual Bash and Zsh installation steps, regrouped the path history examples, and noted that regex matching uses POSIX extended syntax.
+    - Refined [`docs/history.md`](./docs/history.md) and the `up.1` man page, including the regex wording.
+    - Moved the demo animations into [`assets/demos/`](./assets/demos/), and refreshed them along with the screenshots.
+* __Tests:__
+    - Fixed the alias test for `-g`: a bare `var` also matched macOS temporary folders under `/var`.
+    - Updated the [`up -E` test](./tests/up_env_test.bats) for the new color sample text.
+
 #### __[2026-12-31]__
 
 🎉 NYE changes!

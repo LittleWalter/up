@@ -360,11 +360,11 @@ _up::print_env() {
 	_up::env_row XDG_CACHE_HOME "$(_up::tildify_path "${XDG_CACHE_HOME:-\`up\` uses $HOME/.cache}")" "$(_up::env_origin XDG_CACHE_HOME)"
 	_up::env_row XDG_CONFIG_HOME "$(_up::tildify_path "${XDG_CONFIG_HOME:-\`up\` uses $HOME/.config}")" "$(_up::env_origin XDG_CONFIG_HOME)"
 
-	_up::print_help_label "XDG BASE DIRECTORY (not used by \`up\`)"
-	_up::env_row XDG_CACHE_DIRS "$(_up::tildify_path "${XDG_CACHE_DIRS:-not set}")" "$(_up::env_origin XDG_CACHE_DIRS)"
+	_up::print_help_label "XDG BASE DIRECTORY (by default, not used by \`up\`)"
+	_up::env_row XDG_CONFIG_DIRS "$(_up::tildify_path "${XDG_CONFIG_DIRS:-not set}")" "$(_up::env_origin XDG_CONFIG_DIRS)"
 	_up::env_row XDG_DATA_DIRS "$(_up::tildify_path "${XDG_DATA_DIRS:-not set}")" "$(_up::env_origin XDG_DATA_DIRS)"
 	_up::env_row XDG_DATA_HOME "$(_up::tildify_path "${XDG_DATA_HOME:-not set}")" "$(_up::env_origin XDG_DATA_HOME)"
-	_up::env_row XDG_RUNTIME_HOME "$(_up::tildify_path "${XDG_RUNTIME_HOME:-not set}")" "$(_up::env_origin XDG_RUNTIME_HOME)"
+	_up::env_row XDG_RUNTIME_DIR "$(_up::tildify_path "${XDG_RUNTIME_DIR:-not set}")" "$(_up::env_origin XDG_RUNTIME_DIR)"
 	_up::env_row XDG_STATE_HOME "$(_up::tildify_path "${XDG_STATE_HOME:-not set}")" "$(_up::env_origin XDG_STATE_HOME)"
 
 	echo -e "\nMost settings are read when \`up\` loads: \`source\` your shell config after modification."
