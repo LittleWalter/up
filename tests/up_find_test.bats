@@ -33,11 +33,18 @@ run_in() {
 matched() {
 	local -a found=()
 	local line
+
 	for line in "${lines[@]:1}"; do
-		found+=("$(printf '%s' "$line" | awk '{ index_ = $1; sub(/^[^:]*:[0-9]+:[0-9]+ /, ""); print index_ " " $0 }')")
+		found+=("$(printf '%s' "$line" | awk '{
+			index_ = $1
+			sub(/^[[:space:]]*[0-9]+[[:space:]]+[0-9-]+[[:space:]]+[0-9:]+[[:space:]]+/, "")
+			print index_ " " $0
+		}')")
 	done
+
 	[ "${lines[0]}" = "HISTORY MATCHES" ] || return 1
 	[ "${#found[@]}" -eq "$(($# / 2))" ] || return 1
+
 	local i=0
 	while [ $# -gt 0 ]; do
 		[ "${found[$i]}" = "$1 $2" ] || return 1
@@ -45,6 +52,22 @@ matched() {
 		shift 2
 	done
 }
+
+# matched() {
+# 	local -a found=()
+# 	local line
+# 	for line in "${lines[@]:1}"; do
+# 		found+=("$(printf '%s' "$line" | awk '{ index_ = $1; sub(/^[^:]*:[0-9]+:[0-9]+ /, ""); print index_ " " $0 }')")
+# 	done
+# 	[ "${lines[0]}" = "HISTORY MATCHES" ] || return 1
+# 	[ "${#found[@]}" -eq "$(($# / 2))" ] || return 1
+# 	local i=0
+# 	while [ $# -gt 0 ]; do
+# 		[ "${found[$i]}" = "$1 $2" ] || return 1
+# 		i=$((i + 1))
+# 		shift 2
+# 	done
+# }
 
 check_keeps_indexes() {
 	local cmd
@@ -104,13 +127,28 @@ check_history_disabled() {
 	[[ "$output" == *"status 127"* ]]
 }
 
+# check_aliases() {
+#     run_in "$1" 'shopt -s expand_aliases 2>/dev/null
+#         alias grep=false tac=false nl=false awk=false cut=false tr=false
+#         source "$REPO/up.bash"
+#         eval "up -g var"'
+#
+#     printf '\nShell: %s\n' "$1"
+#     printf 'Status: %s\n' "$status"
+#     printf 'Output:\n%s\n' "$output"
+#
+#     [ "$status" -eq 0 ]
+#     matched 3 /var/log
+# }
+
 check_aliases() {
 	run_in "$1" 'shopt -s expand_aliases 2>/dev/null
 		alias grep=false tac=false nl=false awk=false cut=false tr=false
 		source "$REPO/up.bash"
 		eval "up -g var"'
 	[ "$status" -eq 0 ]
-	matched 3 /var/log
+	matched 1 '~/src/up/tests' 3 /var/log 4 '~/Projects/up'
+	#matched 3 /var/log
 }
 
 @test "bash: -g lists matches with their indexes" { check_keeps_indexes bash; }

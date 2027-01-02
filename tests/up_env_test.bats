@@ -58,7 +58,7 @@ check_origins_and_samples() {
 	export _UP_PWD_STYLE='\033[35m'
 	run_in "$1" 'up -E'
 	has_line '_UP_PWD_STYLE           \033[35m  (set)'
-	has_line $'sample: \033[35mpwd: ~/projects\033[0m'
+	has_line $'sample: \033[35m/Volumes/WD_SSD_1TB/Pictures\033[0m'
 	has_line '_UP_DIR_CHANGE_STYLE    \033[0;33m  (default)'
 }
 

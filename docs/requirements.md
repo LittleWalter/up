@@ -19,7 +19,7 @@ What `up` needs, what’s optional, and which terminals work nicely with it.
 | [`bash`](https://www.gnu.org/software/bash/) | `5.3.20` |
 | [`zsh`](https://www.zsh.org/) | `5.9` |
 
-In Zsh, tab completion needs `compinit` and `bashcompinit` loaded before `up.bash` and `up_completion.bash`. See [Installation](../README.md#installation).
+In Zsh, tab completion needs `compinit` and `bashcompinit` loaded before `up.bash` and `up_completion.bash`. See [Install](../README.md#install).
 
 In Bash, completing the arguments of a command wrapped by `up_passthru` needs the [`bash-completion`](https://github.com/scop/bash-completion) package.
 

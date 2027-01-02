@@ -138,7 +138,7 @@ source ~/.local/share/shell/up/up_completion.bash
 - [`rmd`](bin/README.md): a safer `rm -rf`, handy for deleting paths from `fzf`
 
 > [!TIP]
-> **`HOME` Directory Organization**
+> 🏡 **`HOME` Directory Organization**
 >
 > To reduce clutter in `HOME`, I recommend following the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/) and installing `up` somewhere under `XDG_DATA_HOME`.
 >
@@ -156,6 +156,13 @@ source ~/.local/share/shell/up/up_completion.bash
 <a id="usage"></a>
 ## ⌨️ Usage
 
+<details>
+<summary>❓ <b>`up --help` Screenshot</b></summary>
+
+![up --help screenshot](assets/screenshots/up_help_screenshot.jpg "`up --help` has detailed usage information")
+
+</details>
+
 ```sh
 # Basic navigation
 up              # Parent directory
@@ -163,7 +170,7 @@ up 3            # Up three levels
 up src          # Nearest ancestor named src (try up <tab>)
 up -f           # Pick an ancestor w/ fzf
 up -v 2         # Show where you came from and landed
-up -r SSD       # Nearest ancestor matching a regex
+up -r SSD       # Nearest ancestor matching regex (POSIX extended)
 up -i ssd       # Same, ignoring case
 
 # Mirroring `cd` behavior
@@ -172,18 +179,12 @@ up ~            # HOME directory
 
 # More information
 up --help       # Every flag and environment variable
-up -E           # Show your settings w/ color samples
-man up          # Optional manual page (recommended)
+up -E           # Show your environment settings w/ color samples
+man up          # Optional: manual page (recommended)
+tldr up         # Optional: `tldr` page for concise examples
 ```
 
 More examples, aliases, and `fzf` options → ⌨️ **[Usage guide](docs/usage.md)**
-
-<details>
-<summary>❓ <b>`up --help` Screenshot</b></summary>
-
-![up --help screenshot](assets/screenshots/up_help_screenshot.jpg "`up --help` has detailed usage information")
-
-</details>
 
 <a id="path-history"></a>
 ## 🕘 Path History (Optional)
@@ -214,14 +215,14 @@ up -L             # List path history by frequency
 up -m             # Same, but w/ interactive fzf picker
 ph -m             # Same, just a synonym
 
-# Search history items (uses `grep -E`)
+# Search history entries (uses `grep -E`: POSIX extended regex matching)
 up -g config      # List history paths matching a regex
 ph --find config  # Same, using `ph` wrapper
 
 # Copy, clean, and clear history entries
-up --yank         # Copy latest path to clipboard, as ~/…
-up -y 3           # Copy the 3rd most recent path to clipboard
-up -Y             # Copy the latest path in full
+up --yank         # Copy latest path to clipboard, as ~/some/path/…
+up -Y             # Same, but copies the absolute path to clipboard
+up -y 42          # Copy the 42nd most recent path to clipboard
 up -p             # Prune paths that no longer exist on filesystem
 up -vc 6m         # Show and confirm removal of history items over 6 months
 ```
